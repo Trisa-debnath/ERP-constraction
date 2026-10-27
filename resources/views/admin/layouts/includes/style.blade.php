@@ -40,13 +40,13 @@
     <!-- custom css -->
     <link rel="stylesheet" href="{{ asset('admin/css/log-in.css') }}?v={{ rand(1000, 9999) }}">
 
-    <link rel="stylesheet" href="{{ asset('admin/css/responsive.css') }}?v={{ rand(1000, 9999) }}">
-
     <link rel="stylesheet" href="{{ asset('admin/css/pricing.css') }}?v={{ rand(1000, 9999) }}">
 
     <link rel="stylesheet" href="{{ asset('admin/css/sidebar.css') }}?v={{ rand(1000, 9999) }}">
 
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}?v={{ rand(1000, 9999) }}">
+
+    <link rel="stylesheet" href="{{ asset('admin/css/responsive.css') }}?v={{ rand(1000, 9999) }}">
 
     <link rel="stylesheet" href="{{ asset('admin/css/submenu.css') }}?v={{ rand(1000, 9999) }}">
 

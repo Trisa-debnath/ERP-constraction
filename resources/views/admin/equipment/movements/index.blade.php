@@ -41,11 +41,11 @@
 
         <form method="GET" action="{{ route('admin.equipment.movements.index') }}" class="grid grid-cols-12 gap-4 bg-white rounded-2xl border border-[#E2E6EA] p-5">
             <input type="hidden" name="record_view" value="{{ $recordView === 'all' ? '' : $recordView }}">
-            <x-form.input name="search" label="{{ __('Search') }}" :value="request('search')" placeholder="Movement no, equipment name, code" col="col-span-12 md:col-span-6 lg:col-span-4" />
-            <x-form.select2 name="equipment_id" label="{{ __('Equipment') }}" :options="collect(['' => __('All Equipment')])->merge($equipmentOptions)->toArray()" :selected="request('equipment_id')" col="col-span-12 md:col-span-6 lg:col-span-3" />
-            <x-form.select2 name="site_id" label="{{ $recordView === 'arrival' ? __('Destination Site') : ($recordView === 'dispatch' ? __('Source Site') : __('Site')) }}" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" :selected="request('site_id')" col="col-span-12 md:col-span-6 lg:col-span-3" />
-            <x-form.select2 name="status" label="{{ __('Status') }}" :options="collect(['' => __('All Statuses')])->merge($movementStatuses)->toArray()" :selected="request('status')" col="col-span-12 md:col-span-6 lg:col-span-2" />
-            <div class="col-span-12 flex items-center justify-end gap-3">
+            <x-form.input name="search" label="{{ __('Search') }}" :value="request('search')" placeholder="Movement no, equipment name, code" col="col-span-12 md:col-span-6 lg:col-span-4" mb="mb-0" />
+            <x-form.select2 name="equipment_id" label="{{ __('Equipment') }}" :options="collect(['' => __('All Equipment')])->merge($equipmentOptions)->toArray()" :selected="request('equipment_id')" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0" />
+            <x-form.select2 name="site_id" label="{{ $recordView === 'arrival' ? __('Destination Site') : ($recordView === 'dispatch' ? __('Source Site') : __('Site')) }}" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" :selected="request('site_id')" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0" />
+            <x-form.select2 name="status" label="{{ __('Status') }}" :options="collect(['' => __('All Statuses')])->merge($movementStatuses)->toArray()" :selected="request('status')" col="col-span-12 md:col-span-6 lg:col-span-2" mb="mb-0" />
+            <div class="col-span-12 flex items-center justify-end gap-3 mt-2">
                 <a href="{{ route('admin.equipment.movements.index', $recordView === 'all' ? [] : ['record_view' => $recordView]) }}" class="h-11 px-5 rounded-full border border-[#E2E6EA] inline-flex items-center text-[#8D9BAD]">{{ __('Reset') }}</a>
                 <button type="submit" class="h-11 px-5 rounded-full bg-[#FF6A00] text-white inline-flex items-center">{{ __('Filter') }}</button>
             </div>

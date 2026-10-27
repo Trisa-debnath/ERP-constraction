@@ -18,21 +18,21 @@
             @endcan
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="designationSearchInput" type="text" placeholder="{{ __('Search by code or name…') }}" class="custom-input w-full sm:w-auto sm:min-w-[255px] !m-0">
+        <div class="table-filter-bar justify-between-wrap">
+            <div class="table-search-box">
+                <input id="designationSearchInput" type="text" placeholder="{{ __('Search by code or name…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[220px]">
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
                     <x-form.select2 name="designation_department_filter" :options="collect(['' => __('All Departments')])->merge($departments->pluck('name', 'id'))->toArray()" selected=""
-                        inputId="designation_department_filter" placeholder="{{ __('Filter by department') }}" />
+                        inputId="designation_department_filter" placeholder="{{ __('Filter by department') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
+                <div class="table-filter-item">
                     <x-form.select2 name="designation_status_filter" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected=""
-                        inputId="designation_status_filter" placeholder="{{ __('Filter by status') }}" />
+                        inputId="designation_status_filter" placeholder="{{ __('Filter by status') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

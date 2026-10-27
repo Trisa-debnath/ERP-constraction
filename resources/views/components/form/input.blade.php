@@ -10,6 +10,7 @@
     'icon' => null,
     'small' => '',
     'togglePassword' => false,
+    'mb' => 'mb-6',
 ])
 
 @php
@@ -27,7 +28,7 @@
     $iconSrc = $isImageIcon ? (str_starts_with($icon, 'http') ? $icon : asset($icon)) : null;
 @endphp
 
-<div class="{{ $col }} space-y-2 mb-6">
+<div class="{{ $col }} space-y-2 {{ $mb }}">
     @if ($label)
         <label for="{{ $safeId }}"
             class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">

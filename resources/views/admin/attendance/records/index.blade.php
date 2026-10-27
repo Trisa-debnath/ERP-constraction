@@ -18,34 +18,34 @@
             @endcan
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="attendanceSearchInput" type="text" placeholder="{{ __('Search by employee or site…') }}" class="custom-input w-full sm:w-auto sm:min-w-[280px] !m-0">
+        <div class="table-filter-bar">
+            <div class="table-search-box">
+                <input id="attendanceSearchInput" type="text" placeholder="{{ __('Search by employee or site…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[200px]">
-                    <x-form.select2 name="attendance_site_filter" :options="collect(['' => __('All Sites')])->merge($sites->pluck('site_name', 'id'))->toArray()" selected="" inputId="attendance_site_filter" placeholder="{{ __('Filter by site') }}" />
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="attendance_site_filter" :options="collect(['' => __('All Sites')])->merge($sites->pluck('site_name', 'id'))->toArray()" selected="" inputId="attendance_site_filter" placeholder="{{ __('Filter by site') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[220px]">
-                    <x-form.select2 name="attendance_employee_filter" :options="collect(['' => __('All Employees')])->merge($employees->pluck('name', 'id'))->toArray()" selected="" inputId="attendance_employee_filter" placeholder="{{ __('Filter by employee') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="attendance_employee_filter" :options="collect(['' => __('All Employees')])->merge($employees->pluck('name', 'id'))->toArray()" selected="" inputId="attendance_employee_filter" placeholder="{{ __('Filter by employee') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="attendance_shift_filter" :options="collect(['' => __('All Shifts')])->merge($shifts->pluck('name', 'id'))->toArray()" selected="" inputId="attendance_shift_filter" placeholder="{{ __('Filter by shift') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="attendance_shift_filter" :options="collect(['' => __('All Shifts')])->merge($shifts->pluck('name', 'id'))->toArray()" selected="" inputId="attendance_shift_filter" placeholder="{{ __('Filter by shift') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="attendance_status_filter" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" inputId="attendance_status_filter" placeholder="{{ __('Filter by status') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="attendance_status_filter" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" inputId="attendance_status_filter" placeholder="{{ __('Filter by status') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="attendance_source_filter" :options="collect(['' => __('All Sources')])->merge($sources)->toArray()" selected="" inputId="attendance_source_filter" placeholder="{{ __('Filter by source') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="attendance_source_filter" :options="collect(['' => __('All Sources')])->merge($sources)->toArray()" selected="" inputId="attendance_source_filter" placeholder="{{ __('Filter by source') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.input name="attendance_date_from_filter" inputId="attendance_date_from_filter" type="date" />
+                <div class="table-filter-item">
+                    <x-form.input name="attendance_date_from_filter" inputId="attendance_date_from_filter" type="date" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.input name="attendance_date_to_filter" inputId="attendance_date_to_filter" type="date" />
+                <div class="table-filter-item">
+                    <x-form.input name="attendance_date_to_filter" inputId="attendance_date_to_filter" type="date" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

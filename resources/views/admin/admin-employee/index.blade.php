@@ -76,25 +76,23 @@
         </div>
 
         {{-- Filters --}}
-        <div class="mb-6 w-full">
-            <div class="flex flex-col sm:flex-row w-full sm:items-center sm:justify-between gap-4">
-                <div class="relative flex items-center">
-                    <input id="empSearchInput" type="text" placeholder="{{ __('Search by name or email…') }}"
-                           class="custom-input w-full sm:w-auto sm:min-w-[255px] !m-0">
-                    <div class="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center">
-                        <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
-                    </div>
+        <div class="table-filter-bar justify-between-wrap">
+            <div class="table-search-box">
+                <input id="empSearchInput" type="text" placeholder="{{ __('Search by name or email…') }}"
+                       class="custom-input">
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center">
+                    <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
+            </div>
 
-                <div class="flex items-center gap-3 flex-wrap">
-                    <div class="w-full sm:w-[180px]">
-                        <x-form.select2 name="role_filter" :selected="''" :options="collect(['' => __('All Roles')])->merge($roles->pluck('name', 'name')->mapWithKeys(fn($n) => [$n => ucfirst($n)]))->toArray()"
-                            placeholder="{{ __('Filter by Role') }}" inputId="emp_role_select2" />
-                    </div>
-                    <div class="w-full sm:w-[180px]">
-                        <x-form.select2 name="status_filter" :selected="''" :options="['' => __('All Status'), '1' => __('Active'), '0' => __('Inactive')]"
-                            placeholder="{{ __('Filter by Status') }}" inputId="emp_status_select2" />
-                    </div>
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="role_filter" :selected="''" :options="collect(['' => __('All Roles')])->merge($roles->pluck('name', 'name')->mapWithKeys(fn($n) => [$n => ucfirst($n)]))->toArray()"
+                        placeholder="{{ __('Filter by Role') }}" inputId="emp_role_select2" col="" mb="mb-0" />
+                </div>
+                <div class="table-filter-item">
+                    <x-form.select2 name="status_filter" :selected="''" :options="['' => __('All Status'), '1' => __('Active'), '0' => __('Inactive')]"
+                        placeholder="{{ __('Filter by Status') }}" inputId="emp_status_select2" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

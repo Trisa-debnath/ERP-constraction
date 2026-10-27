@@ -19,10 +19,10 @@
             @endcan
         </div>
 
-        <div class="mb-6 w-full">
-            <div class="relative flex items-center">
+        <div class="table-filter-bar">
+            <div class="table-search-box">
                 <input id="roleSearchInput" type="text" placeholder="{{ __('Search roles…') }}"
-                    class="custom-input w-full sm:w-auto sm:min-w-[255px] !m-0">
+                    class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>

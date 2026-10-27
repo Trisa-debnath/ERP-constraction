@@ -18,19 +18,19 @@
             @endcan
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="labour_search" type="text" placeholder="{{ __('Search by name, code, ID or PIN…') }}" class="custom-input w-full sm:w-auto sm:min-w-[280px] !m-0">
+        <div class="table-filter-bar justify-between-wrap">
+            <div class="table-search-box">
+                <input id="labour_search" type="text" placeholder="{{ __('Search by name, code, ID or PIN…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="labour_skill" inputId="labour_skill" :options="collect(['' => __('All Skills')])->merge($skillTypes)->toArray()" selected="" placeholder="{{ __('Filter by skill') }}" />
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="labour_skill" inputId="labour_skill" :options="collect(['' => __('All Skills')])->merge($skillTypes)->toArray()" selected="" placeholder="{{ __('Filter by skill') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="labour_status" inputId="labour_status" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" placeholder="{{ __('Filter by status') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="labour_status" inputId="labour_status" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" placeholder="{{ __('Filter by status') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

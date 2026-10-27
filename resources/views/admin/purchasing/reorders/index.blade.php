@@ -18,19 +18,19 @@
             @endcan
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="purchase_reorder_search" type="text" placeholder="{{ __('Search reorders…') }}" class="custom-input w-full sm:w-auto sm:min-w-[255px] !m-0">
+        <div class="table-filter-bar justify-between-wrap">
+            <div class="table-search-box">
+                <input id="purchase_reorder_search" type="text" placeholder="{{ __('Search reorders…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="purchase_reorder_site" inputId="purchase_reorder_site" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" selected="" placeholder="{{ __('Filter by site') }}" />
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="purchase_reorder_site" inputId="purchase_reorder_site" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" selected="" placeholder="{{ __('Filter by site') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="purchase_reorder_status" inputId="purchase_reorder_status" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" placeholder="{{ __('Filter by status') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="purchase_reorder_status" inputId="purchase_reorder_status" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" placeholder="{{ __('Filter by status') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

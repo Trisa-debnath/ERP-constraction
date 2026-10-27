@@ -15,25 +15,25 @@
             </div>
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="inventory_transaction_search" type="text" placeholder="{{ __('Search by transaction number or material…') }}" class="custom-input w-full sm:w-auto sm:min-w-[300px] !m-0">
+        <div class="table-filter-bar">
+            <div class="table-search-box">
+                <input id="inventory_transaction_search" type="text" placeholder="{{ __('Search by transaction number or material…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[160px]">
-                    <x-form.select2 name="inventory_transaction_site" inputId="inventory_transaction_site" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" selected="" placeholder="{{ __('Site') }}" />
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="inventory_transaction_site" inputId="inventory_transaction_site" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" selected="" placeholder="{{ __('Site') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[160px]">
-                    <x-form.select2 name="inventory_transaction_store" inputId="inventory_transaction_store" :options="collect(['' => __('All Stores')])->merge($stores)->toArray()" selected="" placeholder="{{ __('Store') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="inventory_transaction_store" inputId="inventory_transaction_store" :options="collect(['' => __('All Stores')])->merge($stores)->toArray()" selected="" placeholder="{{ __('Store') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="inventory_transaction_material" inputId="inventory_transaction_material" :options="collect(['' => __('All Materials')])->merge($materials)->toArray()" selected="" placeholder="{{ __('Material') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="inventory_transaction_material" inputId="inventory_transaction_material" :options="collect(['' => __('All Materials')])->merge($materials)->toArray()" selected="" placeholder="{{ __('Material') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[160px]">
-                    <x-form.select2 name="inventory_transaction_type" inputId="inventory_transaction_type" :options="collect(['' => __('All Types')])->merge($types)->toArray()" selected="" placeholder="{{ __('Type') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="inventory_transaction_type" inputId="inventory_transaction_type" :options="collect(['' => __('All Types')])->merge($types)->toArray()" selected="" placeholder="{{ __('Type') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

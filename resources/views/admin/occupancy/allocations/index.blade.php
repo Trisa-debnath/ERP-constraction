@@ -18,28 +18,28 @@
             @endcan
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="occupancyAllocationSearchInput" type="text" placeholder="{{ __('Search by occupant, code, site, area, phone, or remark…') }}" class="custom-input w-full sm:w-auto sm:min-w-[320px] !m-0">
+        <div class="table-filter-bar">
+            <div class="table-search-box">
+                <input id="occupancyAllocationSearchInput" type="text" placeholder="{{ __('Search by occupant, code, site, area, phone, or remark…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="occupancy_allocation_type_filter" :options="collect(['' => __('All Types')])->merge($types)->toArray()" selected="" inputId="occupancy_allocation_type_filter" placeholder="{{ __('Filter by type') }}" />
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="occupancy_allocation_type_filter" :options="collect(['' => __('All Types')])->merge($types)->toArray()" selected="" inputId="occupancy_allocation_type_filter" placeholder="{{ __('Filter by type') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="occupancy_allocation_status_filter" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" inputId="occupancy_allocation_status_filter" placeholder="{{ __('Filter by status') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="occupancy_allocation_status_filter" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" inputId="occupancy_allocation_status_filter" placeholder="{{ __('Filter by status') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[220px]">
-                    <x-form.select2 name="occupancy_allocation_site_filter" :options="collect(['' => __('All Sites')])->merge($sites->pluck('site_name', 'id'))->toArray()" selected="" inputId="occupancy_allocation_site_filter" placeholder="{{ __('Filter by site') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="occupancy_allocation_site_filter" :options="collect(['' => __('All Sites')])->merge($sites->pluck('site_name', 'id'))->toArray()" selected="" inputId="occupancy_allocation_site_filter" placeholder="{{ __('Filter by site') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[190px]">
-                    <x-form.input name="occupancy_allocation_date_from" type="date" label="{{ __('From') }}" value="" inputId="occupancy_allocation_date_from" />
+                <div class="table-filter-item">
+                    <x-form.input name="occupancy_allocation_date_from" type="date" value="" inputId="occupancy_allocation_date_from" placeholder="{{ __('Date From') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[190px]">
-                    <x-form.input name="occupancy_allocation_date_to" type="date" label="{{ __('To') }}" value="" inputId="occupancy_allocation_date_to" />
+                <div class="table-filter-item">
+                    <x-form.input name="occupancy_allocation_date_to" type="date" value="" inputId="occupancy_allocation_date_to" placeholder="{{ __('Date To') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

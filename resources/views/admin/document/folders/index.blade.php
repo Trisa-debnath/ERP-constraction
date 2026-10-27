@@ -18,16 +18,16 @@
             @endcan
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="document_folder_search" type="text" value="{{ $filters['search'] }}" placeholder="{{ __('Search by folder name or path…') }}" class="custom-input w-full sm:w-auto sm:min-w-[280px] !m-0">
+        <div class="table-filter-bar justify-between-wrap">
+            <div class="table-search-box">
+                <input id="document_folder_search" type="text" value="{{ $filters['search'] }}" placeholder="{{ __('Search by folder name or path…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[220px]">
-                    <x-form.select2 name="document_folder_site_id" inputId="document_folder_site_id" :options="collect(['' => __('All Accessible Sites')])->merge($sites->pluck('site_name', 'id')->toArray())->toArray()" :selected="$filters['site_id']" placeholder="{{ __('Filter by site') }}" />
+            <div class="table-filter-group">
+                <div class="table-filter-item">
+                    <x-form.select2 name="document_folder_site_id" inputId="document_folder_site_id" :options="collect(['' => __('All Accessible Sites')])->merge($sites->pluck('site_name', 'id')->toArray())->toArray()" :selected="$filters['site_id']" placeholder="{{ __('Filter by site') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

@@ -292,6 +292,91 @@ input:focus::placeholder {
     transform: scale(1);
 }
 
+/* ==========================================================================
+   Table & List Page Filter Bar System
+   ========================================================================== */
+.table-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.table-filter-bar.justify-between-wrap {
+    justify-content: space-between;
+}
+
+.table-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 280px;
+    min-width: 220px;
+    max-width: 380px;
+    flex: 0 1 280px;
+}
+
+.table-search-box .custom-input {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.table-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+    flex: 0 1 auto;
+}
+
+.table-filter-bar.justify-between-wrap .table-filter-group {
+    justify-content: flex-end;
+}
+
+.table-filter-item {
+    width: 180px;
+    min-width: 150px;
+    flex: 0 0 auto;
+}
+
+.table-filter-item.w-wide {
+    width: 220px;
+}
+
+.table-filter-item.w-auto {
+    width: auto;
+    flex: 0 0 auto;
+}
+
+/* Reset margin & padding on nested form wrappers within filter bars */
+.table-filter-bar .select2-container,
+.table-filter-bar .yoola-select2,
+.table-filter-item .select2-container,
+.table-filter-item .relative,
+.table-filter-item .mb-4,
+.table-filter-item .mb-6,
+.table-filter-item > div {
+    margin-bottom: 0 !important;
+}
+
+.table-filter-item .space-y-2 {
+    margin-bottom: 0 !important;
+}
+
+.table-filter-item .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0 !important;
+}
+
+.table-filter-item .custom-input,
+.table-filter-item select,
+.table-filter-item input {
+    margin-bottom: 0 !important;
+}
+
+
 /* .modal_content form {
     height: max-content;
     overflow-y: scroll;

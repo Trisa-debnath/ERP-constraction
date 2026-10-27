@@ -59,9 +59,9 @@
                 @foreach ($fieldMap[$reportType->value] as $field)
                     @php $config = collect($filterFields)->firstWhere('name', $field); @endphp
                     @if ($config)
-                        <x-form.select2 :name="$config['name']" :label="$config['label']" :options="$config['options']" :selected="$filters[$config['name']] ?? null" />
+                        <x-form.select2 :name="$config['name']" :label="$config['label']" :options="$config['options']" :selected="$filters[$config['name']] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @elseif (in_array($field, ['date_from', 'date_to', 'stock_date', 'valuation_date'], true))
-                        <x-form.input :name="$field" :label="__(str($field)->replace('_', ' ')->title()->toString())" type="date" :value="$filters[$field] ?? null" />
+                        <x-form.input :name="$field" :label="__(str($field)->replace('_', ' ')->title()->toString())" type="date" :value="$filters[$field] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @elseif ($field === 'status')
                         @php
                             $statusOptions = match ($reportType->value) {
@@ -71,11 +71,11 @@
                                 default => ['pending' => 'Pending', 'approved' => 'Approved'],
                             };
                         @endphp
-                        <x-form.select2 name="status" label="{{ __('Status') }}" :options="$statusOptions" :selected="$filters['status'] ?? null" />
+                        <x-form.select2 name="status" label="{{ __('Status') }}" :options="$statusOptions" :selected="$filters['status'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @elseif ($field === 'adjustment_type')
-                        <x-form.select2 name="adjustment_type" label="{{ __('Adjustment Type') }}" :options="$options['adjustmentTypes']" :selected="$filters['adjustment_type'] ?? null" />
+                        <x-form.select2 name="adjustment_type" label="{{ __('Adjustment Type') }}" :options="$options['adjustmentTypes']" :selected="$filters['adjustment_type'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @elseif ($field === 'movement_type')
-                        <x-form.select2 name="movement_type" label="{{ __('Movement Type') }}" :options="$options['movementTypes']" :selected="$filters['movement_type'] ?? null" />
+                        <x-form.select2 name="movement_type" label="{{ __('Movement Type') }}" :options="$options['movementTypes']" :selected="$filters['movement_type'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @endif
                 @endforeach
             </div>

@@ -40,29 +40,29 @@
             </a>
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="siteSearchInput" type="text" placeholder="{{ __('Search by code, name, or address…') }}" class="custom-input w-full sm:w-auto sm:min-w-[255px] !m-0">
+        <div class="table-filter-bar">
+            <div class="table-search-box">
+                <input id="siteSearchInput" type="text" placeholder="{{ __('Search by code, name, or address…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[180px]">
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
                     <x-form.select2 name="site_project_filter" :options="collect(['' => __('All Projects')])->merge($projects->pluck('project_name', 'id'))->toArray()" selected=""
-                        inputId="site_project_filter" placeholder="{{ __('Project') }}" />
+                        inputId="site_project_filter" placeholder="{{ __('Project') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
+                <div class="table-filter-item">
                     <x-form.select2 name="site_status_filter" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected=""
-                        inputId="site_status_filter" placeholder="{{ __('Status') }}" />
+                        inputId="site_status_filter" placeholder="{{ __('Status') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
+                <div class="table-filter-item">
                     <x-form.select2 name="site_active_filter" :options="['' => __('All Active States'), '1' => __('Active'), '0' => __('Inactive')]" selected=""
-                        inputId="site_active_filter" placeholder="{{ __('Active') }}" />
+                        inputId="site_active_filter" placeholder="{{ __('Active') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
+                <div class="table-filter-item">
                     <x-form.select2 name="site_archived_filter" :options="['no' => __('Live Only'), 'yes' => __('Archived Only')]" :selected="$archivedFilter"
-                        inputId="site_archived_filter" placeholder="{{ __('Archive') }}" />
+                        inputId="site_archived_filter" placeholder="{{ __('Archive') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

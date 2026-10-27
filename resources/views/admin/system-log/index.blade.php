@@ -38,10 +38,10 @@
     </div>
 
     {{-- Filters --}}
-    <div class="bg-white rounded-2xl border border-[#E2E6EA] p-4 mb-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
-        <div class="relative w-full sm:w-auto">
+    <div class="table-filter-bar mb-4">
+        <div class="table-search-box">
             <input id="searchInput" type="text" placeholder="{{ __('Search URL, route, IP…') }}"
-                class="custom-input w-full sm:w-auto sm:min-w-[220px] !m-0 pl-9">
+                class="custom-input !m-0 pl-9">
             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#8D9BAD] text-xs"></i>
         </div>
 
@@ -56,26 +56,31 @@
             @endforeach
         </div>
 
-        {{-- User-type filter --}}
-        <select id="userTypeFilter"
-            class="w-full sm:w-auto h-8 px-3 rounded-full border border-[#E2E6EA] text-[12px] font-semibold text-[#8D9BAD] outline-none focus:border-[#FF6A00]">
-            <option value="">{{ __('All User Types') }}</option>
-            <option value="admin">{{ __('Admin') }}</option>
-            <option value="customer">{{ __('Customer') }}</option>
-            <option value="driver">{{ __('Driver') }}</option>
-            <option value="restaurant">{{ __('Restaurant') }}</option>
-        </select>
+        {{-- Dropdown filters --}}
+        <div class="table-filter-group table-filter-grid-mobile">
+            <div class="table-filter-item">
+                <select id="userTypeFilter"
+                    class="w-full h-8 px-3 rounded-full border border-[#E2E6EA] text-[12px] font-semibold text-[#8D9BAD] bg-white outline-none focus:border-[#FF6A00]">
+                    <option value="">{{ __('All User Types') }}</option>
+                    <option value="admin">{{ __('Admin') }}</option>
+                    <option value="customer">{{ __('Customer') }}</option>
+                    <option value="driver">{{ __('Driver') }}</option>
+                    <option value="restaurant">{{ __('Restaurant') }}</option>
+                </select>
+            </div>
 
-        {{-- Status filter --}}
-        <select id="statusFilter"
-            class="w-full sm:w-auto h-8 px-3 rounded-full border border-[#E2E6EA] text-[12px] font-semibold text-[#8D9BAD] outline-none focus:border-[#FF6A00]">
-            <option value="">{{ __('All Statuses') }}</option>
-            <option value="200">{{ __('200 OK') }}</option>
-            <option value="201">{{ __('201 Created') }}</option>
-            <option value="302">{{ __('302 Redirect') }}</option>
-            <option value="422">{{ __('422 Validation') }}</option>
-            <option value="500">{{ __('500 Error') }}</option>
-        </select>
+            <div class="table-filter-item">
+                <select id="statusFilter"
+                    class="w-full h-8 px-3 rounded-full border border-[#E2E6EA] text-[12px] font-semibold text-[#8D9BAD] bg-white outline-none focus:border-[#FF6A00]">
+                    <option value="">{{ __('All Statuses') }}</option>
+                    <option value="200">{{ __('200 OK') }}</option>
+                    <option value="201">{{ __('201 Created') }}</option>
+                    <option value="302">{{ __('302 Redirect') }}</option>
+                    <option value="422">{{ __('422 Validation') }}</option>
+                    <option value="500">{{ __('500 Error') }}</option>
+                </select>
+            </div>
+        </div>
     </div>
 
     {{-- DataTable --}}

@@ -24,8 +24,8 @@
 
         <form method="GET" action="{{ route('admin.maintenance.reports.upcoming.index') }}" class="bg-white rounded-2xl border border-[#E2E6EA] p-6">
             <div class="grid grid-cols-12 gap-6">
-                <x-form.select2 name="site_id" label="{{ __('Site') }}" :options="$sites->pluck('site_name', 'id')->all()" :selected="$filters['site_id'] ?? null" />
-                <x-form.select2 name="equipment_id" label="{{ __('Equipment') }}" :options="$equipmentOptions" :selected="$filters['equipment_id'] ?? null" />
+                <x-form.select2 name="site_id" label="{{ __('Site') }}" :options="$sites->pluck('site_name', 'id')->all()" :selected="$filters['site_id'] ?? null" mb="mb-0" />
+                <x-form.select2 name="equipment_id" label="{{ __('Equipment') }}" :options="$equipmentOptions" :selected="$filters['equipment_id'] ?? null" mb="mb-0" />
             </div>
             <div class="flex items-center justify-end gap-3 mt-4">
                 <a href="{{ route('admin.maintenance.reports.upcoming.index') }}" class="h-11 px-6 rounded-full border border-[#E2E6EA] text-[#8D9BAD] inline-flex items-center">{{ __('Reset') }}</a>

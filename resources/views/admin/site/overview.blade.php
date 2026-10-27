@@ -37,16 +37,16 @@
                         class="custom-input !m-0 w-full">
                 </div>
                 <x-form.select2 name="project" label="{{ __('Project') }}" :options="collect(['' => __('All Projects')])->merge($projects->pluck('project_name', 'id'))->toArray()"
-                    :selected="$filters['project']" inputId="overview_project_filter" col="col-span-12 md:col-span-6 lg:col-span-2"
+                    :selected="$filters['project']" inputId="overview_project_filter" col="col-span-12 md:col-span-6 lg:col-span-2" mb="mb-0"
                     placeholder="{{ __('Project') }}" />
                 <x-form.select2 name="status" label="{{ __('Status') }}" :options="collect(['' => __('All Statuses')])->merge(\App\Enums\ProjectStatus::options())->toArray()"
-                    :selected="$filters['status']" inputId="overview_status_filter" col="col-span-12 md:col-span-6 lg:col-span-2"
+                    :selected="$filters['status']" inputId="overview_status_filter" col="col-span-12 md:col-span-6 lg:col-span-2" mb="mb-0"
                     placeholder="{{ __('Status') }}" />
                 <x-form.select2 name="active" label="{{ __('Active State') }}" :options="['' => __('All States'), '1' => __('Active'), '0' => __('Inactive')]" :selected="$filters['active']"
-                    inputId="overview_active_filter" col="col-span-12 md:col-span-6 lg:col-span-2"
+                    inputId="overview_active_filter" col="col-span-12 md:col-span-6 lg:col-span-2" mb="mb-0"
                     placeholder="{{ __('Active state') }}" />
                 <x-form.select2 name="archived" label="{{ __('Record Set') }}" :options="['no' => __('Live Sites'), 'yes' => __('Archived Sites')]" :selected="$filters['archived']"
-                    inputId="overview_archived_filter" col="col-span-12 md:col-span-6 lg:col-span-3"
+                    inputId="overview_archived_filter" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0"
                     placeholder="{{ __('Record set') }}" />
             </div>
 

@@ -27,14 +27,14 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-12 gap-4 bg-white rounded-2xl border border-[#E2E6EA] p-5 mb-3">
-            <x-form.input name="equipment_asset_search" inputId="equipment_asset_search" label="{{ __('Search') }}" :value="request('filter_search')" placeholder="Code, name, serial, registration" col="col-span-12 md:col-span-6 lg:col-span-4" />
-            <x-form.select2 name="equipment_asset_category" inputId="equipment_asset_category" label="{{ __('Category') }}" :options="collect(['' => __('All Categories')])->merge($categories)->toArray()" :selected="request('filter_category')" col="col-span-12 md:col-span-6 lg:col-span-2" />
-            <x-form.select2 name="equipment_asset_site" inputId="equipment_asset_site" label="{{ __('Site') }}" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" :selected="request('filter_site')" col="col-span-12 md:col-span-6 lg:col-span-2" />
-            <x-form.select2 name="equipment_asset_working_status" inputId="equipment_asset_working_status" label="{{ __('Working Status') }}" :options="collect(['' => __('All Statuses')])->merge($equipmentStatuses)->toArray()" :selected="request('filter_working_status')" col="col-span-12 md:col-span-6 lg:col-span-2" />
-            <x-form.select2 name="equipment_asset_ownership_type" inputId="equipment_asset_ownership_type" label="{{ __('Ownership') }}" :options="collect(['' => __('All Ownership')])->merge($ownershipTypes)->toArray()" :selected="request('filter_ownership_type')" col="col-span-12 md:col-span-6 lg:col-span-2" />
-            <x-form.select2 name="equipment_asset_status" inputId="equipment_asset_status" label="{{ __('Record Status') }}" :options="collect(['' => __('All Records')])->merge($recordStatuses)->toArray()" :selected="request('filter_status')" col="col-span-12 md:col-span-6 lg:col-span-2" />
-            <div class="col-span-12 flex items-center justify-end gap-3">
+        <div class="grid grid-cols-12 gap-4 bg-white rounded-2xl border border-[#E2E6EA] p-5 mb-4">
+            <x-form.input name="equipment_asset_search" inputId="equipment_asset_search" label="{{ __('Search') }}" :value="request('filter_search')" placeholder="Code, name, serial, registration" col="col-span-12 md:col-span-6 lg:col-span-4" mb="mb-0" />
+            <x-form.select2 name="equipment_asset_category" inputId="equipment_asset_category" label="{{ __('Category') }}" :options="collect(['' => __('All Categories')])->merge($categories)->toArray()" :selected="request('filter_category')" col="col-span-12 md:col-span-6 lg:col-span-4" mb="mb-0" />
+            <x-form.select2 name="equipment_asset_site" inputId="equipment_asset_site" label="{{ __('Site') }}" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" :selected="request('filter_site')" col="col-span-12 md:col-span-6 lg:col-span-4" mb="mb-0" />
+            <x-form.select2 name="equipment_asset_working_status" inputId="equipment_asset_working_status" label="{{ __('Working Status') }}" :options="collect(['' => __('All Statuses')])->merge($equipmentStatuses)->toArray()" :selected="request('filter_working_status')" col="col-span-12 md:col-span-6 lg:col-span-4" mb="mb-0" />
+            <x-form.select2 name="equipment_asset_ownership_type" inputId="equipment_asset_ownership_type" label="{{ __('Ownership') }}" :options="collect(['' => __('All Ownership')])->merge($ownershipTypes)->toArray()" :selected="request('filter_ownership_type')" col="col-span-12 md:col-span-6 lg:col-span-4" mb="mb-0" />
+            <x-form.select2 name="equipment_asset_status" inputId="equipment_asset_status" label="{{ __('Record Status') }}" :options="collect(['' => __('All Records')])->merge($recordStatuses)->toArray()" :selected="request('filter_status')" col="col-span-12 md:col-span-6 lg:col-span-4" mb="mb-0" />
+            <div class="col-span-12 flex items-center justify-end gap-3 mt-2">
                 <button type="button" id="equipment_asset_reset" class="h-11 px-5 rounded-full border border-[#E2E6EA] inline-flex items-center text-[#8D9BAD]">{{ __('Reset') }}</button>
             </div>
         </div>

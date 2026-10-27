@@ -77,14 +77,14 @@
 
         <section class="rounded-[28px] border border-[#E2E6EA] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.04)]">
             <div class="grid grid-cols-12 gap-4">
-                <x-form.input name="document_search" inputId="document_search" :label="__('Search')" :value="$filters['search']" :placeholder="__('Title, number, folder, filename, creator')" col="col-span-12 md:col-span-4" />
-                <x-form.select2 name="document_site" inputId="document_site" :label="__('Site')" :options="$siteOptions" :selected="$filters['site']" :placeholder="__('All Accessible Sites')" col="col-span-12 md:col-span-4" />
-                <x-form.select2 name="document_folder" inputId="document_folder" :label="__('Folder')" :options="$folderOptions->all()" :selected="$filters['folder']" :placeholder="__('All Folders')" col="col-span-12 md:col-span-4" />
-                <x-form.select2 name="document_category" inputId="document_category" :label="__('Category')" :options="$categoryOptions" :selected="$filters['category']" :placeholder="__('All Categories')" col="col-span-12 md:col-span-4" />
-                <x-form.select2 name="document_creator" inputId="document_creator" :label="__('Created By')" :options="$creatorSelectOptions" :selected="$filters['creator']" :placeholder="__('All Creators')" col="col-span-12 md:col-span-4" />
-                <x-form.input name="document_date_from" inputId="document_date_from" type="date" :label="__('Date From')" :value="$filters['date_from']" col="col-span-12 md:col-span-3" />
-                <x-form.input name="document_date_to" inputId="document_date_to" type="date" :label="__('Date To')" :value="$filters['date_to']" col="col-span-12 md:col-span-3" />
-                <x-form.select2 name="document_archived" inputId="document_archived" :label="__('Archive State')" :options="['no' => __('Live Only'), 'yes' => __('Archived Only'), '' => __('All Records')]" :selected="$filters['archived']" col="col-span-12 md:col-span-3" />
+                <x-form.input name="document_search" inputId="document_search" :label="__('Search')" :value="$filters['search']" :placeholder="__('Title, number, folder, filename, creator')" col="col-span-12 md:col-span-4" mb="mb-0" />
+                <x-form.select2 name="document_site" inputId="document_site" :label="__('Site')" :options="$siteOptions" :selected="$filters['site']" :placeholder="__('All Accessible Sites')" col="col-span-12 md:col-span-4" mb="mb-0" />
+                <x-form.select2 name="document_folder" inputId="document_folder" :label="__('Folder')" :options="$folderOptions->all()" :selected="$filters['folder']" :placeholder="__('All Folders')" col="col-span-12 md:col-span-4" mb="mb-0" />
+                <x-form.select2 name="document_category" inputId="document_category" :label="__('Category')" :options="$categoryOptions" :selected="$filters['category']" :placeholder="__('All Categories')" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.select2 name="document_creator" inputId="document_creator" :label="__('Created By')" :options="$creatorSelectOptions" :selected="$filters['creator']" :placeholder="__('All Creators')" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.input name="document_date_from" inputId="document_date_from" type="date" :label="__('Date From')" :value="$filters['date_from']" col="col-span-12 md:col-span-4 lg:col-span-2" mb="mb-0" />
+                <x-form.input name="document_date_to" inputId="document_date_to" type="date" :label="__('Date To')" :value="$filters['date_to']" col="col-span-12 md:col-span-4 lg:col-span-2" mb="mb-0" />
+                <x-form.select2 name="document_archived" inputId="document_archived" :label="__('Archive State')" :options="['no' => __('Live Only'), 'yes' => __('Archived Only'), '' => __('All Records')]" :selected="$filters['archived']" col="col-span-12 md:col-span-4 lg:col-span-2" mb="mb-0" />
             </div>
 
             <div class="mt-4 flex items-center justify-end gap-3">

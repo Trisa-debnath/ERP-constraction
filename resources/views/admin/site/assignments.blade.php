@@ -43,13 +43,13 @@
                         class="custom-input !m-0 w-full">
                 </div>
                 <x-form.select2 name="site_assignment_project" label="{{ __('Project') }}" :options="collect(['' => __('All Projects')])->merge($projects->pluck('project_name', 'id'))->toArray()"
-                    :selected="$filters['project']" inputId="site_assignment_project" col="col-span-12 md:col-span-6 lg:col-span-3"
+                    :selected="$filters['project']" inputId="site_assignment_project" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0"
                     placeholder="{{ __('Select project') }}" />
                 <x-form.select2 name="site_assignment_manager" label="{{ __('Manager') }}" :options="collect(['' => __('All Managers')])->merge($managers->pluck('name', 'id'))->toArray()"
-                    :selected="$filters['manager']" inputId="site_assignment_manager" col="col-span-12 md:col-span-6 lg:col-span-3"
+                    :selected="$filters['manager']" inputId="site_assignment_manager" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0"
                     placeholder="{{ __('Select manager') }}" />
                 <x-form.select2 name="site_assignment_status" label="{{ __('Status') }}" :options="['' => __('All Statuses'), 'active' => __('Active'), 'ended' => __('Ended')]"
-                    :selected="$filters['status']" inputId="site_assignment_status" col="col-span-12 md:col-span-6 lg:col-span-2"
+                    :selected="$filters['status']" inputId="site_assignment_status" col="col-span-12 md:col-span-6 lg:col-span-2" mb="mb-0"
                     placeholder="{{ __('Select status') }}" />
             </div>
 

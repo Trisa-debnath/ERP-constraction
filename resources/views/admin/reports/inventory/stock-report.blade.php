@@ -22,13 +22,13 @@
 
         <form method="GET" action="{{ route('admin.reports.inventory.stock') }}" class="bg-white rounded-2xl border border-[#E2E6EA] p-6">
             <div class="grid grid-cols-12 gap-6">
-                <x-form.select2 name="site_id" label="{{ __('Site') }}" :options="$sites->pluck('site_name', 'id')->toArray()" :selected="$filters['site_id'] ?? null" />
-                <x-form.select2 name="store_id" label="{{ __('Store') }}" :options="$stores->pluck('store_name', 'id')->toArray()" :selected="$filters['store_id'] ?? null" />
-                <x-form.select2 name="material_id" label="{{ __('Material') }}" :options="$materials->mapWithKeys(fn ($material) => [$material->id => $material->material_name . ' (' . $material->material_code . ')'])->toArray()" :selected="$filters['material_id'] ?? null" />
-                <x-form.select2 name="transaction_type" label="{{ __('Transaction Type') }}" :options="\App\Enums\InventoryTransactionType::options()" :selected="$filters['transaction_type'] ?? null" />
-                <x-form.select2 name="transfer_status" label="{{ __('Transfer Status') }}" :options="\App\Enums\MaterialTransferStatus::options()" :selected="$filters['transfer_status'] ?? null" />
-                <x-form.input name="date_from" label="{{ __('Date From') }}" type="date" :value="$filters['date_from'] ?? null" />
-                <x-form.input name="date_to" label="{{ __('Date To') }}" type="date" :value="$filters['date_to'] ?? null" />
+                <x-form.select2 name="site_id" label="{{ __('Site') }}" :options="$sites->pluck('site_name', 'id')->toArray()" :selected="$filters['site_id'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.select2 name="store_id" label="{{ __('Store') }}" :options="$stores->pluck('store_name', 'id')->toArray()" :selected="$filters['store_id'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.select2 name="material_id" label="{{ __('Material') }}" :options="$materials->mapWithKeys(fn ($material) => [$material->id => $material->material_name . ' (' . $material->material_code . ')'])->toArray()" :selected="$filters['material_id'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.select2 name="transaction_type" label="{{ __('Transaction Type') }}" :options="\App\Enums\InventoryTransactionType::options()" :selected="$filters['transaction_type'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.select2 name="transfer_status" label="{{ __('Transfer Status') }}" :options="\App\Enums\MaterialTransferStatus::options()" :selected="$filters['transfer_status'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.input name="date_from" label="{{ __('Date From') }}" type="date" :value="$filters['date_from'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.input name="date_to" label="{{ __('Date To') }}" type="date" :value="$filters['date_to'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
             </div>
             <div class="flex items-center justify-end gap-3 mt-4">
                 <a href="{{ route('admin.reports.inventory.stock') }}" class="h-11 px-6 rounded-full border border-[#E2E6EA] text-[#8D9BAD] inline-flex items-center">{{ __('Reset') }}</a>

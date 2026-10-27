@@ -18,25 +18,25 @@
             @endcan
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="equipment_maintenance_plan_search" type="text" value="{{ request('filter_search') }}" placeholder="{{ __('Search maintenance plans…') }}" class="custom-input w-full sm:w-auto sm:min-w-[280px] !m-0">
+        <div class="table-filter-bar">
+            <div class="table-search-box">
+                <input id="equipment_maintenance_plan_search" type="text" value="{{ request('filter_search') }}" placeholder="{{ __('Search maintenance plans…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="equipment_maintenance_plan_site" inputId="equipment_maintenance_plan_site" :options="$sites" :selected="request('filter_site')" placeholder="{{ __('Filter by site') }}" />
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="equipment_maintenance_plan_site" inputId="equipment_maintenance_plan_site" :options="$sites" :selected="request('filter_site')" placeholder="{{ __('Filter by site') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[220px]">
-                    <x-form.select2 name="equipment_maintenance_plan_equipment" inputId="equipment_maintenance_plan_equipment" :options="$equipmentOptions" :selected="request('filter_equipment')" placeholder="{{ __('Filter by equipment') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="equipment_maintenance_plan_equipment" inputId="equipment_maintenance_plan_equipment" :options="$equipmentOptions" :selected="request('filter_equipment')" placeholder="{{ __('Filter by equipment') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="equipment_maintenance_plan_trigger" inputId="equipment_maintenance_plan_trigger" :options="$triggerTypes" :selected="request('filter_trigger')" placeholder="{{ __('Filter by trigger') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="equipment_maintenance_plan_trigger" inputId="equipment_maintenance_plan_trigger" :options="$triggerTypes" :selected="request('filter_trigger')" placeholder="{{ __('Filter by trigger') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
-                    <x-form.select2 name="equipment_maintenance_plan_status" inputId="equipment_maintenance_plan_status" :options="$statusOptions" :selected="request('filter_status')" placeholder="{{ __('Filter by status') }}" />
+                <div class="table-filter-item">
+                    <x-form.select2 name="equipment_maintenance_plan_status" inputId="equipment_maintenance_plan_status" :options="$statusOptions" :selected="request('filter_status')" placeholder="{{ __('Filter by status') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

@@ -47,17 +47,17 @@
             <div class="grid grid-cols-12 gap-6">
                 @foreach ($fieldMap[$reportType->value] as $field)
                     @if ($field === 'project_id')
-                        <x-form.select2 name="project_id" label="{{ __('Project') }}" :options="$options['projects']->pluck('project_name', 'id')->toArray()" :selected="$filters['project_id'] ?? null" />
+                        <x-form.select2 name="project_id" label="{{ __('Project') }}" :options="$options['projects']->pluck('project_name', 'id')->toArray()" :selected="$filters['project_id'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @elseif ($field === 'site_id')
-                        <x-form.select2 name="site_id" label="{{ __('Site') }}" :options="$options['sites']->pluck('site_name', 'id')->toArray()" :selected="$filters['site_id'] ?? null" />
+                        <x-form.select2 name="site_id" label="{{ __('Site') }}" :options="$options['sites']->pluck('site_name', 'id')->toArray()" :selected="$filters['site_id'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @elseif ($field === 'site_manager_id')
-                        <x-form.select2 name="site_manager_id" label="{{ __('Site Manager') }}" :options="$options['siteManagers']->pluck('name', 'id')->toArray()" :selected="$filters['site_manager_id'] ?? null" />
+                        <x-form.select2 name="site_manager_id" label="{{ __('Site Manager') }}" :options="$options['siteManagers']->pluck('name', 'id')->toArray()" :selected="$filters['site_manager_id'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @elseif ($field === 'status')
-                        <x-form.select2 name="status" label="{{ __('Status') }}" :options="$options['statuses']" :selected="$filters['status'] ?? null" />
+                        <x-form.select2 name="status" label="{{ __('Status') }}" :options="$options['statuses']" :selected="$filters['status'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @elseif ($field === 'delay_status')
-                        <x-form.select2 name="delay_status" label="{{ __('Delay Status') }}" :options="$options['delayStatuses']" :selected="$filters['delay_status'] ?? null" />
+                        <x-form.select2 name="delay_status" label="{{ __('Delay Status') }}" :options="$options['delayStatuses']" :selected="$filters['delay_status'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @else
-                        <x-form.input :name="$field" :label="__(str($field)->replace('_', ' ')->title()->toString())" type="date" :value="$filters[$field] ?? null" />
+                        <x-form.input :name="$field" :label="__(str($field)->replace('_', ' ')->title()->toString())" type="date" :value="$filters[$field] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                     @endif
                 @endforeach
             </div>

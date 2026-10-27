@@ -38,20 +38,20 @@
 
         <form method="GET" action="{{ $report['route'] }}" class="bg-white rounded-2xl border border-[#E2E6EA] p-6">
             <div class="grid grid-cols-12 gap-6">
-                <x-form.select2 name="site_id" label="{{ __('Site') }}" :options="$filterOptions['sites']->pluck('site_name', 'id')->toArray()" :selected="$filters['site_id'] ?? null" />
-                <x-form.select2 name="occupant_type" label="{{ __('Occupant Type') }}" :options="$filterOptions['occupantTypes']" :selected="$filters['occupant_type'] ?? null" />
+                <x-form.select2 name="site_id" label="{{ __('Site') }}" :options="$filterOptions['sites']->pluck('site_name', 'id')->toArray()" :selected="$filters['site_id'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.select2 name="occupant_type" label="{{ __('Occupant Type') }}" :options="$filterOptions['occupantTypes']" :selected="$filters['occupant_type'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                 @if ($showReleasedFilters)
-                    <x-form.select2 name="allocation_status" label="{{ __('Allocation Status') }}" :options="$filterOptions['allocationStatuses']" :selected="$filters['allocation_status'] ?? null" />
+                    <x-form.select2 name="allocation_status" label="{{ __('Allocation Status') }}" :options="$filterOptions['allocationStatuses']" :selected="$filters['allocation_status'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                 @else
-                    <x-form.select2 name="occupant_status" label="{{ __('Occupant Status') }}" :options="$filterOptions['occupantStatuses']" :selected="$filters['occupant_status'] ?? null" />
+                    <x-form.select2 name="occupant_status" label="{{ __('Occupant Status') }}" :options="$filterOptions['occupantStatuses']" :selected="$filters['occupant_status'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                 @endif
-                <x-form.input name="date_from" label="{{ __('Date From') }}" type="date" :value="$filters['date_from'] ?? null" />
-                <x-form.input name="date_to" label="{{ __('Date To') }}" type="date" :value="$filters['date_to'] ?? null" />
+                <x-form.input name="date_from" label="{{ __('Date From') }}" type="date" :value="$filters['date_from'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                <x-form.input name="date_to" label="{{ __('Date To') }}" type="date" :value="$filters['date_to'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                 @if ($showReleasedFilters)
-                    <x-form.input name="released_from" label="{{ __('Released From') }}" type="date" :value="$filters['released_from'] ?? null" />
-                    <x-form.input name="released_to" label="{{ __('Released To') }}" type="date" :value="$filters['released_to'] ?? null" />
+                    <x-form.input name="released_from" label="{{ __('Released From') }}" type="date" :value="$filters['released_from'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
+                    <x-form.input name="released_to" label="{{ __('Released To') }}" type="date" :value="$filters['released_to'] ?? null" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
                 @endif
-                <x-form.input name="search" label="{{ __('Search') }}" type="text" :value="$filters['search'] ?? null" placeholder="{{ __('Search occupant, site, project, area, or user') }}" />
+                <x-form.input name="search" label="{{ __('Search') }}" type="text" :value="$filters['search'] ?? null" placeholder="{{ __('Search occupant, site, project, area, or user') }}" col="col-span-12 sm:col-span-6 lg:col-span-3" mb="mb-0" />
             </div>
             <div class="flex items-center justify-end gap-3 mt-4">
                 <a href="{{ $report['route'] }}" class="h-11 px-6 rounded-full border border-[#E2E6EA] text-[#8D9BAD] inline-flex items-center">{{ __('Reset') }}</a>

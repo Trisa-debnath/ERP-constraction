@@ -18,29 +18,29 @@
             @endcan
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="relative flex items-center">
-                <input id="employeeSearchInput" type="text" placeholder="{{ __('Search by employee number, name, email, or phone…') }}" class="custom-input w-full sm:w-auto sm:min-w-[320px] !m-0">
+        <div class="table-filter-bar">
+            <div class="table-search-box">
+                <input id="employeeSearchInput" type="text" placeholder="{{ __('Search by employee number, name, email, or phone…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="w-full sm:w-[200px]">
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
                     <x-form.select2 name="employee_department_filter" :options="collect(['' => __('All Departments')])->merge($departments->pluck('name', 'id'))->toArray()" selected=""
-                        inputId="employee_department_filter" placeholder="{{ __('Filter by department') }}" />
+                        inputId="employee_department_filter" placeholder="{{ __('Filter by department') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[220px]">
+                <div class="table-filter-item">
                     <x-form.select2 name="employee_designation_filter" :options="collect(['' => __('All Designations')])->merge($designations->pluck('name', 'id'))->toArray()" selected=""
-                        inputId="employee_designation_filter" placeholder="{{ __('Filter by designation') }}" />
+                        inputId="employee_designation_filter" placeholder="{{ __('Filter by designation') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[200px]">
+                <div class="table-filter-item">
                     <x-form.select2 name="employee_site_filter" :options="collect(['' => __('All Sites')])->merge($sites->pluck('site_name', 'id'))->toArray()" selected=""
-                        inputId="employee_site_filter" placeholder="{{ __('Filter by site') }}" />
+                        inputId="employee_site_filter" placeholder="{{ __('Filter by site') }}" col="" mb="mb-0" />
                 </div>
-                <div class="w-full sm:w-[180px]">
+                <div class="table-filter-item">
                     <x-form.select2 name="employee_status_filter" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected=""
-                        inputId="employee_status_filter" placeholder="{{ __('Filter by status') }}" />
+                        inputId="employee_status_filter" placeholder="{{ __('Filter by status') }}" col="" mb="mb-0" />
                 </div>
             </div>
         </div>

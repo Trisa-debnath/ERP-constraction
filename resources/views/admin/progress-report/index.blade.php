@@ -23,14 +23,14 @@
 
         <form method="GET" class="bg-white rounded-2xl border border-[#E2E6EA] p-6">
             <div class="grid grid-cols-12 gap-4">
-                <x-form.input name="search" label="{{ __('Search') }}" :value="$filters['search']" :placeholder="__('Report number, site, summary')" col="col-span-12 md:col-span-3" />
-                <x-form.select2 name="site" label="{{ __('Site') }}" :options="$sites->pluck('site_name', 'id')->toArray()" :selected="$filters['site']" col="col-span-12 md:col-span-3" />
-                <x-form.select2 name="period_type" label="{{ __('Period Type') }}" :options="$periodTypes" :selected="$filters['period_type']" col="col-span-12 md:col-span-2" />
-                <x-form.select2 name="status" label="{{ __('Status') }}" :options="$statuses" :selected="$filters['status']" col="col-span-12 md:col-span-2" />
-                <x-form.input name="month" type="month" label="{{ __('Month') }}" :value="$filters['month']" col="col-span-12 md:col-span-2" />
+                <x-form.input name="search" label="{{ __('Search') }}" :value="$filters['search']" :placeholder="__('Report number, site, summary')" col="col-span-12 md:col-span-3" mb="mb-0" />
+                <x-form.select2 name="site" label="{{ __('Site') }}" :options="$sites->pluck('site_name', 'id')->toArray()" :selected="$filters['site']" col="col-span-12 md:col-span-3" mb="mb-0" />
+                <x-form.select2 name="period_type" label="{{ __('Period Type') }}" :options="$periodTypes" :selected="$filters['period_type']" col="col-span-12 md:col-span-2" mb="mb-0" />
+                <x-form.select2 name="status" label="{{ __('Status') }}" :options="$statuses" :selected="$filters['status']" col="col-span-12 md:col-span-2" mb="mb-0" />
+                <x-form.input name="month" type="month" label="{{ __('Month') }}" :value="$filters['month']" col="col-span-12 md:col-span-2" mb="mb-0" />
             </div>
 
-            <div class="flex items-center justify-end gap-3">
+            <div class="flex items-center justify-end gap-3 mt-4">
                 <a href="{{ route('admin.progress-reports.index') }}" class="h-11 px-5 rounded-full border border-[#E2E6EA] inline-flex items-center text-[#64748B]">
                     {{ __('Reset') }}
                 </a>

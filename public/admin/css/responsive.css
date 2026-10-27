@@ -315,3 +315,79 @@
         overflow-x: scroll;
     }
 }
+
+/* ==========================================================================
+   Responsive Filter Bar Rules
+   ========================================================================== */
+@media (min-width: 1024px) {
+    .table-search-box {
+        width: 300px;
+        min-width: 260px;
+    }
+
+    .table-filter-item {
+        width: 190px;
+    }
+
+    .table-filter-item.w-wide {
+        width: 230px;
+    }
+}
+
+@media (max-width: 1023px) and (min-width: 640px) {
+    .table-search-box {
+        width: 240px;
+        min-width: 200px;
+    }
+
+    .table-filter-item {
+        width: 165px;
+    }
+
+    .table-filter-item.w-wide {
+        width: 200px;
+    }
+}
+
+@media (max-width: 639px) {
+    .table-filter-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .table-search-box {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    .table-filter-group {
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    .table-filter-item {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* 2-column grid for mobile on pages with multiple filter controls */
+    .table-filter-grid-mobile {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .table-filter-grid-mobile .table-filter-item {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .table-filter-grid-mobile .table-filter-item.col-span-full {
+        grid-column: 1 / -1 !important;
+    }
+}

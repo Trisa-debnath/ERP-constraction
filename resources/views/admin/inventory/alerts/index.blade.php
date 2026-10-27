@@ -15,15 +15,17 @@
             </div>
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-3">
-            <div class="w-full sm:w-[180px]">
-                <x-form.select2 name="inventory_alert_status" inputId="inventory_alert_status" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" placeholder="{{ __('Filter by status') }}" />
-            </div>
-            <div class="w-full sm:w-[180px]">
-                <x-form.select2 name="inventory_alert_type" inputId="inventory_alert_type" :options="collect(['' => __('All Types')])->merge($types)->toArray()" selected="" placeholder="{{ __('Filter by type') }}" />
-            </div>
-            <div class="w-full sm:w-[180px]">
-                <x-form.select2 name="inventory_alert_store" inputId="inventory_alert_store" :options="collect(['' => __('All Stores')])->merge($stores)->toArray()" selected="" placeholder="{{ __('Filter by store') }}" />
+        <div class="table-filter-bar">
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="inventory_alert_status" inputId="inventory_alert_status" :options="collect(['' => __('All Statuses')])->merge($statuses)->toArray()" selected="" placeholder="{{ __('Filter by status') }}" col="" mb="mb-0" />
+                </div>
+                <div class="table-filter-item">
+                    <x-form.select2 name="inventory_alert_type" inputId="inventory_alert_type" :options="collect(['' => __('All Types')])->merge($types)->toArray()" selected="" placeholder="{{ __('Filter by type') }}" col="" mb="mb-0" />
+                </div>
+                <div class="table-filter-item">
+                    <x-form.select2 name="inventory_alert_store" inputId="inventory_alert_store" :options="collect(['' => __('All Stores')])->merge($stores)->toArray()" selected="" placeholder="{{ __('Filter by store') }}" col="" mb="mb-0" />
+                </div>
             </div>
         </div>
 

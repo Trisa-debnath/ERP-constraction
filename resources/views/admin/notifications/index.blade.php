@@ -35,27 +35,35 @@
             </div>
         </div>
 
-        <div class="mb-5 flex items-center gap-3 flex-wrap">
-            <div class="w-full sm:w-[200px]">
-                <x-form.select2 name="notif_site_filter"
-                    :options="collect(['' => __('All Sites')])->merge($sites)->toArray()"
-                    selected=""
-                    inputId="notif_site_filter"
-                    placeholder="{{ __('Site') }}" />
-            </div>
-            <div class="w-full sm:w-[200px]">
-                <x-form.select2 name="notif_type_filter"
-                    :options="collect(['' => __('All Types')])->merge($types)->toArray()"
-                    selected=""
-                    inputId="notif_type_filter"
-                    placeholder="{{ __('Type') }}" />
-            </div>
-            <div class="w-full sm:w-[200px]">
-                <x-form.select2 name="notif_read_filter"
-                    :options="collect(['' => __('All Status')])->merge($readOptions)->toArray()"
-                    selected=""
-                    inputId="notif_read_filter"
-                    placeholder="{{ __('Read State') }}" />
+        <div class="table-filter-bar">
+            <div class="table-filter-group table-filter-grid-mobile">
+                <div class="table-filter-item">
+                    <x-form.select2 name="notif_site_filter"
+                        :options="collect(['' => __('All Sites')])->merge($sites)->toArray()"
+                        selected=""
+                        inputId="notif_site_filter"
+                        placeholder="{{ __('Site') }}"
+                        col=""
+                        mb="mb-0" />
+                </div>
+                <div class="table-filter-item">
+                    <x-form.select2 name="notif_type_filter"
+                        :options="collect(['' => __('All Types')])->merge($types)->toArray()"
+                        selected=""
+                        inputId="notif_type_filter"
+                        placeholder="{{ __('Type') }}"
+                        col=""
+                        mb="mb-0" />
+                </div>
+                <div class="table-filter-item">
+                    <x-form.select2 name="notif_read_filter"
+                        :options="collect(['' => __('All Status')])->merge($readOptions)->toArray()"
+                        selected=""
+                        inputId="notif_read_filter"
+                        placeholder="{{ __('Read State') }}"
+                        col=""
+                        mb="mb-0" />
+                </div>
             </div>
         </div>
 

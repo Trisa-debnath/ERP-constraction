@@ -15,9 +15,9 @@
             </div>
         </div>
 
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center gap-4">
-            <div class="relative flex items-center">
-                <input id="approval_inbox_search" type="text" placeholder="{{ __('Search by request number or title…') }}" class="custom-input w-full sm:w-auto sm:min-w-[320px] !m-0">
+        <div class="table-filter-bar">
+            <div class="table-search-box">
+                <input id="approval_inbox_search" type="text" placeholder="{{ __('Search by request number or title…') }}" class="custom-input">
                 <div class="absolute left-4 top-1/2 -translate-y-1/2">
                     <img src="{{ asset('admin/assets/img/icons/search.svg') }}" alt="" class="w-4 h-4">
                 </div>

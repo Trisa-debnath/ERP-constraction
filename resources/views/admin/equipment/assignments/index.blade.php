@@ -23,11 +23,11 @@
         </div>
 
         <div class="grid grid-cols-12 gap-4 bg-white rounded-2xl border border-[#E2E6EA] p-5 mb-6">
-            <x-form.input name="equipment_assignment_search" inputId="equipment_assignment_search" label="{{ __('Search') }}" :value="request('filter_search')" placeholder="{{ __('Equipment name or code') }}" col="col-span-12 md:col-span-6 lg:col-span-4" />
-            <x-form.select2 name="equipment_assignment_equipment" inputId="equipment_assignment_equipment" label="{{ __('Equipment') }}" :options="collect(['' => __('All Equipment')])->merge($equipmentOptions)->toArray()" :selected="request('filter_equipment')" col="col-span-12 md:col-span-6 lg:col-span-3" />
-            <x-form.select2 name="equipment_assignment_site" inputId="equipment_assignment_site" label="{{ __('Site') }}" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" :selected="request('filter_site')" col="col-span-12 md:col-span-6 lg:col-span-3" />
-            <x-form.select2 name="equipment_assignment_condition" inputId="equipment_assignment_condition" label="{{ __('Condition') }}" :options="collect(['' => __('All Conditions')])->merge($conditionStatuses)->toArray()" :selected="request('filter_condition')" col="col-span-12 md:col-span-6 lg:col-span-2" />
-            <div class="col-span-12 flex items-center justify-end gap-3">
+            <x-form.input name="equipment_assignment_search" inputId="equipment_assignment_search" label="{{ __('Search') }}" :value="request('filter_search')" placeholder="{{ __('Equipment name or code') }}" col="col-span-12 md:col-span-6 lg:col-span-4" mb="mb-0" />
+            <x-form.select2 name="equipment_assignment_equipment" inputId="equipment_assignment_equipment" label="{{ __('Equipment') }}" :options="collect(['' => __('All Equipment')])->merge($equipmentOptions)->toArray()" :selected="request('filter_equipment')" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0" />
+            <x-form.select2 name="equipment_assignment_site" inputId="equipment_assignment_site" label="{{ __('Site') }}" :options="collect(['' => __('All Sites')])->merge($sites)->toArray()" :selected="request('filter_site')" col="col-span-12 md:col-span-6 lg:col-span-3" mb="mb-0" />
+            <x-form.select2 name="equipment_assignment_condition" inputId="equipment_assignment_condition" label="{{ __('Condition') }}" :options="collect(['' => __('All Conditions')])->merge($conditionStatuses)->toArray()" :selected="request('filter_condition')" col="col-span-12 md:col-span-6 lg:col-span-2" mb="mb-0" />
+            <div class="col-span-12 flex items-center justify-end gap-3 mt-2">
                 <button type="button" id="equipment_assignment_reset" class="h-11 px-5 rounded-full border border-[#E2E6EA] inline-flex items-center text-[#8D9BAD]">{{ __('Reset') }}</button>
             </div>
         </div>
