@@ -27,5 +27,7 @@ class DocumentCategorySeeder extends Seeder
                 ]
             );
         }
+
+        $this->call(DocumentRepositorySeeder::class);
     }
 }

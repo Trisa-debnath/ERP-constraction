@@ -10,6 +10,8 @@ class EquipmentSeeder extends Seeder
     {
         $this->call([
             EquipmentCategorySeeder::class,
+            EquipmentFleetSeeder::class,
+            EquipmentMaintenanceSeeder::class,
         ]);
     }
 }

@@ -15,7 +15,8 @@ class InventoryStockSeeder extends Seeder
 {
     public function run(): void
     {
-        $inventoryManager = User::query()->where('email', 'inventory@capitalicon.test')->first();
+        $inventoryManager = User::query()->where('email', 'inventory@capitalicon.test')->first()
+            ?? User::query()->first();
 
         if (! $inventoryManager) {
             $this->command?->warn('Inventory stock seeding skipped because the demo inventory manager was not found.');
@@ -34,11 +35,12 @@ class InventoryStockSeeder extends Seeder
                 continue;
             }
 
-            $referenceId = abs(crc32($row['store_code'].'|'.$row['material_code'].'|opening'));
+            $referenceId = abs(crc32($row['store_code'].'|'.$row['material_code'].'|opening_v2'));
 
             $exists = InventoryTransaction::query()
-                ->where('reference_type', 'inventory_seed')
-                ->where('reference_id', $referenceId)
+                ->where('store_id', $store->id)
+                ->where('material_id', $material->id)
+                ->where('transaction_type', 'opening_balance')
                 ->exists();
 
             if (! $exists) {
@@ -76,50 +78,201 @@ class InventoryStockSeeder extends Seeder
     private function openingBalanceData(): array
     {
         return [
+            // STR-MTA-MAIN (Metro Tower Main Material Yard)
             [
                 'store_code' => 'STR-MTA-MAIN',
                 'material_code' => 'MAT-CEM-001',
-                'quantity' => '18.000',
-                'unit_cost' => '8.9000',
-                'reorder_level' => '25.000',
-                'maximum_stock_level' => '150.000',
-                'remarks' => 'Low cement balance for podium casting sequence.',
+                'quantity' => '35.000', // Low stock! Reorder is 50.000 -> triggers low stock alert
+                'unit_cost' => '540.0000',
+                'reorder_level' => '50.000',
+                'maximum_stock_level' => '400.000',
+                'remarks' => 'Podium slab casting depleted cement lot. Needs replenishment.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-CEM-002',
+                'quantity' => '120.000',
+                'unit_cost' => '570.0000',
+                'reorder_level' => '40.000',
+                'maximum_stock_level' => '250.000',
+                'remarks' => 'OPC reserved for core column casting.',
             ],
             [
                 'store_code' => 'STR-MTA-MAIN',
                 'material_code' => 'MAT-STL-001',
-                'quantity' => '0.000',
-                'unit_cost' => '0.9800',
-                'reorder_level' => '500.000',
-                'maximum_stock_level' => '4000.000',
-                'remarks' => 'Rebar lot exhausted and pending urgent replenishment.',
+                'quantity' => '4800.000',
+                'unit_cost' => '98.5000',
+                'reorder_level' => '1500.000',
+                'maximum_stock_level' => '10000.000',
+                'remarks' => '16mm rebar stock in north staging rack.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-STL-002',
+                'quantity' => '0.000', // Out of stock! -> triggers out-of-stock alert
+                'unit_cost' => '99.0000',
+                'reorder_level' => '1200.000',
+                'maximum_stock_level' => '8000.000',
+                'remarks' => '20mm rebar bundle fully utilized for retaining wall cages.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-STL-003',
+                'quantity' => '2200.000',
+                'unit_cost' => '100.5000',
+                'reorder_level' => '800.000',
+                'maximum_stock_level' => '5000.000',
+                'remarks' => '10mm rebar for stirrups fabrication yard.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-STL-004',
+                'quantity' => '280.000',
+                'unit_cost' => '145.0000',
+                'reorder_level' => '100.000',
+                'maximum_stock_level' => '500.000',
+                'remarks' => 'Binding wire rolls in dry storage bay.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-AGG-001',
+                'quantity' => '65.000',
+                'unit_cost' => '1850.0000',
+                'reorder_level' => '20.000',
+                'maximum_stock_level' => '120.000',
+                'remarks' => 'Coarse sand bulk stock in aggregate bin #1.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-AGG-002',
+                'quantity' => '85.000',
+                'unit_cost' => '3600.0000',
+                'reorder_level' => '30.000',
+                'maximum_stock_level' => '160.000',
+                'remarks' => 'Stone aggregate stock in bin #2.',
             ],
             [
                 'store_code' => 'STR-MTA-MAIN',
                 'material_code' => 'MAT-MSN-001',
-                'quantity' => '9500.000',
-                'unit_cost' => '0.1200',
+                'quantity' => '12500.000',
+                'unit_cost' => '14.5000',
                 'reorder_level' => '3000.000',
-                'maximum_stock_level' => '8000.000',
-                'remarks' => 'Brick stock stacked above normal yard plan after bulk delivery.',
+                'maximum_stock_level' => '20000.000',
+                'remarks' => 'First class brick stack near north perimeter.',
             ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-FRM-001',
+                'quantity' => '140.000',
+                'unit_cost' => '2200.0000',
+                'reorder_level' => '40.000',
+                'maximum_stock_level' => '250.000',
+                'remarks' => 'Marine shuttering ply for podium slab formwork.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-FRM-003',
+                'quantity' => '210.000',
+                'unit_cost' => '1450.0000',
+                'reorder_level' => '60.000',
+                'maximum_stock_level' => '350.000',
+                'remarks' => 'Steel acrow props stacked on pallets.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-PPE-001',
+                'quantity' => '45.000',
+                'unit_cost' => '350.0000',
+                'reorder_level' => '25.000',
+                'maximum_stock_level' => '120.000',
+                'remarks' => 'Site safety helmets in safety officer cabinet.',
+            ],
+
+            // STR-MTA-MEP (Metro Tower MEP Cage)
             [
                 'store_code' => 'STR-MTA-MEP',
                 'material_code' => 'MAT-MEP-001',
-                'quantity' => '160.000',
-                'unit_cost' => '1.8500',
+                'quantity' => '320.000',
+                'unit_cost' => '45.0000',
                 'reorder_level' => '120.000',
-                'maximum_stock_level' => '600.000',
-                'remarks' => 'Healthy MEP conduit balance for basement rough-in.',
+                'maximum_stock_level' => '800.000',
+                'remarks' => 'Conduits for basement service installations.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MEP',
+                'material_code' => 'MAT-MEP-002',
+                'quantity' => '540.000',
+                'unit_cost' => '88.0000',
+                'reorder_level' => '200.000',
+                'maximum_stock_level' => '1200.000',
+                'remarks' => 'Copper cable coils in secure cage.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MEP',
+                'material_code' => 'MAT-PLM-001',
+                'quantity' => '110.000',
+                'unit_cost' => '240.0000',
+                'reorder_level' => '50.000',
+                'maximum_stock_level' => '300.000',
+                'remarks' => 'uPVC sanitary drainage pipes stacked horizontally.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MEP',
+                'material_code' => 'MAT-PLM-002',
+                'quantity' => '95.000',
+                'unit_cost' => '175.0000',
+                'reorder_level' => '40.000',
+                'maximum_stock_level' => '250.000',
+                'remarks' => 'PPR water supply pipe bundles.',
+            ],
+
+            // STR-MTB-FRM (Upper Structure Formwork Depot)
+            [
+                'store_code' => 'STR-MTB-FRM',
+                'material_code' => 'MAT-FRM-001',
+                'quantity' => '80.000',
+                'unit_cost' => '2200.0000',
+                'reorder_level' => '40.000',
+                'maximum_stock_level' => '250.000',
+                'remarks' => 'Advance formwork plywood for tower floors.',
             ],
             [
                 'store_code' => 'STR-MTB-FRM',
+                'material_code' => 'MAT-FRM-002',
+                'quantity' => '450.000',
+                'unit_cost' => '320.0000',
+                'reorder_level' => '150.000',
+                'maximum_stock_level' => '900.000',
+                'remarks' => 'Scaffolding pipe bundle for external staging.',
+            ],
+            [
+                'store_code' => 'STR-MTB-FRM',
+                'material_code' => 'MAT-FRM-003',
+                'quantity' => '120.000',
+                'unit_cost' => '1450.0000',
+                'reorder_level' => '60.000',
+                'maximum_stock_level' => '350.000',
+                'remarks' => 'Steel props for beam staging.',
+            ],
+
+            // STR-RVA-TEMP (River View Temporary Site Store)
+            [
+                'store_code' => 'STR-RVA-TEMP',
                 'material_code' => 'MAT-CEM-001',
-                'quantity' => '40.000',
-                'unit_cost' => '9.1000',
-                'reorder_level' => '25.000',
-                'maximum_stock_level' => '120.000',
-                'remarks' => 'Advance stock for upper structure startup.',
+                'quantity' => '15.000', // Low stock
+                'unit_cost' => '540.0000',
+                'reorder_level' => '40.000',
+                'maximum_stock_level' => '200.000',
+                'remarks' => 'Temporary security shed stock.',
+            ],
+            [
+                'store_code' => 'STR-RVA-TEMP',
+                'material_code' => 'MAT-MSN-001',
+                'quantity' => '4000.000',
+                'unit_cost' => '14.5000',
+                'reorder_level' => '2000.000',
+                'maximum_stock_level' => '10000.000',
+                'remarks' => 'Bricks for site boundary walling.',
             ],
         ];
     }

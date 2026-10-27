@@ -11,6 +11,7 @@ class InventorySeeder extends Seeder
         $this->call([
             InventoryCatalogSeeder::class,
             InventoryStockSeeder::class,
+            StockAdjustmentSeeder::class,
         ]);
     }
 }
