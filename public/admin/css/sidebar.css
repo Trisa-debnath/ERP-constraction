@@ -1,0 +1,148 @@
+.sidebar-list li {
+    margin-bottom: 10px;
+}
+
+.sidebar-list li a {
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--gray-300);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    position: relative;
+    transition: .1s linear;
+    padding-left: 15px;
+    overflow: hidden;
+}
+
+.sidebar-list li a span {
+    white-space: nowrap;
+}
+
+/* .sidebar-list li a img {
+    filter: brightness(0) saturate(100%) invert(52%) sepia(96%) saturate(2790%) hue-rotate(5deg) brightness(102%) contrast(105%);
+} */
+
+.sidebar-list li a:hover {
+    background: var(--yellow-50);
+}
+
+.sidebar-list li a.active {
+    color: var(--yellow-400);
+    background: var(--yellow-50);
+}
+
+.sidebar-list li a.active img {
+    filter: brightness(0) saturate(100%) invert(52%) sepia(96%) saturate(2790%) hue-rotate(5deg) brightness(102%) contrast(105%);
+}
+
+.sidebar-list li a.active::after {
+    position: absolute;
+    content: "";
+    border-radius: 25px;
+    width: 2.5px;
+    height: 16px;
+    background: var(--yellow-400);
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: .4s linear;
+}
+
+
+/* sidebar collapsed */
+
+
+/* sidebar default */
+.rs-sidebar-wrapper {
+    width: 307px;
+    transition: width 0.35s ease;
+}
+
+/* main content default */
+.page__body-wrapper {
+    width: calc(100% - 307px);
+    transition: all 0.35s ease;
+}
+
+.side-bar-logo {
+    position: relative;
+    width: 100px;
+    height: 40px;
+}
+
+/* both logos base state */
+.side-bar-logo .big-logo,
+.side-bar-logo .small-logo {
+    position: absolute;
+    top: 0;
+    transition: all 0.35s ease;
+}
+
+/* default visible */
+.side-bar-logo .big-logo {
+    left: 0;
+    opacity: 1;
+}
+
+.side-bar-logo .small-logo {
+    left: 100px;
+    opacity: 0;
+}
+
+.sidebar-area span {
+    opacity: 1;
+    transition: .1s linear;
+    display: block;
+}
+
+/* Icon-only collapsed sidebar is a desktop-only affordance. Below 992px the
+   sidebar becomes an off-canvas drawer (see responsive.css) and must always
+   render at full width with labels, so these rules are scoped to desktop. */
+@media (min-width: 992px) {
+    body.sidebar-collapsed .rs-sidebar-wrapper {
+        width: 90px;
+    }
+
+    body.sidebar-collapsed .page__body-wrapper {
+        width: calc(100% - 80px);
+    }
+
+    body.sidebar-collapsed .sidebar-area span {
+        color: transparent;
+    }
+
+    /* center icons */
+    body.sidebar-collapsed .sidebar-list li a {
+        gap: 0;
+        width: 48px;
+    }
+
+    body.sidebar-collapsed .sidebar-list li a.active::after {
+        height: 100%;
+        right: auto;
+        left: 0;
+    }
+
+    body.sidebar-collapsed .side-bar-logo .big-logo {
+        left: -100px;
+        opacity: 0;
+    }
+
+    body.sidebar-collapsed .side-bar-logo .small-logo {
+        left: 0;
+        opacity: 1;
+    }
+
+    body.sidebar-collapsed .sidebar-author .author-left-content {
+        display: none;
+    }
+
+    body.sidebar-collapsed .sidebar-author .icon {
+        margin: auto;
+    }
+}

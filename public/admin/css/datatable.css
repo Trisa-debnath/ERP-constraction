@@ -1,0 +1,176 @@
+.dashboard-table-shell table.dataTable thead th {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--gray-300);
+    padding: 14px 16px;
+    text-align: start;
+}
+
+.dashboard-table-shell table.dataTable thead {
+    background-color: #f1f3f5;
+    border-bottom: 2px solid #e2e6ea;
+}
+
+.dashboard-table-shell table.dataTable thead th:last-child {
+    text-align: center;
+}
+
+.dashboard-table-shell table.dataTable tbody td {
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--gray-300);
+    padding: 21px 16px;
+}
+
+.dashboard-table-shell table.dataTable tbody tr td.text-center {
+    text-align: start !important;
+}
+
+.dashboard-table-shell table.dataTable tbody tr {
+    border-bottom: 1px solid #e2e6ea;
+    transition: all 0.1s ease;
+}
+
+.dashboard-table-shell table.dataTable tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+table.dataTable {
+    border-collapse: collapse !important;
+}
+
+.dashboard-table-shell .dataTables_wrapper .dataTables_filter,
+.dashboard-table-shell .dataTables_wrapper .dataTables_length {
+    display: none;
+}
+
+.dashboard-table-shell .dataTables_wrapper .dataTables_info,
+.dashboard-table-shell .dataTables_wrapper .dataTables_paginate {
+    padding: 14px;
+    color: #8d9bad;
+    font-size: 13px;
+}
+
+.dt-bottom-row {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    background: #f1f3f5;
+    height: 56px;
+}
+
+.dataTables_info {
+    font-weight: 500;
+    font-size: 14px !important;
+    letter-spacing: -0.02em;
+    text-transform: capitalize;
+    color: #8d9bad !important;
+}
+
+.paging_simple_numbers {
+    font-weight: 500;
+    font-size: 14px !important;
+    letter-spacing: -0.02em;
+    text-transform: capitalize;
+    color: #4a5568 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    color: #fff !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+    cursor: pointer !important;
+    color: #8d9bad !important;
+}
+
+.dataTables_paginate.paging_simple_numbers span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    color: #4a5568 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:active {
+    box-shadow: inset 0 0 3px #dfdb0b !important;
+}
+
+.paginate_button {
+    background: #e2e6ea !important;
+    color: #fff !important;
+    min-width: 28px;
+    width: auto;
+    height: 28px;
+    padding: 0 6px !important;
+    border-radius: 4px;
+    border: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    color: #fff !important;
+    min-width: 28px;
+    width: auto;
+    height: 28px;
+    padding: 0 6px !important;
+    border-radius: 4px;
+    background: #FF6A00 !important;
+    border: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dataTables_paginate.paging_simple_numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.js-set-default {
+    background: #FF6A00 !important;
+}
+
+.js-set-default {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.ring-1 {
+    color: #10b981 !important;
+    background: #d1fae5 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+table.dataTable thead th.sorting:after,
+table.dataTable thead th.sorting_asc:after,
+table.dataTable thead th.sorting_desc:after {
+    position: static;
+    margin: 0;
+    content: "▼";
+    color: #FF6A00;
+    font-size: 16px;
+}
+
+div.dataTables_processing > div:last-child > div {
+    background: #FF6A00;
+}

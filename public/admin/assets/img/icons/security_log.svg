@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="0 0 25 25" version="1.1">
+<g id="surface1">
+<path style="fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(16.078432%,17.647059%,19.607843%);stroke-opacity:1;stroke-miterlimit:4;" d="M 20.91 11.11875 C 20.91 16.00875 17.35875 20.59125 12.51 21.93 C 12.18 22.02 11.82 22.02 11.49 21.93 C 6.64125 20.59125 3.09 16.00875 3.09 11.11875 L 3.09 6.73125 C 3.09 5.91 3.70875 4.98 4.48125 4.66875 L 10.05 2.38875 C 11.29875 1.87875 12.70875 1.87875 13.96125 2.38875 L 19.53 4.66875 C 20.29125 4.98 20.92125 5.91 20.92125 6.73125 Z M 20.91 11.11875 " transform="matrix(1.041667,0,0,1.041667,0,0)"/>
+<path style="fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(16.078432%,17.647059%,19.607843%);stroke-opacity:1;stroke-miterlimit:10;" d="M 12 12.49875 C 13.10625 12.49875 13.99875 11.60625 13.99875 10.5 C 13.99875 9.39375 13.10625 8.50125 12 8.50125 C 10.89375 8.50125 10.00125 9.39375 10.00125 10.5 C 10.00125 11.60625 10.89375 12.49875 12 12.49875 Z M 12 12.49875 " transform="matrix(1.041667,0,0,1.041667,0,0)"/>
+<path style="fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(16.078432%,17.647059%,19.607843%);stroke-opacity:1;stroke-miterlimit:10;" d="M 12 12.49875 L 12 15.49875 " transform="matrix(1.041667,0,0,1.041667,0,0)"/>
+</g>
+</svg>

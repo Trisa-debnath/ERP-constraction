@@ -1,0 +1,15 @@
+.order-tab-btn.active {
+    background-color: #FF6A00;
+    color: #fff;
+}
+
+.order-tab-btn.active span {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+
+#gps__tracking .map iframe {
+    width: 100%;
+    height: 100%;
+}

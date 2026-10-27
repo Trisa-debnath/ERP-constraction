@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 0 25 25" version="1.1">
+<g id="surface1">
+<rect x="0" y="0" width="25" height="25" style="fill:rgb(100%,100%,100%);fill-opacity:1;stroke:none;"/>
+<path style="fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 9 21 L 4.00125 21 C 3.44625 21 3 20.55375 3 19.99875 L 3 12.4125 C 3 12.15 3.105 11.895 3.2925 11.7075 L 11.29125 3.70875 C 11.685 3.315 12.315 3.315 12.70875 3.70875 L 20.7075 11.7075 C 20.895 11.895 21 12.15 21 12.4125 L 21 19.99875 C 21 20.55375 20.55375 21 19.99875 21 L 15 21 M 9 21 L 15 21 M 9 21 L 9 15 C 9 14.44875 9.44625 13.99875 10.00125 13.99875 L 13.99875 13.99875 C 14.55375 13.99875 15 14.44875 15 15 L 15 21 " transform="matrix(1.041667,0,0,1.041667,0,0)"/>
+</g>
+</svg>

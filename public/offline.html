@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FF6A00">
+    <title>You're offline — Construction ERP</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFF4EB;
+            color: #1f2937;
+            font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            padding: 24px;
+        }
+        .card {
+            max-width: 420px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(31, 41, 55, 0.12);
+            padding: 40px 32px;
+            text-align: center;
+        }
+        .icon {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 24px;
+            display: block;
+        }
+        h1 { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+        p { font-size: 15px; line-height: 1.6; color: #6b7280; margin-bottom: 28px; }
+        button {
+            appearance: none;
+            border: none;
+            cursor: pointer;
+            background: #FF6A00;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 10px;
+            transition: background .15s ease;
+        }
+        button:hover { background: #e85f00; }
+        .hint { margin-top: 18px; font-size: 13px; color: #9ca3af; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img class="icon" src="/pwa/icon-192.png" alt="Construction ERP">
+        <h1>You're offline</h1>
+        <p>We couldn't reach the server. Check your internet connection and try again — your work
+           on the server is safe.</p>
+        <button type="button" onclick="location.reload()">Try again</button>
+        <div class="hint">Construction ERP</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+
+/* SweetAlert2 Custom Styling */
+.swal2-popup {
+  font-family: 'Poppins', sans-serif !important;
+  border-radius: 12px !important;
+  padding: 2rem !important;
+}
+
+.swal2-title {
+  font-family: 'Lexend Deca', sans-serif !important;
+  color: var(--color-black) !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.swal2-html-container {
+  color: var(--color-gray-700) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  margin: 1rem 0 1.5rem 0 !important;
+}
+
+.swal2-icon {
+  margin: 0 auto 1rem auto !important;
+}
+
+.swal2-icon.swal2-warning {
+  border-color: var(--color-warning) !important;
+  color: var(--color-warning) !important;
+}
+
+.swal2-icon.swal2-error {
+  border-color: var(--color-error) !important;
+  color: var(--color-error) !important;
+}
+
+.swal2-icon.swal2-success {
+  border-color: var(--color-success) !important;
+  color: var(--color-success) !important;
+}
+
+.swal2-icon.swal2-info {
+  border-color: var(--color-info) !important;
+  color: var(--color-info) !important;
+}
+
+/* Confirm button styling */
+.swal2-confirm {
+  background-color: var(--color-primary, #0f766e) !important;
+  box-shadow: 0 2px 4px rgba(7, 105, 136, 0.2) !important;
+}
+
+.swal2-confirm:hover {
+  background-color: var(--color-primary-shade-700, #0b5f59) !important;
+  box-shadow: 0 4px 8px rgba(7, 105, 136, 0.3) !important;
+}
+
+.swal2-confirm:focus {
+  box-shadow: 0 0 0 3px rgba(7, 105, 136, 0.3) !important;
+}
+
+/* Cancel button styling */
+.swal2-cancel {
+  background-color: var(--color-gray-200, #e5e7eb) !important;
+  color: var(--color-gray-900, #111827) !important;
+}
+
+.swal2-cancel:hover {
+  background-color: var(--color-gray-300, #d1d5db) !important;
+}
+
+.swal2-actions {
+  gap: 0.5rem !important;
+  margin-top: 1.5rem !important;
+}
+
+/* Custom button system used by custom_sweetalert.js */
+.swal-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 138px !important;
+  height: 44px !important;
+  padding: 0 1rem !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  letter-spacing: 0.01em !important;
+  transition: all 0.2s ease !important;
+}
+
+.swal-btn-confirm {
+  color: #fff !important;
+  background: var(--color-danger, #ef4444) !important;
+  border-color: var(--color-danger, #ef4444) !important;
+  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25) !important;
+}
+
+.swal-btn-confirm:hover {
+  background: var(--color-primary-shade-700, #ef5555) !important;
+  border-color: var(--color-primary-shade-700, #ef5555) !important;
+}
+
+.swal-btn-cancel {
+  color: var(--color-gray-900, #111827) !important;
+  background: #fff !important;
+  border-color: var(--color-gray-300, #d1d5db) !important;
+}
+
+.swal-btn-cancel:hover {
+  background: var(--color-gray-100, #f3f4f6) !important;
+  border-color: var(--color-gray-400, #9ca3af) !important;
+}
+
+.swal-btn:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25) !important;
+}
+
+.swal2-backdrop-show {
+  background: rgba(0, 0, 0, 0.6) !important;
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 0 25 25" version="1.1">
+<g id="surface1">
+<path style="fill:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 6 29 L 6 3 C 6 1.895 6.895 1 8 1 L 26 1 L 26 27 " transform="matrix(0.78125,0,0,0.78125,0,0)"/>
+<path style="fill:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 26 31 L 8 31 C 6.895 31 6 30.105 6 29 C 6 27.895 6.895 27 8 27 L 26 27 Z M 26 31 " transform="matrix(0.78125,0,0,0.78125,0,0)"/>
+<path style="fill:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 17 5 L 22 5 L 22 15 L 10 15 L 10 12 " transform="matrix(0.78125,0,0,0.78125,0,0)"/>
+<path style="fill:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 10 1 L 10 9 L 12 7 L 14 9 L 14 1 Z M 10 1 " transform="matrix(0.78125,0,0,0.78125,0,0)"/>
+<path style="fill:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 9 19 L 23 19 " transform="matrix(0.78125,0,0,0.78125,0,0)"/>
+<path style="fill:none;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 9 23 L 23 23 " transform="matrix(0.78125,0,0,0.78125,0,0)"/>
+</g>
+</svg>

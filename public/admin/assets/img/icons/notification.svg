@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="0 0 25 25" version="1.1">
+<g id="surface1">
+<path style="fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 15 19.24875 C 15 20.04375 14.685 20.80875 14.1225 21.37125 C 13.56 21.93375 12.795 22.24875 12 22.24875 C 11.205 22.24875 10.44 21.93375 9.8775 21.37125 C 9.315 20.80875 9 20.04375 9 19.24875 " transform="matrix(1.041667,0,0,1.041667,0,0)"/>
+<path style="fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 5.58 18.25125 C 5.0925 18.14625 4.6575 17.86125 4.36875 17.45625 C 4.07625 17.0475 3.94875 16.545 4.0125 16.05 L 5.01 7.93875 C 5.265 6.27375 6.11625 4.755 7.4025 3.66375 C 8.68875 2.5725 10.32375 1.98 12.01125 1.99875 C 13.69875 1.98 15.33375 2.5725 16.62 3.66375 C 17.90625 4.755 18.7575 6.27375 19.0125 7.93875 L 20.01 16.05 C 20.07375 16.545 19.94625 17.04375 19.6575 17.4525 C 19.36875 17.86125 18.9375 18.1425 18.45 18.25125 C 14.22 19.245 9.81375 19.245 5.58 18.25125 Z M 5.58 18.25125 " transform="matrix(1.041667,0,0,1.041667,0,0)"/>
+</g>
+</svg>

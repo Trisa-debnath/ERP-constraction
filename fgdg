@@ -1,0 +1,134 @@
+
+        <!-- ERP Modules -->
+        <x-sidebar.group :title="__('ERP Modules')">
+            <x-sidebar.dropdown href="{{ route('admin.projects.index') }}" :title="__('Projects & Sites')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->routeIs('admin.projects.*') || request()->routeIs('admin.sites.*')">
+                <x-sidebar.sublink href="{{ route('admin.projects.index') }}" :title="__('Projects')" :active="request()->routeIs('admin.projects.*')" />
+                <x-sidebar.sublink href="{{ route('admin.sites.index') }}" :title="__('Sites')" :active="request()->routeIs('admin.sites.*')" />
+                <x-sidebar.sublink href="#" :title="__('Site Assignments')" />
+                <x-sidebar.sublink href="#" :title="__('Site Overview')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Progress Management')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('progress*') || request()->is('daily-reports*') || request()->is('weekly-reports*') || request()->is('monthly-reports*')">
+                <x-sidebar.sublink href="#" :title="__('Daily Reports')" />
+                <x-sidebar.sublink href="#" :title="__('Weekly Reports')" />
+                <x-sidebar.sublink href="#" :title="__('Monthly Reports')" />
+                <x-sidebar.sublink href="#" :title="__('Progress Analytics')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Documents')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('documents*') || request()->is('folders*') || request()->is('categories*')">
+                <x-sidebar.sublink href="#" :title="__('File Repository')" />
+                <x-sidebar.sublink href="#" :title="__('Categories')" />
+                <x-sidebar.sublink href="#" :title="__('Folders')" />
+                <x-sidebar.sublink href="#" :title="__('Archived Documents')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Inventory')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('inventory*') || request()->is('materials*') || request()->is('stores*')">
+                <x-sidebar.sublink href="#" :title="__('Materials')" />
+                <x-sidebar.sublink href="#" :title="__('Categories')" />
+                <x-sidebar.sublink href="#" :title="__('Units')" />
+                <x-sidebar.sublink href="#" :title="__('Stores')" />
+                <x-sidebar.sublink href="#" :title="__('Current Stock')" />
+                <x-sidebar.sublink href="#" :title="__('Stock Ledger')" />
+                <x-sidebar.sublink href="#" :title="__('Stock Adjustment')" />
+                <x-sidebar.sublink href="#" :title="__('Inventory Alerts')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Purchasing')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('purchasing*') || request()->is('purchase-requests*') || request()->is('purchases*')">
+                <x-sidebar.sublink href="#" :title="__('Reorder Alerts')" />
+                <x-sidebar.sublink href="#" :title="__('Purchase Requests')" />
+                <x-sidebar.sublink href="#" :title="__('Approvals')" />
+                <x-sidebar.sublink href="#" :title="__('Purchases')" />
+                <x-sidebar.sublink href="#" :title="__('Goods Receipts')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Material Issuance')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('material-issuance*') || request()->is('issuance*')">
+                <x-sidebar.sublink href="#" :title="__('Requests')" />
+                <x-sidebar.sublink href="#" :title="__('Manager Approvals')" />
+                <x-sidebar.sublink href="#" :title="__('Office Confirmations')" />
+                <x-sidebar.sublink href="#" :title="__('Ready to Issue')" />
+                <x-sidebar.sublink href="#" :title="__('Issuance History')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Material Transfers')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('material-transfers*') || request()->is('transfers*')">
+                <x-sidebar.sublink href="#" :title="__('Transfer Requests')" />
+                <x-sidebar.sublink href="#" :title="__('Approvals')" />
+                <x-sidebar.sublink href="#" :title="__('Dispatch')" />
+                <x-sidebar.sublink href="#" :title="__('In Transit')" />
+                <x-sidebar.sublink href="#" :title="__('Receiving')" />
+                <x-sidebar.sublink href="#" :title="__('Transfer History')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('HR & Attendance')" icon="admin/assets/img/icons/user-basket.svg"
+                :active="request()->is('employees*') || request()->is('departments*') || request()->is('attendance*')">
+                <x-sidebar.sublink href="#" :title="__('Employees')" />
+                <x-sidebar.sublink href="#" :title="__('Departments')" />
+                <x-sidebar.sublink href="#" :title="__('Designations')" />
+                <x-sidebar.sublink href="#" :title="__('Site Assignments')" />
+                <x-sidebar.sublink href="#" :title="__('Daily Attendance')" />
+                <x-sidebar.sublink href="#" :title="__('Monthly Attendance')" />
+                <x-sidebar.sublink href="#" :title="__('Attendance Reports')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Occupancy')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('occupancy*') || request()->is('occupants*')">
+                <x-sidebar.sublink href="#" :title="__('Occupants')" />
+                <x-sidebar.sublink href="#" :title="__('Active Allocations')" />
+                <x-sidebar.sublink href="#" :title="__('New Allocation')" />
+                <x-sidebar.sublink href="#" :title="__('Transfers')" />
+                <x-sidebar.sublink href="#" :title="__('Occupancy History')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Equipment')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('equipment*') || request()->is('fleet*')">
+                <x-sidebar.sublink href="#" :title="__('Equipment Register')" />
+                <x-sidebar.sublink href="#" :title="__('Site Assignments')" />
+                <x-sidebar.sublink href="#" :title="__('Arrival Records')" />
+                <x-sidebar.sublink href="#" :title="__('Dispatch Records')" />
+                <x-sidebar.sublink href="#" :title="__('Movements')" />
+                <x-sidebar.sublink href="#" :title="__('Equipment Reports')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Maintenance')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('maintenance*') || request()->is('services*')">
+                <x-sidebar.sublink href="#" :title="__('Maintenance Dashboard')" />
+                <x-sidebar.sublink href="#" :title="__('Upcoming Services')" />
+                <x-sidebar.sublink href="#" :title="__('Maintenance Records')" />
+                <x-sidebar.sublink href="#" :title="__('Approval Queue')" />
+                <x-sidebar.sublink href="#" :title="__('Maintenance Costs')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Approvals')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('approvals*') || request()->is('pending-approvals*')">
+                <x-sidebar.sublink href="#" :title="__('My Pending Approvals')" />
+                <x-sidebar.sublink href="#" :title="__('Approval History')" />
+                <x-sidebar.sublink href="#" :title="__('Approval Summary')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Reports')" icon="admin/assets/img/icons/objects-column.svg"
+                :active="request()->is('reports*') || request()->is('exports*')">
+                <x-sidebar.sublink href="#" :title="__('Project Reports')" />
+                <x-sidebar.sublink href="#" :title="__('Inventory Reports')" />
+                <x-sidebar.sublink href="#" :title="__('Attendance Reports')" />
+                <x-sidebar.sublink href="#" :title="__('Occupancy Reports')" />
+                <x-sidebar.sublink href="#" :title="__('Equipment Reports')" />
+                <x-sidebar.sublink href="#" :title="__('Custom Exports')" />
+            </x-sidebar.dropdown>
+
+            <x-sidebar.dropdown href="#" :title="__('Administration')" icon="admin/assets/img/icons/setting-01.svg"
+                :active="request()->routeIs('admin.users.*') || request()->routeIs('admin.roles.*') || request()->is('general-setting*') || request()->is('company-profile*') || request()->routeIs('admin.activity-logs.*') || request()->routeIs('admin.system-log.*')">
+                <x-sidebar.sublink href="{{ route('admin.users.index') }}" :title="__('Users')" :active="request()->routeIs('admin.users.*')" />
+                <x-sidebar.sublink href="{{ route('admin.roles.index') }}" :title="__('Roles & Permissions')" :active="request()->routeIs('admin.roles.*')" />
+                <x-sidebar.sublink href="{{ route('admin.general-setting.index') }}" :title="__('Company Profile')" :active="request()->is('general-setting*') || request()->is('company-profile*')" />
+                <x-sidebar.sublink href="#" :title="__('Document Settings')" />
+                <x-sidebar.sublink href="#" :title="__('Notifications')" />
+                <x-sidebar.sublink href="{{ route('admin.activity-logs.index') }}" :title="__('Activity Logs')" :active="request()->routeIs('admin.activity-logs.*')" />
+                <x-sidebar.sublink href="{{ route('admin.system-log.index') }}" :title="__('Backup Logs')" :active="request()->routeIs('admin.system-log.*')" />
+            </x-sidebar.dropdown>
+        </x-sidebar.group>
