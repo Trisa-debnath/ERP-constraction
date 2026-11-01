@@ -67,6 +67,7 @@ use App\Http\Controllers\Backend\Purchasing\PurchaseReorderRequestController;
 use App\Http\Controllers\Backend\Purchasing\PurchaseReturnController;
 use App\Http\Controllers\Backend\Reports\InventoryReportController;
 use App\Http\Controllers\Backend\Reports\LabourSummaryReportController;
+use App\Http\Controllers\Backend\Reports\ProjectCostForecastReportController;
 use App\Http\Controllers\Backend\Reports\ProjectSiteReportController;
 use App\Http\Controllers\Backend\Reports\ReportExportController;
 use App\Http\Controllers\Backend\Reports\SubcontractorSummaryReportController;
@@ -162,6 +163,8 @@ Route::name('admin.')->group(function () {
             Route::get('/project-site', [ProjectSiteReportController::class, 'index'])->name('project-site.index');
             Route::get('/subcontractor-summary', [SubcontractorSummaryReportController::class, 'index'])->name('subcontractor-summary.index');
             Route::get('/labour-summary', [LabourSummaryReportController::class, 'index'])->name('labour-summary.index');
+            Route::get('/cost-forecast', [ProjectCostForecastReportController::class, 'index'])->name('cost-forecast.index');
+            Route::get('/cost-forecast/print', [ProjectCostForecastReportController::class, 'print'])->name('cost-forecast.print');
             Route::get('/inventory', [InventoryReportController::class, 'index'])->name('inventory.index');
             Route::prefix('inventory-reports')->name('inventory.')->group(function () {
                 Route::get('/stock', [InventoryReportController::class, 'stock'])->name('stock.index');

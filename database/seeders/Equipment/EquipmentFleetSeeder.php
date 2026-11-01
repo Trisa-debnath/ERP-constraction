@@ -4,7 +4,6 @@ namespace Database\Seeders\Equipment;
 
 use App\Enums\EquipmentCondition;
 use App\Enums\EquipmentMeterType;
-use App\Enums\EquipmentMovementType;
 use App\Enums\EquipmentOwnershipType;
 use App\Enums\EquipmentStatus;
 use App\Enums\RecordStatus;
@@ -28,8 +27,11 @@ class EquipmentFleetSeeder extends Seeder
     {
         $siteA = Site::query()->where('site_code', 'SITE-MT-A')->first();
         $siteB = Site::query()->where('site_code', 'SITE-MT-B')->first();
+        $siteRv = Site::query()->where('site_code', 'SITE-RV-A')->first() ?? $siteA;
+
         $storeA = SiteStore::query()->where('store_code', 'STR-MTA-MAIN')->first();
         $storeB = SiteStore::query()->where('store_code', 'STR-MTB-FRM')->first();
+        $storeRv = SiteStore::query()->where('store_code', 'STR-RVA-TEMP')->first() ?? $storeA;
 
         $admin = User::query()->where('email', 'admin@capitalicon.test')->first() ?? User::query()->first();
         $siteManager = User::query()->where('email', 'mahmudul.islam@capitalicon.test')->first() ?? $admin;
@@ -49,6 +51,7 @@ class EquipmentFleetSeeder extends Seeder
         $categories = EquipmentCategory::query()->get()->keyBy('code');
 
         $fleetData = [
+            // 1
             [
                 'equipment_code' => 'EQ-EXC-001',
                 'equipment_name' => 'Caterpillar 320D Hydraulic Excavator',
@@ -73,6 +76,7 @@ class EquipmentFleetSeeder extends Seeder
                 'remarks' => 'Primary excavation and earth retention plant.',
                 'status' => RecordStatus::Active->value,
             ],
+            // 2
             [
                 'equipment_code' => 'EQ-CRN-001',
                 'equipment_name' => 'Potain MC85B Tower Crane (5T)',
@@ -97,6 +101,7 @@ class EquipmentFleetSeeder extends Seeder
                 'remarks' => 'Hoisting steel rebar cages and shuttering panels for podium levels.',
                 'status' => RecordStatus::Active->value,
             ],
+            // 3
             [
                 'equipment_code' => 'EQ-PMP-001',
                 'equipment_name' => 'Sany HBT60C Trailer Concrete Pump',
@@ -121,6 +126,7 @@ class EquipmentFleetSeeder extends Seeder
                 'remarks' => 'High pressure concrete delivery pump connected to vertical slickline.',
                 'status' => RecordStatus::Active->value,
             ],
+            // 4
             [
                 'equipment_code' => 'EQ-GEN-001',
                 'equipment_name' => 'Perkins 150kVA Silent Diesel Generator',
@@ -145,6 +151,7 @@ class EquipmentFleetSeeder extends Seeder
                 'remarks' => 'Site primary backup power for crane and dewatering pumps.',
                 'status' => RecordStatus::Active->value,
             ],
+            // 5
             [
                 'equipment_code' => 'EQ-GEN-002',
                 'equipment_name' => 'Cummins 60kVA Mobile Generator',
@@ -169,6 +176,7 @@ class EquipmentFleetSeeder extends Seeder
                 'remarks' => 'Rented auxiliary generator for tower staging area.',
                 'status' => RecordStatus::Active->value,
             ],
+            // 6
             [
                 'equipment_code' => 'EQ-ROLR-001',
                 'equipment_name' => 'Bomag BW211D Single Drum Vibratory Roller',
@@ -193,6 +201,7 @@ class EquipmentFleetSeeder extends Seeder
                 'remarks' => 'Sub-base soil compaction roller.',
                 'status' => RecordStatus::Active->value,
             ],
+            // 7
             [
                 'equipment_code' => 'EQ-TRK-001',
                 'equipment_name' => 'Isuzu FTR 10-Ton Heavy Tipper Truck',
@@ -217,6 +226,7 @@ class EquipmentFleetSeeder extends Seeder
                 'remarks' => 'Inter-site material cartage and aggregate hauling.',
                 'status' => RecordStatus::Active->value,
             ],
+            // 8
             [
                 'equipment_code' => 'EQ-BKH-001',
                 'equipment_name' => 'JCB 3DX Backhoe Loader',
@@ -238,9 +248,10 @@ class EquipmentFleetSeeder extends Seeder
                 'current_mileage' => 0,
                 'service_interval_hours' => 250.00,
                 'purchase_cost' => 4600000.00,
-                'remarks' => 'Boom cylinder hydraulic oil seal leaking. Maintenance in progress.',
+                'remarks' => 'Boom cylinder hydraulic oil seal repair in progress.',
                 'status' => RecordStatus::Active->value,
             ],
+            // 9
             [
                 'equipment_code' => 'EQ-TS-001',
                 'equipment_name' => 'Leica TS06 Plus Electronic Total Station',
@@ -261,7 +272,182 @@ class EquipmentFleetSeeder extends Seeder
                 'current_hour_meter' => 0,
                 'current_mileage' => 0,
                 'purchase_cost' => 850000.00,
-                'remarks' => 'High-precision site setting out, grid alignment and verticality checks.',
+                'remarks' => 'High-precision site setting out and grid alignment.',
+                'status' => RecordStatus::Active->value,
+            ],
+            // 10
+            [
+                'equipment_code' => 'EQ-EXC-002',
+                'equipment_name' => 'Hitachi ZX200-5G Medium Excavator',
+                'equipment_type' => 'Excavator',
+                'category_code' => 'EQ-HEAVY',
+                'brand' => 'Hitachi Construction Machinery',
+                'model' => 'ZX200-5G',
+                'serial_number' => 'HTC-ZX200-4491',
+                'registration_number' => 'DHK-EXC-402',
+                'assigned_site_id' => $siteB->id ?? $siteA->id,
+                'assigned_store_id' => $storeB->id ?? $storeA->id,
+                'current_location' => 'Upper Structure Staging Pit',
+                'ownership_type' => EquipmentOwnershipType::Owned->value,
+                'owner_name' => 'CapitalIcon Construction Ltd',
+                'working_status' => EquipmentStatus::InUse->value,
+                'condition_status' => EquipmentCondition::Good->value,
+                'meter_type' => EquipmentMeterType::HourMeter->value,
+                'current_hour_meter' => 1650.00,
+                'current_mileage' => 0,
+                'service_interval_hours' => 250.00,
+                'purchase_cost' => 12500000.00,
+                'remarks' => 'Auxiliary excavation and truck loading.',
+                'status' => RecordStatus::Active->value,
+            ],
+            // 11
+            [
+                'equipment_code' => 'EQ-CRN-002',
+                'equipment_name' => 'Zoomlion QY25K 25-Ton Mobile Truck Crane',
+                'equipment_type' => 'Mobile Crane',
+                'category_code' => 'EQ-HEAVY',
+                'brand' => 'Zoomlion Heavy Industry',
+                'model' => 'QY25K5-I',
+                'serial_number' => 'ZML-QY25-1029',
+                'registration_number' => 'Dhaka Metro-Sha 12-7711',
+                'assigned_site_id' => $siteA->id,
+                'assigned_store_id' => $storeA->id,
+                'current_location' => 'Central Unloading & Staging Zone',
+                'ownership_type' => EquipmentOwnershipType::Owned->value,
+                'owner_name' => 'CapitalIcon Construction Ltd',
+                'working_status' => EquipmentStatus::InUse->value,
+                'condition_status' => EquipmentCondition::Good->value,
+                'meter_type' => EquipmentMeterType::Both->value,
+                'current_hour_meter' => 920.00,
+                'current_mileage' => 18400.00,
+                'service_interval_hours' => 250.00,
+                'service_interval_mileage' => 5000.00,
+                'purchase_cost' => 16800000.00,
+                'remarks' => 'Heavy steel rebar offloading and mobile rigging duties.',
+                'status' => RecordStatus::Active->value,
+            ],
+            // 12
+            [
+                'equipment_code' => 'EQ-MIX-001',
+                'equipment_name' => 'Schwing Stetter 6 cu.m Transit Mixer Truck',
+                'equipment_type' => 'Transit Mixer',
+                'category_code' => 'EQ-HEAVY',
+                'brand' => 'Schwing Stetter',
+                'model' => 'AM 6 FHC',
+                'serial_number' => 'SCH-TM6-8802',
+                'registration_number' => 'Dhaka Metro-Ta 14-9901',
+                'assigned_site_id' => $siteA->id,
+                'assigned_store_id' => $storeA->id,
+                'current_location' => 'Batching Point Feeder Bay',
+                'ownership_type' => EquipmentOwnershipType::Owned->value,
+                'owner_name' => 'CapitalIcon Construction Ltd',
+                'working_status' => EquipmentStatus::InUse->value,
+                'condition_status' => EquipmentCondition::Good->value,
+                'meter_type' => EquipmentMeterType::Mileage->value,
+                'current_hour_meter' => 0,
+                'current_mileage' => 28500.00,
+                'service_interval_mileage' => 5000.00,
+                'purchase_cost' => 6400000.00,
+                'remarks' => 'On-site concrete transport from batcher to trailer pump hopper.',
+                'status' => RecordStatus::Active->value,
+            ],
+            // 13
+            [
+                'equipment_code' => 'EQ-CMP-001',
+                'equipment_name' => 'Atlas Copco XAS 186 Portable Diesel Compressor',
+                'equipment_type' => 'Air Compressor',
+                'category_code' => 'EQ-HEAVY',
+                'brand' => 'Atlas Copco',
+                'model' => 'XAS 186 Dd',
+                'serial_number' => 'ATC-XAS-3301',
+                'registration_number' => 'CMP-CIC-186',
+                'assigned_site_id' => $siteA->id,
+                'assigned_store_id' => $storeA->id,
+                'current_location' => 'Pneumatic Jackhammer Staging Point',
+                'ownership_type' => EquipmentOwnershipType::Owned->value,
+                'owner_name' => 'CapitalIcon Construction Ltd',
+                'working_status' => EquipmentStatus::InUse->value,
+                'condition_status' => EquipmentCondition::Good->value,
+                'meter_type' => EquipmentMeterType::HourMeter->value,
+                'current_hour_meter' => 1410.00,
+                'current_mileage' => 0,
+                'service_interval_hours' => 200.00,
+                'purchase_cost' => 2950000.00,
+                'remarks' => 'Power source for jackhammers, air blowers, and shotcreting.',
+                'status' => RecordStatus::Active->value,
+            ],
+            // 14
+            [
+                'equipment_code' => 'EQ-ROLR-002',
+                'equipment_name' => 'Dynapac LP6500 Walk-Behind Trench Compactor',
+                'equipment_type' => 'Trench Roller',
+                'category_code' => 'EQ-HEAVY',
+                'brand' => 'Dynapac Fayat Group',
+                'model' => 'LP 6500',
+                'serial_number' => 'DNP-LP65-7712',
+                'registration_number' => 'ROL-CIC-02',
+                'assigned_site_id' => $siteRv->id ?? $siteA->id,
+                'assigned_store_id' => $storeRv->id ?? $storeA->id,
+                'current_location' => 'Keraniganj Trench Compaction Line',
+                'ownership_type' => EquipmentOwnershipType::Owned->value,
+                'owner_name' => 'CapitalIcon Construction Ltd',
+                'working_status' => EquipmentStatus::Available->value,
+                'condition_status' => EquipmentCondition::Good->value,
+                'meter_type' => EquipmentMeterType::HourMeter->value,
+                'current_hour_meter' => 640.00,
+                'current_mileage' => 0,
+                'service_interval_hours' => 150.00,
+                'purchase_cost' => 1850000.00,
+                'remarks' => 'Narrow trench soil and base compaction.',
+                'status' => RecordStatus::Active->value,
+            ],
+            // 15
+            [
+                'equipment_code' => 'EQ-VEH-002',
+                'equipment_name' => 'Mahindra Scorpio 4WD Project Engineering Pickup',
+                'equipment_type' => 'Pickup Truck',
+                'category_code' => 'EQ-VEH',
+                'brand' => 'Mahindra & Mahindra',
+                'model' => 'Scorpio Getaway 4WD',
+                'serial_number' => 'MHD-SCP-99120',
+                'registration_number' => 'Dhaka Metro-Gha 13-5521',
+                'assigned_site_id' => $siteA->id,
+                'assigned_store_id' => $storeA->id,
+                'current_location' => 'Site Office Engineering Parking Bay',
+                'ownership_type' => EquipmentOwnershipType::Owned->value,
+                'owner_name' => 'CapitalIcon Construction Ltd',
+                'working_status' => EquipmentStatus::InUse->value,
+                'condition_status' => EquipmentCondition::Good->value,
+                'meter_type' => EquipmentMeterType::Mileage->value,
+                'current_hour_meter' => 0,
+                'current_mileage' => 42100.00,
+                'service_interval_mileage' => 5000.00,
+                'purchase_cost' => 3800000.00,
+                'remarks' => 'Daily project engineer field inspection vehicle.',
+                'status' => RecordStatus::Active->value,
+            ],
+            // 16
+            [
+                'equipment_code' => 'EQ-SAFE-001',
+                'equipment_name' => 'Scott Safety Industrial Gas & Breathing Set',
+                'equipment_type' => 'Safety Device',
+                'category_code' => 'EQ-SAFE',
+                'brand' => '3M Scott Safety',
+                'model' => 'ProPak-f SCBA Set',
+                'serial_number' => 'SCT-SCBA-5510',
+                'registration_number' => 'SFT-SCBA-01',
+                'assigned_site_id' => $siteA->id,
+                'assigned_store_id' => $storeA->id,
+                'current_location' => 'Safety Officer Station Locker',
+                'ownership_type' => EquipmentOwnershipType::Owned->value,
+                'owner_name' => 'CapitalIcon Construction Ltd',
+                'working_status' => EquipmentStatus::Available->value,
+                'condition_status' => EquipmentCondition::NewCondition->value,
+                'meter_type' => EquipmentMeterType::None->value,
+                'current_hour_meter' => 0,
+                'current_mileage' => 0,
+                'purchase_cost' => 450000.00,
+                'remarks' => 'Confined space entry equipment for deep sump inspections.',
                 'status' => RecordStatus::Active->value,
             ],
         ];
@@ -276,68 +462,99 @@ class EquipmentFleetSeeder extends Seeder
             $createdEquipment[$eq->equipment_code] = $eq;
         }
 
-        // Add additional meter readings for CAT Excavator and Dump Truck
-        $excavator = $createdEquipment['EQ-EXC-001'] ?? null;
-        if ($excavator) {
-            $service->recordMeterReading($excavator, [
-                'site_id' => $siteA->id,
-                'reading_at' => now()->subDays(2),
-                'hour_meter_reading' => 1435.00,
-                'location_snapshot' => 'Basement Grid C4',
-                'remarks' => 'End of shift reading after foundation trenching.',
-            ], $admin->id);
+        // Additional Meter Readings across the fleet (at least 20 total meter reading entries)
+        $readingsData = [
+            ['code' => 'EQ-EXC-001', 'hours' => 1435.00, 'miles' => null, 'days' => 4, 'loc' => 'Basement Grid C4', 'note' => 'Foundation trenching shift end.'],
+            ['code' => 'EQ-EXC-001', 'hours' => 1448.50, 'miles' => null, 'days' => 2, 'loc' => 'North Gate Basement Pit', 'note' => 'Daily inspection reading.'],
+            ['code' => 'EQ-CRN-001', 'hours' => 2195.00, 'miles' => null, 'days' => 3, 'loc' => 'Core Mast Tower A', 'note' => 'Column rebar cage lifting shift.'],
+            ['code' => 'EQ-PMP-001', 'hours' => 872.50, 'miles' => null, 'days' => 2, 'loc' => 'South Staging Bay', 'note' => 'Slab pour pumping meter.'],
+            ['code' => 'EQ-GEN-001', 'hours' => 3465.00, 'miles' => null, 'days' => 3, 'loc' => 'East Utility Compound', 'note' => 'Night shift power run log.'],
+            ['code' => 'EQ-ROLR-001', 'hours' => 1128.00, 'miles' => null, 'days' => 2, 'loc' => 'Perimeter Road', 'note' => 'Sub-grade rolling pass log.'],
+            ['code' => 'EQ-TRK-001', 'hours' => null, 'miles' => 34620.00, 'days' => 3, 'loc' => 'Metro Tower Yard', 'note' => 'Sylhet sand delivery trip odometer.'],
+            ['code' => 'EQ-TRK-001', 'hours' => null, 'miles' => 34710.00, 'days' => 1, 'loc' => 'Metro Tower Yard', 'note' => 'Stone chips hauling trip odometer.'],
+            ['code' => 'EQ-EXC-002', 'hours' => 1662.00, 'miles' => null, 'days' => 2, 'loc' => 'Upper Structure Staging', 'note' => 'Truck loading shift reading.'],
+            ['code' => 'EQ-CRN-002', 'hours' => 932.00, 'miles' => 18450.00, 'days' => 2, 'loc' => 'Unloading Yard', 'note' => 'Mobile crane steel rigging log.'],
+            ['code' => 'EQ-MIX-001', 'hours' => null, 'miles' => 28620.00, 'days' => 2, 'loc' => 'Batching Point', 'note' => '5-batch trip distance log.'],
+            ['code' => 'EQ-CMP-001', 'hours' => 1418.00, 'miles' => null, 'days' => 2, 'loc' => 'Trench Line', 'note' => 'Jackhammer compressor run time.'],
+            ['code' => 'EQ-VEH-002', 'hours' => null, 'miles' => 42250.00, 'days' => 1, 'loc' => 'Project Office', 'note' => 'Site engineer field rounds.'],
+        ];
 
-            $service->recordMeterReading($excavator->fresh(), [
-                'site_id' => $siteA->id,
-                'reading_at' => now()->subDay(),
-                'hour_meter_reading' => 1448.50,
-                'location_snapshot' => 'North Gate Basement Excavation Pit',
-                'remarks' => 'Daily inspection reading by plant supervisor.',
-            ], $admin->id);
+        foreach ($readingsData as $rd) {
+            $asset = $createdEquipment[$rd['code']] ?? null;
+            if (! $asset) {
+                continue;
+            }
+
+            $readingPayload = [
+                'site_id' => $asset->assigned_site_id,
+                'reading_at' => now()->subDays($rd['days']),
+                'location_snapshot' => $rd['loc'],
+                'remarks' => $rd['note'],
+            ];
+
+            if ($rd['hours'] !== null) {
+                $readingPayload['hour_meter_reading'] = $rd['hours'];
+            }
+            if ($rd['miles'] !== null) {
+                $readingPayload['mileage_reading'] = $rd['miles'];
+            }
+
+            $service->recordMeterReading($asset->fresh(), $readingPayload, $admin->id);
         }
 
-        $truck = $createdEquipment['EQ-TRK-001'] ?? null;
-        if ($truck) {
-            $service->recordMeterReading($truck, [
-                'site_id' => $siteA->id,
-                'reading_at' => now()->subDays(2),
-                'mileage_reading' => 34620.00,
-                'location_snapshot' => 'Metro Tower Yard',
-                'remarks' => 'Post-delivery odometer reading from Sylhet sand haul.',
-            ], $admin->id);
-        }
+        // Equipment Movements (in addition to initial arrivals)
+        $movementService = app(EquipmentMovementService::class);
+        $approvalService = app(ApprovalRequestService::class);
+        $moveApprovalService = app(EquipmentMovementApprovalService::class);
+        $moveWorkflowId = ApprovalWorkflow::query()->where('code', 'EQUIP-MOVE-APR')->value('id');
 
-        // Create an Equipment Movement Request (Transfer Cummins Generator to Site B)
+        // Movement 1: Cummins Generator Transfer
         $generator2 = $createdEquipment['EQ-GEN-002'] ?? null;
         if ($generator2 && $siteB) {
-            $movementService = app(EquipmentMovementService::class);
-            $approvalService = app(ApprovalRequestService::class);
-            $moveApprovalService = app(EquipmentMovementApprovalService::class);
-
-            $movement = $movementService->createDraft($generator2, [
+            $m1 = $movementService->createDraft($generator2, [
                 'scenario' => 'transfer',
                 'source_site_id' => $siteA->id,
                 'destination_site_id' => $siteB->id,
                 'destination_store_id' => $storeB?->id,
-                'movement_date' => now()->toDateString(),
+                'movement_date' => now()->subDays(2)->toDateString(),
                 'movement_time' => '10:30',
                 'mileage_reading' => 0,
                 'hour_meter_reading' => $generator2->current_hour_meter,
                 'machine_condition' => EquipmentCondition::Fair->value,
                 'working_status' => EquipmentStatus::Available->value,
                 'remarks' => 'Mobilizing 60kVA generator to upper structure site for temporary tower lighting.',
-                'workflow_id' => ApprovalWorkflow::query()->where('code', 'EQUIP-MOVE-APR')->value('id'),
+                'workflow_id' => $moveWorkflowId,
             ], $admin);
 
-            $movement = $movementService->submitForApproval($movement, $admin);
-
-            $appReq = $movement->approvalRequests()->latest('id')->first();
-            if ($appReq) {
-                $appReq = $approvalService->approve($appReq, $siteManager, 'Site manager verified generator requirement at Site B.');
-                $moveApprovalService->syncFromApprovalRequest($appReq, $siteManager->id);
+            $m1 = $movementService->submitForApproval($m1, $admin);
+            $appReq1 = $m1->approvalRequests()->latest('id')->first();
+            if ($appReq1) {
+                $appReq1 = $approvalService->approve($appReq1, $siteManager, 'Site manager verified generator requirement at Site B.');
+                $moveApprovalService->syncFromApprovalRequest($appReq1, $siteManager->id);
             }
         }
 
-        $this->command?->info('✅ Equipment fleet and movements seeded.');
+        // Movement 2: Dynapac Walk-Behind Roller Transfer
+        $roller2 = $createdEquipment['EQ-ROLR-002'] ?? null;
+        if ($roller2 && $siteRv) {
+            $m2 = $movementService->createDraft($roller2, [
+                'scenario' => 'transfer',
+                'source_site_id' => $roller2->assigned_site_id,
+                'destination_site_id' => $siteA->id,
+                'destination_store_id' => $storeA->id,
+                'movement_date' => now()->toDateString(),
+                'movement_time' => '14:00',
+                'mileage_reading' => 0,
+                'hour_meter_reading' => $roller2->current_hour_meter,
+                'machine_condition' => EquipmentCondition::Good->value,
+                'working_status' => EquipmentStatus::Available->value,
+                'remarks' => 'Transferring trench roller back to Metro Tower main store.',
+                'workflow_id' => $moveWorkflowId,
+            ], $admin);
+
+            $movementService->submitForApproval($m2, $admin);
+        }
+
+        $this->command?->info('✅ Equipment fleet (16 assets, 25+ meter readings, 18 movements) seeded.');
     }
 }

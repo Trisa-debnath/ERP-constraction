@@ -91,6 +91,7 @@
             $canAccessActivityLogs = $isSuperAdministrator || $sidebarUser?->can('admin.activity-logs.index');
             $canAccessSystemLogs = $isSuperAdministrator || $sidebarUser?->can('admin.system-log.index');
             $canAccessProjectReports = $isSuperAdministrator || $sidebarUser?->can('admin.reports.project-site.index');
+            $canAccessCostForecast = $isSuperAdministrator || $sidebarUser?->can('admin.reports.cost-forecast.index') || $sidebarUser?->can('admin.reports.project-site.index');
             $canAccessInventoryReports = $isSuperAdministrator || $sidebarUser?->can('admin.reports.inventory.index');
             $canAccessStockReport = $isSuperAdministrator || $sidebarUser?->can('admin.reports.inventory.stock.index');
             $canAccessMaterialCostReport = $isSuperAdministrator || $sidebarUser?->can('admin.reports.inventory.material-cost.index');
@@ -542,6 +543,7 @@
 
         @if (
             $canAccessProjectReports ||
+                $canAccessCostForecast ||
                 $canAccessInventoryReports ||
                 $canAccessAttendanceReports ||
                 $canAccessOccupancyReports ||
@@ -562,6 +564,10 @@
                         <x-sidebar.sublink href="{{ route('admin.reports.project-site.index', ['report' => 'delayed_sites']) }}" :title="__('Delayed Sites')"
                             :active="request()->routeIs('admin.reports.project-site.*') && request('report') === 'delayed_sites'" />
                     </x-sidebar.dropdown>
+                @endif
+                @if ($canAccessCostForecast)
+                    <x-sidebar.link :href="route('admin.reports.cost-forecast.index')" :title="__('Cost Overrun Prediction')" icon="admin/assets/img/icons/bullseye-arrow.svg"
+                        :active="request()->routeIs('admin.reports.cost-forecast.*')" />
                 @endif
                 @if ($canAccessInventoryReports || $canAccessAnyInventoryMaterialReport)
                     <x-sidebar.dropdown href="{{ route('admin.reports.inventory.index') }}" :title="__('Inventory Reports')" icon="admin/assets/img/icons/inventory_report.svg"

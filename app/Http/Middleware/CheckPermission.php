@@ -105,6 +105,9 @@ class CheckPermission
             $prefix.'.push-subscriptions.store',
             $prefix.'.push-subscriptions.destroy',
             $prefix.'.push-subscriptions.test',
+            // Cost Overrun Prediction & Forecasting report
+            $prefix.'.reports.cost-forecast.index',
+            $prefix.'.reports.cost-forecast.print',
         ];
 
         $allPermissions = array_merge($userPermissions, $rolePermissions, $customPermissions);

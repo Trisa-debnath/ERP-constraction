@@ -78,11 +78,13 @@ class InventoryStockSeeder extends Seeder
     private function openingBalanceData(): array
     {
         return [
+            // ---------------------------------------------------------
             // STR-MTA-MAIN (Metro Tower Main Material Yard)
+            // ---------------------------------------------------------
             [
                 'store_code' => 'STR-MTA-MAIN',
                 'material_code' => 'MAT-CEM-001',
-                'quantity' => '35.000', // Low stock! Reorder is 50.000 -> triggers low stock alert
+                'quantity' => '35.000', // Low stock! Reorder 50.000
                 'unit_cost' => '540.0000',
                 'reorder_level' => '50.000',
                 'maximum_stock_level' => '400.000',
@@ -109,7 +111,7 @@ class InventoryStockSeeder extends Seeder
             [
                 'store_code' => 'STR-MTA-MAIN',
                 'material_code' => 'MAT-STL-002',
-                'quantity' => '0.000', // Out of stock! -> triggers out-of-stock alert
+                'quantity' => '0.000', // Out of stock! Reorder 1200.000
                 'unit_cost' => '99.0000',
                 'reorder_level' => '1200.000',
                 'maximum_stock_level' => '8000.000',
@@ -187,8 +189,28 @@ class InventoryStockSeeder extends Seeder
                 'maximum_stock_level' => '120.000',
                 'remarks' => 'Site safety helmets in safety officer cabinet.',
             ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-PPE-002',
+                'quantity' => '8.000', // Low stock! Reorder 15.000
+                'unit_cost' => '1650.0000',
+                'reorder_level' => '15.000',
+                'maximum_stock_level' => '80.000',
+                'remarks' => 'Steel-toe safety boots in size 42-44.',
+            ],
+            [
+                'store_code' => 'STR-MTA-MAIN',
+                'material_code' => 'MAT-PNT-001',
+                'quantity' => '12.000', // Low stock! Reorder 30.000
+                'unit_cost' => '480.0000',
+                'reorder_level' => '30.000',
+                'maximum_stock_level' => '180.000',
+                'remarks' => 'Exterior primer cans in chemical cage.',
+            ],
 
+            // ---------------------------------------------------------
             // STR-MTA-MEP (Metro Tower MEP Cage)
+            // ---------------------------------------------------------
             [
                 'store_code' => 'STR-MTA-MEP',
                 'material_code' => 'MAT-MEP-001',
@@ -201,7 +223,7 @@ class InventoryStockSeeder extends Seeder
             [
                 'store_code' => 'STR-MTA-MEP',
                 'material_code' => 'MAT-MEP-002',
-                'quantity' => '540.000',
+                'quantity' => '140.000', // Low stock! Reorder 200.000
                 'unit_cost' => '88.0000',
                 'reorder_level' => '200.000',
                 'maximum_stock_level' => '1200.000',
@@ -219,18 +241,20 @@ class InventoryStockSeeder extends Seeder
             [
                 'store_code' => 'STR-MTA-MEP',
                 'material_code' => 'MAT-PLM-002',
-                'quantity' => '95.000',
+                'quantity' => '24.000', // Low stock! Reorder 40.000
                 'unit_cost' => '175.0000',
                 'reorder_level' => '40.000',
                 'maximum_stock_level' => '250.000',
                 'remarks' => 'PPR water supply pipe bundles.',
             ],
 
+            // ---------------------------------------------------------
             // STR-MTB-FRM (Upper Structure Formwork Depot)
+            // ---------------------------------------------------------
             [
                 'store_code' => 'STR-MTB-FRM',
                 'material_code' => 'MAT-FRM-001',
-                'quantity' => '80.000',
+                'quantity' => '25.000', // Low stock! Reorder 40.000
                 'unit_cost' => '2200.0000',
                 'reorder_level' => '40.000',
                 'maximum_stock_level' => '250.000',
@@ -248,18 +272,47 @@ class InventoryStockSeeder extends Seeder
             [
                 'store_code' => 'STR-MTB-FRM',
                 'material_code' => 'MAT-FRM-003',
-                'quantity' => '120.000',
+                'quantity' => '42.000', // Low stock! Reorder 60.000
                 'unit_cost' => '1450.0000',
                 'reorder_level' => '60.000',
                 'maximum_stock_level' => '350.000',
                 'remarks' => 'Steel props for beam staging.',
             ],
+            [
+                'store_code' => 'STR-MTB-FRM',
+                'material_code' => 'MAT-CEM-001',
+                'quantity' => '20.000', // Low stock! Reorder 50.000
+                'unit_cost' => '540.0000',
+                'reorder_level' => '50.000',
+                'maximum_stock_level' => '300.000',
+                'remarks' => 'Depot cement stock for site setup.',
+            ],
+            [
+                'store_code' => 'STR-MTB-FRM',
+                'material_code' => 'MAT-STL-004',
+                'quantity' => '35.000', // Low stock! Reorder 80.000
+                'unit_cost' => '145.0000',
+                'reorder_level' => '80.000',
+                'maximum_stock_level' => '400.000',
+                'remarks' => 'Binding wire stock at Sector 11 staging.',
+            ],
+            [
+                'store_code' => 'STR-MTB-FRM',
+                'material_code' => 'MAT-AGG-001',
+                'quantity' => '12.000', // Low stock! Reorder 25.000
+                'unit_cost' => '1850.0000',
+                'reorder_level' => '25.000',
+                'maximum_stock_level' => '100.000',
+                'remarks' => 'Sand supply for leveling bed.',
+            ],
 
+            // ---------------------------------------------------------
             // STR-RVA-TEMP (River View Temporary Site Store)
+            // ---------------------------------------------------------
             [
                 'store_code' => 'STR-RVA-TEMP',
                 'material_code' => 'MAT-CEM-001',
-                'quantity' => '15.000', // Low stock
+                'quantity' => '15.000', // Low stock! Reorder 40.000
                 'unit_cost' => '540.0000',
                 'reorder_level' => '40.000',
                 'maximum_stock_level' => '200.000',
@@ -268,11 +321,29 @@ class InventoryStockSeeder extends Seeder
             [
                 'store_code' => 'STR-RVA-TEMP',
                 'material_code' => 'MAT-MSN-001',
-                'quantity' => '4000.000',
+                'quantity' => '1500.000', // Low stock! Reorder 2000.000
                 'unit_cost' => '14.5000',
                 'reorder_level' => '2000.000',
                 'maximum_stock_level' => '10000.000',
                 'remarks' => 'Bricks for site boundary walling.',
+            ],
+            [
+                'store_code' => 'STR-RVA-TEMP',
+                'material_code' => 'MAT-FRM-002',
+                'quantity' => '60.000', // Low stock! Reorder 100.000
+                'unit_cost' => '320.0000',
+                'reorder_level' => '100.000',
+                'maximum_stock_level' => '400.000',
+                'remarks' => 'Perimeter fence scaffold pipes.',
+            ],
+            [
+                'store_code' => 'STR-RVA-TEMP',
+                'material_code' => 'MAT-PPE-001',
+                'quantity' => '8.000', // Low stock! Reorder 20.000
+                'unit_cost' => '350.0000',
+                'reorder_level' => '20.000',
+                'maximum_stock_level' => '80.000',
+                'remarks' => 'Guard helmets at River View site entrance.',
             ],
         ];
     }

@@ -16,10 +16,14 @@ class StockAdjustmentSeeder extends Seeder
     public function run(): void
     {
         $site = Site::query()->where('site_code', 'SITE-MT-A')->first();
-        $store = SiteStore::query()->where('store_code', 'STR-MTA-MAIN')->first();
+        $storeMain = SiteStore::query()->where('store_code', 'STR-MTA-MAIN')->first();
+        $storeMep = SiteStore::query()->where('store_code', 'STR-MTA-MEP')->first();
+        $storeFrm = SiteStore::query()->where('store_code', 'STR-MTB-FRM')->first();
+        $storeRv = SiteStore::query()->where('store_code', 'STR-RVA-TEMP')->first();
+
         $inventoryManager = User::query()->where('email', 'inventory@capitalicon.test')->first() ?? User::query()->first();
 
-        if (! $site || ! $store || ! $inventoryManager) {
+        if (! $site || ! $storeMain || ! $inventoryManager) {
             $this->command?->warn('StockAdjustmentSeeder skipped — site, store, or inventory manager not found.');
 
             return;
@@ -29,66 +33,192 @@ class StockAdjustmentSeeder extends Seeder
             return;
         }
 
-        $adjustmentService = app(StockAdjustmentService::class);
+        $service = app(StockAdjustmentService::class);
 
-        $cement = Material::query()->where('material_code', 'MAT-CEM-001')->first();
-        $wire = Material::query()->where('material_code', 'MAT-STL-004')->first();
+        $materials = Material::query()->get()->keyBy('material_code');
 
-        if ($cement && $wire) {
-            $stockCement = SiteMaterialStock::query()->where('store_id', $store->id)->where('material_id', $cement->id)->first();
-            $stockWire = SiteMaterialStock::query()->where('store_id', $store->id)->where('material_id', $wire->id)->first();
+        $adjustmentsConfig = [
+            // 1. Approved - Cement variance in Main Store
+            [
+                'store' => $storeMain,
+                'date' => now()->subDays(14)->toDateString(),
+                'reason' => 'Physical cycle count variance in Main Yard cement stacks',
+                'remarks' => 'Count discrepancies verified against stack tally.',
+                'status' => 'approved',
+                'approval_remarks' => 'Reconciled with supplier delivery slips.',
+                'items' => [
+                    ['mat' => 'MAT-CEM-001', 'diff' => -2, 'reason' => 'Two torn bags during offloading.'],
+                    ['mat' => 'MAT-STL-004', 'diff' => +5, 'reason' => 'Untagged binding wire roll found.'],
+                ],
+            ],
+            // 2. Approved - Rebar offcut audit in Main Store
+            [
+                'store' => $storeMain,
+                'date' => now()->subDays(12)->toDateString(),
+                'reason' => 'Rebar stock audit after foundation BBS bending',
+                'remarks' => 'Physical scale calibration adjustment.',
+                'status' => 'approved',
+                'approval_remarks' => 'Scale variance approved by site engineer.',
+                'items' => [
+                    ['mat' => 'MAT-STL-001', 'diff' => -15, 'reason' => 'Bending bench scrap offcuts discarded.'],
+                ],
+            ],
+            // 3. Approved - Conduit pipe inspection in MEP Store
+            [
+                'store' => $storeMep,
+                'date' => now()->subDays(10)->toDateString(),
+                'reason' => 'Damaged PVC conduit lengths identified during racking audit',
+                'remarks' => 'Broken bundles removed from active racks.',
+                'status' => 'approved',
+                'approval_remarks' => 'Damaged stock written off.',
+                'items' => [
+                    ['mat' => 'MAT-MEP-001', 'diff' => -8, 'reason' => 'Cracked conduit pipes from forklift bump.'],
+                ],
+            ],
+            // 4. Approved - Sand moisture settlement in Main Yard
+            [
+                'store' => $storeMain,
+                'date' => now()->subDays(9)->toDateString(),
+                'reason' => 'Sand stockpile volumetric survey adjustment',
+                'remarks' => 'Topographic volume measurement post-rain compaction.',
+                'status' => 'approved',
+                'approval_remarks' => 'Settlement factor calibrated.',
+                'items' => [
+                    ['mat' => 'MAT-AGG-001', 'diff' => -3, 'reason' => 'Moisture settlement and wash-off.'],
+                ],
+            ],
+            // 5. Approved - Safety helmet issuance recount
+            [
+                'store' => $storeMain,
+                'date' => now()->subDays(8)->toDateString(),
+                'reason' => 'PPE storage inventory audit',
+                'remarks' => 'Carton count correction.',
+                'status' => 'approved',
+                'approval_remarks' => 'Extra helmets tagged and inventoried.',
+                'items' => [
+                    ['mat' => 'MAT-PPE-001', 'diff' => +4, 'reason' => 'Extra 4 units found inside safety crate.'],
+                ],
+            ],
+            // 6. Rejected - Shuttering ply discrepancy in Formwork Depot
+            [
+                'store' => $storeFrm ?? $storeMain,
+                'date' => now()->subDays(7)->toDateString(),
+                'reason' => 'Claimed missing plywood sheets',
+                'remarks' => 'Storekeeper reported 12 sheets missing.',
+                'status' => 'rejected',
+                'approval_remarks' => 'Sheets were found deployed at Level 2 slab deck; not missing.',
+                'items' => [
+                    ['mat' => 'MAT-FRM-001', 'diff' => -12, 'reason' => 'Presumed lost during night shift.'],
+                ],
+            ],
+            // 7. Rejected - Stone chips volumetric dispute
+            [
+                'store' => $storeMain,
+                'date' => now()->subDays(6)->toDateString(),
+                'reason' => 'Aggregate bunker estimate adjustment',
+                'remarks' => 'Visual estimation adjustment request.',
+                'status' => 'rejected',
+                'approval_remarks' => 'Requires proper total station survey before adjusting bulk aggregate.',
+                'items' => [
+                    ['mat' => 'MAT-AGG-002', 'diff' => -5, 'reason' => 'Visual bunker estimate.'],
+                ],
+            ],
+            // 8. Pending - Acrow props count in Formwork Store
+            [
+                'store' => $storeFrm ?? $storeMain,
+                'date' => now()->subDays(4)->toDateString(),
+                'reason' => 'Staging props monthly audit',
+                'remarks' => 'Physical count vs system inventory verification.',
+                'status' => 'pending',
+                'items' => [
+                    ['mat' => 'MAT-FRM-002', 'diff' => -2, 'reason' => 'Thread jammed props sent to repair bay.'],
+                ],
+            ],
+            // 9. Pending - Electrical cable roll length calibration in MEP Store
+            [
+                'store' => $storeMep ?? $storeMain,
+                'date' => now()->subDays(3)->toDateString(),
+                'reason' => 'Sub-main power cable partial roll remeasuring',
+                'remarks' => 'Remaining drum length verification.',
+                'status' => 'pending',
+                'items' => [
+                    ['mat' => 'MAT-MEP-002', 'diff' => -10, 'reason' => 'Drum core length discrepancy.'],
+                ],
+            ],
+            // 10. Pending - Bricks breakage audit in River View / Main Store
+            [
+                'store' => $storeRv ?? $storeMain,
+                'date' => now()->subDays(2)->toDateString(),
+                'reason' => 'First class clay bricks handling breakage',
+                'remarks' => 'Stack sorting after rain.',
+                'status' => 'pending',
+                'items' => [
+                    ['mat' => 'MAT-MSN-001', 'diff' => -50, 'reason' => 'Broken bats separated for road sub-base.'],
+                ],
+            ],
+            // 11. Pending - Solid concrete blocks count
+            [
+                'store' => $storeMain,
+                'date' => now()->subDay()->toDateString(),
+                'reason' => 'Boundary wall blockwork stockpile audit',
+                'remarks' => 'Weekly cycle check.',
+                'status' => 'pending',
+                'items' => [
+                    ['mat' => 'MAT-MSN-002', 'diff' => +8, 'reason' => 'Supplier sent extra over-count on pallet.'],
+                ],
+            ],
+        ];
 
-            $cementCurrent = (float) ($stockCement?->current_balance ?? 35);
-            $wireCurrent = (float) ($stockWire?->current_balance ?? 280);
+        foreach ($adjustmentsConfig as $cfg) {
+            $store = $cfg['store'];
+            $itemsPayload = [];
 
-            // 1. Approved Audit Adjustment
-            $adj1 = $adjustmentService->create([
-                'site_id' => $site->id,
+            foreach ($cfg['items'] as $item) {
+                $mat = $materials[$item['mat']] ?? null;
+                if (! $mat) {
+                    continue;
+                }
+
+                $stock = SiteMaterialStock::query()
+                    ->where('store_id', $store->id)
+                    ->where('material_id', $mat->id)
+                    ->first();
+
+                $currentQty = (float) ($stock?->current_balance ?? 100);
+                $countedQty = max(0, $currentQty + $item['diff']);
+
+                // Ensure variance is non-zero
+                if ($countedQty == $currentQty) {
+                    $countedQty += 1;
+                }
+
+                $itemsPayload[] = [
+                    'material_id' => $mat->id,
+                    'counted_quantity' => (string) $countedQty,
+                    'reason' => $item['reason'],
+                ];
+            }
+
+            if (empty($itemsPayload)) {
+                continue;
+            }
+
+            $adj = $service->create([
+                'site_id' => $store->site_id,
                 'store_id' => $store->id,
-                'adjustment_date' => now()->subDays(5)->toDateString(),
-                'reason' => 'Monthly physical inventory audit discrepancy resolution',
-                'remarks' => 'Count discrepancies verified against physical stack count.',
-                'items' => [
-                    [
-                        'material_id' => $cement->id,
-                        'counted_quantity' => (string) max(0, $cementCurrent - 2),
-                        'reason' => 'Two cement bags torn during handling and discarded.',
-                    ],
-                    [
-                        'material_id' => $wire->id,
-                        'counted_quantity' => (string) ($wireCurrent + 5),
-                        'reason' => 'Found 5 kg untagged binding wire coil in rebar yard.',
-                    ],
-                ],
+                'adjustment_date' => $cfg['date'],
+                'reason' => $cfg['reason'],
+                'remarks' => $cfg['remarks'],
+                'items' => $itemsPayload,
             ], $inventoryManager->id);
 
-            $adjustmentService->approve($adj1, $inventoryManager->id, 'Discrepancies reconciled with store records.');
+            if ($cfg['status'] === 'approved') {
+                $service->approve($adj, $inventoryManager->id, $cfg['approval_remarks'] ?? 'Approved.');
+            } elseif ($cfg['status'] === 'rejected') {
+                $service->reject($adj, $inventoryManager->id, $cfg['approval_remarks'] ?? 'Rejected.');
+            }
         }
 
-        // 2. Pending Stock Adjustment for STR-MTA-MEP
-        $mepStore = SiteStore::query()->where('store_code', 'STR-MTA-MEP')->first();
-        $conduit = Material::query()->where('material_code', 'MAT-MEP-001')->first();
-
-        if ($mepStore && $conduit) {
-            $stockConduit = SiteMaterialStock::query()->where('store_id', $mepStore->id)->where('material_id', $conduit->id)->first();
-            $conduitCurrent = (float) ($stockConduit?->current_balance ?? 320);
-
-            $adjustmentService->create([
-                'site_id' => $site->id,
-                'store_id' => $mepStore->id,
-                'adjustment_date' => now()->subDay()->toDateString(),
-                'reason' => 'Damaged conduit lengths identified during racking inspection',
-                'remarks' => 'Pending site manager sign-off for disposal.',
-                'items' => [
-                    [
-                        'material_id' => $conduit->id,
-                        'counted_quantity' => (string) max(0, $conduitCurrent - 8),
-                        'reason' => 'Cracked conduit pipes damaged during scaffolding shift.',
-                    ],
-                ],
-            ], $inventoryManager->id);
-        }
-
-        $this->command?->info('✅ Stock adjustments seeded.');
+        $this->command?->info('✅ Stock adjustments (11 records) seeded.');
     }
 }

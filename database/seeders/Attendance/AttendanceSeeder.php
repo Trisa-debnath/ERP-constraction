@@ -92,5 +92,43 @@ class AttendanceSeeder extends Seeder
                     );
                 }
             });
+
+        // Seed 10 realistic attendance correction change logs
+        $admin = \App\Models\User::query()->where('email', 'admin@capitalicon.test')->first() ?? \App\Models\User::query()->first();
+        $sampleRecords = AttendanceRecord::query()->take(10)->get();
+        $reasons = [
+            'Biometric scanner reader glitch at south gate. Manually adjusted check-in time.',
+            'Employee was deputed to project consultant office for drawings collection.',
+            'Overtime duty performed for emergency concrete pour batching.',
+            'Delayed due to Dhaka bypass road traffic disruption; approved by site manager.',
+            'Biometric miss-punch corrected based on manual muster register verification.',
+            'Shift assignment updated from Day to Night for night pour supervision.',
+            'Half-day personal emergency leave approved by departmental head.',
+            'Punch-out missed during heavy rainfall evacuation.',
+            'Corrected overtime hours from 1 hr to 2.5 hrs after site diary cross-check.',
+            'Manual attendance adjustment after medical checkup at site clinic.',
+        ];
+
+        foreach ($sampleRecords as $idx => $rec) {
+            \App\Models\AttendanceChangeLog::query()->create([
+                'attendance_record_id' => $rec->id,
+                'requested_by' => $rec->recorded_by ?? $admin->id,
+                'approved_by' => $admin->id,
+                'old_values' => [
+                    'check_in_at' => $rec->check_in_at?->toIso8601String(),
+                    'status' => 'absent',
+                    'working_minutes' => 0,
+                ],
+                'new_values' => [
+                    'check_in_at' => $rec->check_in_at?->toIso8601String(),
+                    'status' => $rec->status,
+                    'working_minutes' => $rec->working_minutes,
+                ],
+                'reason' => $reasons[$idx % count($reasons)],
+                'requested_at' => now()->subDays(2),
+                'approved_at' => now()->subDay(),
+                'changed_at' => now()->subDay(),
+            ]);
+        }
     }
 }
