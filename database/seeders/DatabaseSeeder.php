@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
             ApprovalWorkflowSeeder::class,
         ]);
 
-        $adminEmail = env('SUPER_ADMIN_EMAIL', 'admin@capitalicon.test');
+        $adminEmail = env('SUPER_ADMIN_EMAIL', 'admin@erp.com');
         $adminPhone = env('SUPER_ADMIN_PHONE', '01700000000');
 
         $admin = User::withTrashed()

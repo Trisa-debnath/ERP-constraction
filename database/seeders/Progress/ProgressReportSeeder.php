@@ -16,7 +16,9 @@ class ProgressReportSeeder extends Seeder
     {
         $siteA = Site::query()->where('site_code', 'SITE-MT-A')->first() ?? Site::query()->first();
         $siteB = Site::query()->where('site_code', 'SITE-MT-B')->first() ?? Site::query()->skip(1)->first() ?? $siteA;
-        $admin = User::query()->where('email', 'admin@capitalicon.test')->first() ?? User::query()->first();
+        $siteGls = Site::query()->where('site_code', 'SITE-GLS-T1')->first() ?? $siteA;
+        $siteEpz = Site::query()->where('site_code', 'SITE-EPZ-W1')->first() ?? $siteB;
+        $admin = User::query()->where('email', env('SUPER_ADMIN_EMAIL', 'admin@erp.com'))->first() ?? User::query()->first();
         $siteManager = User::query()->where('email', 'mahmudul.islam@capitalicon.test')->first() ?? $admin;
         $supervisor = User::query()->where('email', 'salma.begum@capitalicon.test')->first() ?? $admin;
         $supervisorEmp = Employee::query()->where('employee_number', 'EMP-0007')->first();
@@ -346,6 +348,40 @@ class ProgressReportSeeder extends Seeder
                 'remarks' => 'Piling production rate on track for 2 piles per day.',
                 'work_items' => [
                     ['activity_name' => 'Bored Pile Installation (600mm dia)', 'location_or_area' => 'Sector 9 Site', 'planned_quantity' => '12.000', 'completed_quantity' => '12.000', 'unit' => 'pc', 'completion_percentage' => 100, 'remarks' => 'Depth 36m below ground level'],
+                ],
+                'issue_items' => [],
+            ],
+            // 18. Site GLS - Daily (Approved)
+            [
+                'site' => $siteGls,
+                'period_type' => ProgressReportPeriodType::Daily->value,
+                'date' => now()->subDays(2)->toDateString(),
+                'status' => 'approved',
+                'workforce' => 35,
+                'pct' => 15.0,
+                'completed' => 'Guide wall casting for secant piling completed along Road 71 frontage.',
+                'in_progress' => 'Excavation of bentonite slurry trench in progress.',
+                'summary' => 'Gulshan site substructure guide wall alignment verified. High precision laser measurement.',
+                'remarks' => 'No disruption to adjacent utility services.',
+                'work_items' => [
+                    ['activity_name' => 'Secant Pile Guide Wall Concrete', 'location_or_area' => 'North Frontage', 'planned_quantity' => '40.000', 'completed_quantity' => '40.000', 'unit' => 'm', 'completion_percentage' => 100, 'remarks' => '1.2m deep reinforced concrete guide trough'],
+                ],
+                'issue_items' => [],
+            ],
+            // 19. Site EPZ - Daily (Approved)
+            [
+                'site' => $siteEpz,
+                'period_type' => ProgressReportPeriodType::Daily->value,
+                'date' => now()->subDay()->toDateString(),
+                'status' => 'approved',
+                'workforce' => 42,
+                'pct' => 28.0,
+                'completed' => 'PEB foundation pedestal anchor bolt templates cast and surveyed.',
+                'in_progress' => 'Steel column base plate setting out.',
+                'summary' => 'Anchor bolts coordinates checked by total station. Placed within +/- 2mm tolerance.',
+                'remarks' => 'Ready for steel column erection crane mobilization.',
+                'work_items' => [
+                    ['activity_name' => 'Anchor Bolt Pedestal Casting', 'location_or_area' => 'Bay A Grid 1-12', 'planned_quantity' => '24.000', 'completed_quantity' => '24.000', 'unit' => 'pc', 'completion_percentage' => 100, 'remarks' => 'High tensile grade 8.8 bolts embedded in C35 concrete'],
                 ],
                 'issue_items' => [],
             ],

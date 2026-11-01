@@ -345,6 +345,130 @@ class InventoryStockSeeder extends Seeder
                 'maximum_stock_level' => '80.000',
                 'remarks' => 'Guard helmets at River View site entrance.',
             ],
+
+            // ---------------------------------------------------------
+            // STR-GLS-YARD (Gulshan Main Site Yard)
+            // ---------------------------------------------------------
+            [
+                'store_code' => 'STR-GLS-YARD',
+                'material_code' => 'MAT-CEM-002',
+                'quantity' => '200.000',
+                'unit_cost' => '570.0000',
+                'reorder_level' => '50.000',
+                'maximum_stock_level' => '500.000',
+                'remarks' => 'Initial cement delivery for Gulshan secant pile capping beam.',
+            ],
+            [
+                'store_code' => 'STR-GLS-YARD',
+                'material_code' => 'MAT-STL-001',
+                'quantity' => '6000.000',
+                'unit_cost' => '98.5000',
+                'reorder_level' => '1500.000',
+                'maximum_stock_level' => '12000.000',
+                'remarks' => '16mm rebar stock for secant pile cages.',
+            ],
+            [
+                'store_code' => 'STR-GLS-YARD',
+                'material_code' => 'MAT-AGG-002',
+                'quantity' => '120.000',
+                'unit_cost' => '3600.0000',
+                'reorder_level' => '30.000',
+                'maximum_stock_level' => '250.000',
+                'remarks' => 'Crushed stone aggregate for pile concrete.',
+            ],
+
+            // ---------------------------------------------------------
+            // STR-EPZ-STL (EPZ Steel Structure Depot)
+            // ---------------------------------------------------------
+            [
+                'store_code' => 'STR-EPZ-STL',
+                'material_code' => 'MAT-STL-002',
+                'quantity' => '3500.000',
+                'unit_cost' => '99.0000',
+                'reorder_level' => '1000.000',
+                'maximum_stock_level' => '8000.000',
+                'remarks' => '20mm rebar stock for warehouse foundation pedestals.',
+            ],
+            [
+                'store_code' => 'STR-EPZ-STL',
+                'material_code' => 'MAT-FRM-002',
+                'quantity' => '600.000',
+                'unit_cost' => '320.0000',
+                'reorder_level' => '150.000',
+                'maximum_stock_level' => '1200.000',
+                'remarks' => 'Scaffolding staging pipes for PEB roof truss erection.',
+            ],
+            [
+                'store_code' => 'STR-EPZ-STL',
+                'material_code' => 'MAT-PPE-001',
+                'quantity' => '60.000',
+                'unit_cost' => '350.0000',
+                'reorder_level' => '20.000',
+                'maximum_stock_level' => '150.000',
+                'remarks' => 'Safety hard hats for steel erection crew.',
+            ],
+
+            // ---------------------------------------------------------
+            // STR-BRG-HEV (Bridge Heavy Marine Depot)
+            // ---------------------------------------------------------
+            [
+                'store_code' => 'STR-BRG-HEV',
+                'material_code' => 'MAT-CEM-002',
+                'quantity' => '450.000',
+                'unit_cost' => '570.0000',
+                'reorder_level' => '100.000',
+                'maximum_stock_level' => '1000.000',
+                'remarks' => 'Sulphate resistant cement for river pier shafts.',
+            ],
+            [
+                'store_code' => 'STR-BRG-HEV',
+                'material_code' => 'MAT-STL-001',
+                'quantity' => '12000.000',
+                'unit_cost' => '98.5000',
+                'reorder_level' => '3000.000',
+                'maximum_stock_level' => '25000.000',
+                'remarks' => '16mm heavy rebar coils for river pile cages.',
+            ],
+            [
+                'store_code' => 'STR-BRG-HEV',
+                'material_code' => 'MAT-AGG-001',
+                'quantity' => '180.000',
+                'unit_cost' => '1850.0000',
+                'reorder_level' => '40.000',
+                'maximum_stock_level' => '400.000',
+                'remarks' => 'Sylhet sand for bridge pier concrete.',
+            ],
+
+            // ---------------------------------------------------------
+            // STR-TCH-DAT (Data Center Equipment Yard)
+            // ---------------------------------------------------------
+            [
+                'store_code' => 'STR-TCH-DAT',
+                'material_code' => 'MAT-MEP-001',
+                'quantity' => '500.000',
+                'unit_cost' => '45.0000',
+                'reorder_level' => '100.000',
+                'maximum_stock_level' => '1500.000',
+                'remarks' => 'Heavy duty PVC conduit for server room slab trenching.',
+            ],
+            [
+                'store_code' => 'STR-TCH-DAT',
+                'material_code' => 'MAT-MEP-002',
+                'quantity' => '800.000',
+                'unit_cost' => '88.0000',
+                'reorder_level' => '200.000',
+                'maximum_stock_level' => '2000.000',
+                'remarks' => 'Flame retardant copper power cables.',
+            ],
+            [
+                'store_code' => 'STR-TCH-DAT',
+                'material_code' => 'MAT-PLM-002',
+                'quantity' => '150.000',
+                'unit_cost' => '175.0000',
+                'reorder_level' => '30.000',
+                'maximum_stock_level' => '400.000',
+                'remarks' => 'PPR pipes for data center precision cooling condenser lines.',
+            ],
         ];
     }
 }

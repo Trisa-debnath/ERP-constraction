@@ -44,7 +44,6 @@ class AttendanceSeeder extends Seeder
         Employee::query()
             ->with(['siteAssignments' => fn ($query) => $query->orderByDesc('assigned_from')])
             ->whereHas('siteAssignments')
-            ->limit(12)
             ->get()
             ->each(function (Employee $employee, int $index) use ($dayShift, $nightShift) {
                 $assignment = $employee->siteAssignments->first();
@@ -94,7 +93,7 @@ class AttendanceSeeder extends Seeder
             });
 
         // Seed 10 realistic attendance correction change logs
-        $admin = \App\Models\User::query()->where('email', 'admin@capitalicon.test')->first() ?? \App\Models\User::query()->first();
+        $admin = \App\Models\User::query()->where('email', env('SUPER_ADMIN_EMAIL', 'admin@erp.com'))->first() ?? \App\Models\User::query()->first();
         $sampleRecords = AttendanceRecord::query()->take(10)->get();
         $reasons = [
             'Biometric scanner reader glitch at south gate. Manually adjusted check-in time.',

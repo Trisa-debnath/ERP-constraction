@@ -42,7 +42,7 @@
         <p>Client Feedback &amp; Delivery Log — each item below shows the date, what was requested, and where it now lives in the system.</p>
         <div class="access">
             <span class="pill">Access: {{ rtrim(config('app.url'), '/') }}</span>
-            <span class="pill">Login: root@yoola.com / secret</span>
+            <span class="pill">Login: admin@erp.com / secret</span>
             <span class="pill">Demo data loaded</span>
         </div>
     </header>

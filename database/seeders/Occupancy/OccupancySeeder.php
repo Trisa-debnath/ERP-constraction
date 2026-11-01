@@ -17,7 +17,7 @@ class OccupancySeeder extends Seeder
     public function run(): void
     {
         $site = Site::query()->where('site_code', 'SITE-MT-A')->first() ?? Site::query()->first();
-        $admin = User::query()->where('email', 'admin@capitalicon.test')->first() ?? User::query()->first();
+        $admin = User::query()->where('email', env('SUPER_ADMIN_EMAIL', 'admin@erp.com'))->first() ?? User::query()->first();
         $pmEmployee = Employee::query()->where('employee_number', 'EMP-0002')->first();
         $supervisorEmployee = Employee::query()->where('employee_number', 'EMP-0007')->first();
 

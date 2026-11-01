@@ -42,7 +42,7 @@ class ConstructionDemoSeeder extends Seeder
             [
                 'key' => 'super_admin',
                 'name' => 'Md. Arif Hossain',
-                'email' => env('SUPER_ADMIN_EMAIL', 'admin@capitalicon.test'),
+                'email' => env('SUPER_ADMIN_EMAIL', 'admin@erp.com'),
                 'phone' => env('SUPER_ADMIN_PHONE', '01700000000'),
                 'role' => ConstructionRole::SuperAdministrator,
                 'last_login_at' => now()->subMinutes(15),
@@ -130,6 +130,24 @@ class ConstructionDemoSeeder extends Seeder
                 'last_login_ip' => '192.168.12.23',
             ],
             [
+                'key' => 'site_manager_4',
+                'name' => 'Engr. Tariqul Islam',
+                'email' => 'tariqul.islam@capitalicon.test',
+                'phone' => '01711000024',
+                'role' => ConstructionRole::SiteManager,
+                'last_login_at' => now()->subHours(5),
+                'last_login_ip' => '192.168.12.24',
+            ],
+            [
+                'key' => 'site_manager_5',
+                'name' => 'Engr. Kamal Hossain',
+                'email' => 'kamal.hossain@capitalicon.test',
+                'phone' => '01711000025',
+                'role' => ConstructionRole::SiteManager,
+                'last_login_at' => now()->subHours(4),
+                'last_login_ip' => '192.168.12.25',
+            ],
+            [
                 'key' => 'supervisor_1',
                 'name' => 'Mst. Salma Begum',
                 'email' => 'salma.begum@capitalicon.test',
@@ -146,6 +164,15 @@ class ConstructionDemoSeeder extends Seeder
                 'role' => ConstructionRole::Supervisor,
                 'last_login_at' => now()->subHours(9),
                 'last_login_ip' => '192.168.13.32',
+            ],
+            [
+                'key' => 'supervisor_3',
+                'name' => 'Rafiqul Islam',
+                'email' => 'rafiqul.islam@capitalicon.test',
+                'phone' => '01711000033',
+                'role' => ConstructionRole::Supervisor,
+                'last_login_at' => now()->subHours(6),
+                'last_login_ip' => '192.168.13.33',
             ],
         ])->mapWithKeys(function (array $userData) {
             $user = User::withTrashed()
@@ -274,6 +301,97 @@ class ConstructionDemoSeeder extends Seeder
                 'status' => ProjectStatus::Completed->value,
                 'manager_key' => 'project_manager_1',
             ],
+            [
+                'code' => 'PRJ-GLS-04',
+                'name' => 'Gulshan Lakefront Luxury Condominiums',
+                'description' => 'Twin 24-storey high-rise luxury residential towers with triple basements and infinity pool.',
+                'start_date' => '2025-10-01',
+                'expected_end_date' => '2028-06-30',
+                'estimated_budget' => '420000000.00',
+                'status' => ProjectStatus::Active->value,
+                'manager_key' => 'project_manager_1',
+            ],
+            [
+                'code' => 'PRJ-EPZ-05',
+                'name' => 'Savar Industrial Logistics Hub & Warehouses',
+                'description' => 'Pre-engineered steel building (PEB) central distribution warehouse and container loading apron.',
+                'start_date' => '2025-11-15',
+                'expected_end_date' => '2027-04-30',
+                'estimated_budget' => '95000000.00',
+                'status' => ProjectStatus::Active->value,
+                'manager_key' => 'project_manager_2',
+            ],
+            [
+                'code' => 'PRJ-CTG-06',
+                'name' => 'Chattogram Port Multimodal Container Yard',
+                'description' => 'Heavy-duty concrete block paving, high-mast lighting, stormwater drainage and customs gate facility.',
+                'start_date' => '2026-03-01',
+                'expected_end_date' => '2027-08-31',
+                'estimated_budget' => '165000000.00',
+                'status' => ProjectStatus::Planning->value,
+                'manager_key' => 'project_manager_1',
+            ],
+            [
+                'code' => 'PRJ-BRG-07',
+                'name' => 'Meghna Expressway Elevated Flyover Package',
+                'description' => 'Four-lane prestressed concrete box girder flyover structure with ramps and toll plaza.',
+                'start_date' => '2025-06-01',
+                'expected_end_date' => '2027-11-30',
+                'estimated_budget' => '580000000.00',
+                'status' => ProjectStatus::Active->value,
+                'manager_key' => 'project_manager_2',
+            ],
+            [
+                'code' => 'PRJ-MED-08',
+                'name' => 'Central Specialized Medical College & Hospital Wing',
+                'description' => 'Ten-storey 500-bed hospital expansion, cleanrooms, medical gas risers, and oncology bunker.',
+                'start_date' => '2026-02-01',
+                'expected_end_date' => '2028-03-31',
+                'estimated_budget' => '310000000.00',
+                'status' => ProjectStatus::Planning->value,
+                'manager_key' => 'project_manager_1',
+            ],
+            [
+                'code' => 'PRJ-TECH-09',
+                'name' => 'Kaliakoir High-Tech IT Park Data Center Zone',
+                'description' => 'Tier-IV certified data center facility, dual redundant power substations, and security boundary.',
+                'start_date' => '2025-08-15',
+                'expected_end_date' => '2027-01-31',
+                'estimated_budget' => '220000000.00',
+                'status' => ProjectStatus::Active->value,
+                'manager_key' => 'project_manager_2',
+            ],
+            [
+                'code' => 'PRJ-AIR-10',
+                'name' => 'Cox\'s Bazar International Airport Apron Expansion',
+                'description' => 'PQC rigid concrete apron parking stands for widebody aircraft, taxiway connector, and airfield lighting.',
+                'start_date' => '2024-01-10',
+                'expected_end_date' => '2025-05-30',
+                'actual_end_date' => '2025-05-24',
+                'estimated_budget' => '145000000.00',
+                'status' => ProjectStatus::Completed->value,
+                'manager_key' => 'project_manager_1',
+            ],
+            [
+                'code' => 'PRJ-RES-11',
+                'name' => 'Purbachal Eco-Living Green Villas',
+                'description' => 'Gated residential duplex community suspended and cancelled following environmental zoning review.',
+                'start_date' => '2025-03-01',
+                'expected_end_date' => '2026-08-31',
+                'estimated_budget' => '75000000.00',
+                'status' => ProjectStatus::Cancelled->value,
+                'manager_key' => 'project_manager_2',
+            ],
+            [
+                'code' => 'PRJ-PWR-12',
+                'name' => 'Matarbari 400kV Grid Substation Infrastructure',
+                'description' => 'Substation control building, equipment foundations, oil containment sumps, and fire separation barriers.',
+                'start_date' => '2025-07-20',
+                'expected_end_date' => '2027-09-15',
+                'estimated_budget' => '380000000.00',
+                'status' => ProjectStatus::Active->value,
+                'manager_key' => 'project_manager_1',
+            ],
         ])->mapWithKeys(function (array $projectData) use ($users, $actorId) {
             $project = Project::query()->updateOrCreate(
                 ['project_code' => $projectData['code']],
@@ -400,8 +518,8 @@ class ConstructionDemoSeeder extends Seeder
         $employeeBlueprints = include __DIR__.'/data/employees.php';
 
         foreach ($employeeBlueprints as $employeeData) {
-            $department = $departments[$employeeData['department_code']];
-            $designation = $designations[$employeeData['designation_code']];
+            $department = $departments[$employeeData['department_code']] ?? $departments->first();
+            $designation = $designations[$employeeData['designation_code']] ?? $designations->first();
 
             $employee = Employee::query()->updateOrCreate(
                 ['employee_number' => $employeeData['employee_number']],

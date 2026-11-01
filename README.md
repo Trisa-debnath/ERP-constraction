@@ -26,7 +26,7 @@ npm install && npm run build
 cp .env.example .env      # then set DB + APP_URL
 php artisan key:generate
 php artisan migrate --seed
-php artisan serve         # http://127.0.0.1:8000  (login: root@yoola.com / secret)
+php artisan serve         # http://127.0.0.1:8000  (login: admin@erp.com / secret)
 ```
 
 **Local notes**

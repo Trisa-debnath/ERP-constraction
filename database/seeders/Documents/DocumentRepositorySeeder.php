@@ -18,7 +18,7 @@ class DocumentRepositorySeeder extends Seeder
     {
         $siteA = Site::query()->where('site_code', 'SITE-MT-A')->first() ?? Site::query()->first();
         $siteB = Site::query()->where('site_code', 'SITE-MT-B')->first() ?? Site::query()->skip(1)->first() ?? $siteA;
-        $admin = User::query()->where('email', 'admin@capitalicon.test')->first() ?? User::query()->first();
+        $admin = User::query()->where('email', env('SUPER_ADMIN_EMAIL', 'admin@erp.com'))->first() ?? User::query()->first();
         $siteManager = User::query()->where('email', 'mahmudul.islam@capitalicon.test')->first() ?? $admin;
 
         if (! $siteA || ! $admin) {

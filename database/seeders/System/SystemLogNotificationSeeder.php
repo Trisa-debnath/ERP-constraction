@@ -38,7 +38,7 @@ class SystemLogNotificationSeeder extends Seeder
     public function run(): void
     {
         $site = Site::query()->where('site_code', 'SITE-MT-A')->first() ?? Site::query()->first();
-        $admin = User::query()->where('email', 'admin@capitalicon.test')->first() ?? User::query()->first();
+        $admin = User::query()->where('email', env('SUPER_ADMIN_EMAIL', 'admin@erp.com'))->first() ?? User::query()->first();
         $siteManager = User::query()->where('email', 'mahmudul.islam@capitalicon.test')->first() ?? $admin;
         $inventoryManager = User::query()->where('email', 'inventory@capitalicon.test')->first() ?? $admin;
         $siteOfficeAdmin = User::query()->where('email', 'siteoffice@capitalicon.test')->first() ?? $admin;

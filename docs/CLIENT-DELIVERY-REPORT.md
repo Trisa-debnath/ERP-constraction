@@ -3,7 +3,7 @@
 This report maps **each item of your feedback** to what has been built and **where to find it** in the system, so you can review and suggest adjustments.
 
 - **Access URL:** `http://127.0.0.1:8000` (replace with your live domain)
-- **Login:** `root@yoola.com` / `secret`
+- **Login:** `admin@erp.com` / `secret`
 - Sample/demo data is already loaded for review.
 
 > Paths below are relative to the access URL. Example: `subcontractors/subcontractors` → `http://127.0.0.1:8000/subcontractors/subcontractors`.
