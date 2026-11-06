@@ -1,4 +1,4 @@
 <div>
-    <p class="font-semibold text-[#0F1B2D]">{{ $employee->name }}</p>
-    <p class="text-sm text-[#8D9BAD]">{{ $employee->employee_number }} · {{ $employee->email ?: ($employee->phone ?: '—') }}</p>
+    <p class="font-semibold text-slate-900 leading-snug">{{ $employee->name }}</p>
+    <p class="text-xs font-medium text-slate-500 mt-0.5">{{ $employee->employee_code }}</p>
 </div>

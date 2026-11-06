@@ -84,13 +84,13 @@ class SiteDataTable extends DataTable
     protected function getColumns(): array
     {
         return [
-            Column::computed('DT_RowIndex')->title('#')->width(40)->orderable(false)->searchable(false),
-            Column::computed('name')->title(__('Site'))->orderable(false),
-            Column::computed('project_name')->title(__('Project'))->orderable(false)->searchable(false),
-            Column::computed('manager')->title(__('Site Manager'))->orderable(false)->searchable(false),
-            Column::computed('status_badge')->title(__('Status'))->orderable(false)->searchable(false),
-            Column::computed('active_badge')->title(__('Active'))->orderable(false)->searchable(false),
-            Column::computed('actions')->title(__('Actions'))->orderable(false)->searchable(false),
+            Column::computed('DT_RowIndex')->title('#')->width(40)->addClass('text-center')->orderable(false)->searchable(false),
+            Column::computed('name')->title(__('Site'))->width(260)->orderable(false),
+            Column::computed('project_name')->title(__('Project'))->width(240)->orderable(false)->searchable(false),
+            Column::computed('manager')->title(__('Site Manager'))->width(160)->orderable(false)->searchable(false),
+            Column::computed('status_badge')->title(__('Status'))->width(100)->addClass('text-center')->orderable(false)->searchable(false),
+            Column::computed('active_badge')->title(__('Active'))->width(90)->addClass('text-center')->orderable(false)->searchable(false),
+            Column::computed('actions')->title(__('Actions'))->width(80)->addClass('text-center')->orderable(false)->searchable(false),
         ];
     }
 }

@@ -73,12 +73,12 @@ class ProjectDataTable extends DataTable
     protected function getColumns(): array
     {
         return [
-            Column::computed('DT_RowIndex')->title('#')->width(40)->orderable(false)->searchable(false),
-            Column::computed('name')->title(__('Project'))->orderable(false),
-            Column::computed('manager')->title(__('Project Manager'))->orderable(false)->searchable(false),
-            Column::computed('site_count')->title(__('Sites'))->searchable(false),
-            Column::computed('status_badge')->title(__('Status'))->orderable(false)->searchable(false),
-            Column::computed('actions')->title(__('Actions'))->orderable(false)->searchable(false),
+            Column::computed('DT_RowIndex')->title('#')->width(40)->addClass('text-center')->orderable(false)->searchable(false),
+            Column::computed('name')->title(__('Project'))->width(320)->orderable(false),
+            Column::computed('manager')->title(__('Project Manager'))->width(220)->orderable(false)->searchable(false),
+            Column::computed('site_count')->title(__('Sites'))->width(90)->addClass('text-center')->searchable(false),
+            Column::computed('status_badge')->title(__('Status'))->width(110)->addClass('text-center')->orderable(false)->searchable(false),
+            Column::computed('actions')->title(__('Actions'))->width(90)->addClass('text-center')->orderable(false)->searchable(false),
         ];
     }
 }

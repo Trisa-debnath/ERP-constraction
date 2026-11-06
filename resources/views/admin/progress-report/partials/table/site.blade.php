@@ -1,3 +1,3 @@
 <div>
-    <p class="font-semibold text-[#0F1B2D]">{{ $report->site?->site_name ?? '—' }}</p>
+    <p class="font-semibold text-slate-900 leading-snug">{{ $report->site?->site_name ?? '—' }}</p>
 </div>

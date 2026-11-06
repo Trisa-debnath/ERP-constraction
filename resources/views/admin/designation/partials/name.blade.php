@@ -1,4 +1,4 @@
 <div>
-    <p class="font-semibold text-[#0F1B2D]">{{ $designation->name }}</p>
-    <p class="text-sm text-[#8D9BAD]">{{ $designation->code }}</p>
+    <p class="font-semibold text-slate-900 leading-snug">{{ $designation->name }}</p>
+    <p class="text-xs font-medium text-slate-500 mt-0.5">{{ $designation->code }}</p>
 </div>

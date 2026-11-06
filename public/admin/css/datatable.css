@@ -1,16 +1,39 @@
-.dashboard-table-shell table.dataTable thead th {
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    color: var(--gray-300);
-    padding: 14px 16px;
-    text-align: start;
+/* ==========================================================================
+   Modern Enterprise DataTables Stylesheet
+   BuildAxis ERP Design System - Compact & Polished
+   ========================================================================== */
+
+.dashboard-table-shell {
+    background-color: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+}
+
+table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
 }
 
 .dashboard-table-shell table.dataTable thead {
-    background-color: #f1f3f5;
-    border-bottom: 2px solid #e2e6ea;
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-table-shell table.dataTable thead th {
+    font-weight: 600;
+    font-size: 11.5px;
+    line-height: 1.25rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #475569;
+    padding: 10px 14px;
+    text-align: start;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
 }
 
 .dashboard-table-shell table.dataTable thead th:last-child {
@@ -19,27 +42,52 @@
 
 .dashboard-table-shell table.dataTable tbody td {
     font-weight: 500;
-    font-size: 16px;
-    letter-spacing: -0.02em;
-    color: var(--gray-300);
-    padding: 21px 16px;
+    font-size: 13px;
+    line-height: 1.35rem;
+    color: #0f172a !important;
+    padding: 10px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.dashboard-table-shell table.dataTable tbody td a {
+    color: #2563eb !important;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.dashboard-table-shell table.dataTable tbody td a:hover {
+    color: #1d4ed8 !important;
+    text-decoration: underline;
+}
+
+.dashboard-table-shell table.dataTable tbody td p {
+    color: #0f172a;
+    margin: 0;
+}
+
+.dashboard-table-shell table.dataTable tbody td p.text-sm,
+.dashboard-table-shell table.dataTable tbody td p.text-xs {
+    color: #64748b !important;
+    font-size: 11.5px;
 }
 
 .dashboard-table-shell table.dataTable tbody tr td.text-center {
-    text-align: start !important;
+    text-align: center !important;
 }
 
 .dashboard-table-shell table.dataTable tbody tr {
-    border-bottom: 1px solid #e2e6ea;
-    transition: all 0.1s ease;
+    background-color: #ffffff;
+    transition: background-color 0.12s ease;
 }
 
 .dashboard-table-shell table.dataTable tbody tr:hover {
-    background-color: #f9fafb;
+    background-color: #f8fafc;
 }
 
-table.dataTable {
-    border-collapse: collapse !important;
+.dashboard-table-shell table.dataTable tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .dashboard-table-shell .dataTables_wrapper .dataTables_filter,
@@ -47,47 +95,40 @@ table.dataTable {
     display: none;
 }
 
-.dashboard-table-shell .dataTables_wrapper .dataTables_info,
-.dashboard-table-shell .dataTables_wrapper .dataTables_paginate {
-    padding: 14px;
-    color: #8d9bad;
-    font-size: 13px;
-}
-
+/* Bottom Pagination & Info Bar */
 .dt-bottom-row {
     align-items: center;
     display: flex;
     justify-content: space-between;
-    background: #f1f3f5;
-    height: 56px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    min-height: 46px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dashboard-table-shell .dataTables_wrapper .dataTables_info,
+.dashboard-table-shell .dataTables_wrapper .dataTables_paginate {
+    padding: 0;
+    margin: 0;
 }
 
 .dataTables_info {
     font-weight: 500;
-    font-size: 14px !important;
-    letter-spacing: -0.02em;
-    text-transform: capitalize;
-    color: #8d9bad !important;
+    font-size: 12px !important;
+    letter-spacing: -0.01em;
+    color: #64748b !important;
 }
 
-.paging_simple_numbers {
+.dataTables_paginate.paging_simple_numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     font-weight: 500;
-    font-size: 14px !important;
-    letter-spacing: -0.02em;
-    text-transform: capitalize;
-    color: #4a5568 !important;
-}
-
-.dataTables_wrapper .dataTables_paginate .paginate_button.current,
-.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-    color: #fff !important;
-}
-
-.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
-.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
-.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
-    cursor: pointer !important;
-    color: #8d9bad !important;
+    font-size: 12px !important;
+    color: #475569 !important;
 }
 
 .dataTables_paginate.paging_simple_numbers span {
@@ -96,81 +137,134 @@ table.dataTable {
     gap: 4px;
 }
 
-.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-    color: #4a5568 !important;
-}
-
-.dataTables_wrapper .dataTables_paginate .paginate_button:active {
-    box-shadow: inset 0 0 3px #dfdb0b !important;
-}
-
 .paginate_button {
-    background: #e2e6ea !important;
-    color: #fff !important;
+    background: #ffffff !important;
+    color: #475569 !important;
     min-width: 28px;
-    width: auto;
     height: 28px;
-    padding: 0 6px !important;
-    border-radius: 4px;
-    border: none !important;
-    display: flex;
+    padding: 0 8px !important;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0 !important;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    cursor: pointer !important;
+    user-select: none;
 }
 
-.dataTables_wrapper .dataTables_paginate .paginate_button.current {
-    color: #fff !important;
-    min-width: 28px;
-    width: auto;
-    height: 28px;
-    padding: 0 6px !important;
-    border-radius: 4px;
-    background: #FF6A00 !important;
-    border: none !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.paginate_button:hover {
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    border-color: #bfdbfe !important;
 }
 
-.dataTables_paginate.paging_simple_numbers {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #2563eb !important;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
 }
 
-.dataTables_wrapper .dataTables_paginate .paginate_button.current:focus {
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+    opacity: 0.35;
+    cursor: not-allowed !important;
+    background: #f8fafc !important;
+    color: #94a3b8 !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: none !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:focus {
     outline: none;
-    box-shadow: none;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 
-.js-set-default {
-    background: #FF6A00 !important;
-}
-
-.js-set-default {
-    border: none !important;
-    box-shadow: none !important;
-}
-
-.ring-1 {
-    color: #10b981 !important;
-    background: #d1fae5 !important;
-    border: none !important;
-    box-shadow: none !important;
+/* Sorting Indicators */
+table.dataTable thead th.sorting,
+table.dataTable thead th.sorting_asc,
+table.dataTable thead th.sorting_desc {
+    cursor: pointer;
+    position: relative;
+    padding-right: 24px !important;
 }
 
 table.dataTable thead th.sorting:after,
 table.dataTable thead th.sorting_asc:after,
 table.dataTable thead th.sorting_desc:after {
-    position: static;
-    margin: 0;
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    content: "⇅";
+    color: #94a3b8;
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+table.dataTable thead th.sorting_asc:after {
+    content: "▲";
+    color: #2563eb;
+    opacity: 1;
+    font-size: 9px;
+}
+
+table.dataTable thead th.sorting_desc:after {
     content: "▼";
-    color: #FF6A00;
-    font-size: 16px;
+    color: #2563eb;
+    opacity: 1;
+    font-size: 9px;
 }
 
 div.dataTables_processing > div:last-child > div {
-    background: #FF6A00;
+    background: #2563eb !important;
+}
+
+/* Responsive Table Wrapper with slim scrollbar */
+.dashboard-table-shell .overflow-x-auto {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-table-shell .overflow-x-auto::-webkit-scrollbar {
+    height: 5px;
+}
+
+.dashboard-table-shell .overflow-x-auto::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.dashboard-table-shell .overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.dashboard-table-shell .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Action Dropdown inside DataTables */
+.dashboard-table-shell .dropdown-menu {
+    border-radius: 10px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard-table-shell .dropdown-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.15s ease;
+}
+
+.dashboard-table-shell .dropdown-btn:hover {
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+    color: #2563eb;
 }
