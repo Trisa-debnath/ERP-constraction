@@ -555,13 +555,13 @@ class DashboardApiController extends Controller
 
         $data = Cache::remember($key, now()->addMinutes(15), function () {
             return Media::query()
-                ->select(['id', 'src', 'file_name'])
+                ->select(['id', 'src', 'name'])
                 ->latest()
                 ->limit(4)
                 ->get()
                 ->map(fn ($m) => [
                     'url'  => $m->src_url,
-                    'name' => $m->file_name ?? 'Media',
+                    'name' => $m->name ?? 'Media',
                 ])
                 ->values()
                 ->all();

@@ -50,12 +50,12 @@
 .ql-toolbar.ql-snow button:hover,
 .ql-toolbar.ql-snow button:focus {
     background: #fffbeb;
-    border-color: #FF6A00;
+    border-color: #2563EB;
 }
 
 .ql-toolbar.ql-snow button.ql-active {
-    background: #FF6A00;
-    border-color: #FF6A00;
+    background: #2563EB;
+    border-color: #2563EB;
     color: #ffffff;
 }
 
@@ -108,7 +108,7 @@
 
 .ql-toolbar.ql-snow .ql-picker:hover {
     background: #fffbeb;
-    border-color: #FF6A00;
+    border-color: #2563EB;
     color: #d9ae00;
 }
 
@@ -218,7 +218,7 @@
 
 .ql-editor blockquote {
     padding-left: 1rem;
-    border-left: 4px solid #FF6A00;
+    border-left: 4px solid #2563EB;
     margin: 1rem 0;
     color: #4a5568;
     font-style: italic;
@@ -228,7 +228,7 @@
 }
 
 .ql-editor a {
-    color: #FF6A00;
+    color: #2563EB;
     text-decoration: underline;
     transition: color 0.2s ease;
 }
@@ -238,7 +238,7 @@
 /* Focus State */
 .quill-wrapper:focus-within .ql-toolbar.ql-snow,
 .quill-wrapper:focus-within .ql-container.ql-snow {
-    border-color: #FF6A00;
+    border-color: #2563EB;
     background-color: #ffffff;
 }
 
