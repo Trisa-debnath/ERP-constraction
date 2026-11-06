@@ -20,7 +20,7 @@
                 <img class="absolute right-[-70px] small-logo max-h-[36px] object-contain" src="{{ $sidebarFavicon }}" alt="{{ $brandName }}">
             </a>
             <div
-                class="sidebar_close_icon absolute right-2 top-2 w-7 h-7 rounded-[4px] border border-[#FF6A00] text-[#FF6A00] flex items-center justify-center hidden">
+                class="sidebar_close_icon absolute right-2 top-2 w-7 h-7 rounded-[4px] border border-blue-600 text-blue-600 flex items-center justify-center hidden">
                 <i class="fa-solid fa-xmark"></i>
             </div>
         </div>
@@ -719,7 +719,7 @@
                     <h5 class="text-sm font-semibold text-[#0F172A] truncate leading-tight">{{ auth()->user()?->name }}</h5>
                     <span class="text-xs font-normal text-[#8D9BAD] truncate block leading-tight">{{ auth()->user()?->email }}</span>
                     @if (auth()->user()?->roleName())
-                        <span class="block text-[11px] font-medium text-[#FF6A00] leading-tight mt-0.5">{{ auth()->user()->roleName() }}</span>
+                        <span class="block text-[11px] font-medium text-blue-600 leading-tight mt-0.5">{{ auth()->user()->roleName() }}</span>
                     @endif
                 </div>
             </div>
@@ -757,7 +757,7 @@
         }
 
         body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-list li a.active span {
-            color: #EA580C;
+            color: #2563EB;
         }
 
         body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-list li a .dropdown-chevron {

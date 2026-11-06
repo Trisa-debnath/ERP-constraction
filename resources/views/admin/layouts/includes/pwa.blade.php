@@ -1,6 +1,6 @@
 {{-- PWA: installability + offline fallback. Static manifest & service worker live in /public. --}}
 <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
-<meta name="theme-color" content="#FF6A00">
+<meta name="theme-color" content="#2563EB">
 
 {{-- iOS / mobile web-app hints --}}
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,46 +26,10 @@
      install icon is easy to miss on desktop. Appears only when the browser
      reports the app is installable, and hides once installed. --}}
 <style>
-    #pwa-install-btn {
-        display: none;
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        z-index: 2147483000;
-        align-items: center;
-        gap: 8px;
-        background: #FF6A00;
-        color: #fff;
-        border: none;
-        cursor: pointer;
-        font: 600 14px/1 "DM Sans", system-ui, sans-serif;
-        padding: 12px 18px;
-        border-radius: 999px;
-        box-shadow: 0 6px 20px rgba(255, 106, 0, .35);
-    }
-    #pwa-install-btn:hover { background: #e85f00; }
-    #pwa-install-btn.pwa-show { display: inline-flex; }
-
+    #pwa-install-btn,
     #pwa-notify-btn {
-        display: none;
-        position: fixed;
-        right: 20px;
-        bottom: 74px;
-        z-index: 2147483000;
-        align-items: center;
-        gap: 8px;
-        background: #1f2937;
-        color: #fff;
-        border: none;
-        cursor: pointer;
-        font: 600 14px/1 "DM Sans", system-ui, sans-serif;
-        padding: 12px 18px;
-        border-radius: 999px;
-        box-shadow: 0 6px 20px rgba(31, 41, 55, .3);
+        display: none !important;
     }
-    #pwa-notify-btn:hover { background: #111827; }
-    #pwa-notify-btn:disabled { opacity: .6; cursor: default; }
-    #pwa-notify-btn.pwa-show { display: inline-flex; }
 </style>
 <button type="button" id="pwa-install-btn" aria-label="Install app">
     <i class="fa-solid fa-download"></i> Install App

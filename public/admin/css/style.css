@@ -1,41 +1,41 @@
 :root {
-    /* Yellow */
-    /* --yellow-50: #FFF4EB;
-    --yellow-100: #fef3c7;
-    --yellow-200: #fde68a;
-    --yellow-300: #fcd34d;
-    --yellow-400: #FF6A00;
-    --yellow-500: #ffcc00;
-    --yellow-600: #d9ae00;
-    --yellow-700: #b38f00;
-    --yellow-800: #8c7100;
-    --yellow-900: #665200; */
+    /* Brand Primary Palette (BuildAxis Blue) */
+    --primary-50:  #eff6ff;
+    --primary-100: #dbeafe;
+    --primary-200: #bfdbfe;
+    --primary-300: #93c5fd;
+    --primary-400: #60a5fa;
+    --primary-500: #2563eb;
+    --primary-600: #1d4ed8;
+    --primary-700: #1e40af;
+    --primary-800: #1e3a8a;
+    --primary-900: #172554;
 
-    --yellow-50:  #FFF4EB;
-    --yellow-100: #FFE7D1;
-    --yellow-200: #FFD0A3;
-    --yellow-300: #FFB570;
-    --yellow-400: #FF9133;
-    --yellow-500: #FF6A00; /* Primary */
-    --yellow-600: #E65F00;
-    --yellow-700: #CC5500;
-    --yellow-800: #A34400;
-    --yellow-900: #7A3300;
+    /* Legacy color map compatibility redirected to BuildAxis Blue */
+    --yellow-50:  #eff6ff;
+    --yellow-100: #dbeafe;
+    --yellow-200: #bfdbfe;
+    --yellow-300: #93c5fd;
+    --yellow-400: #3b82f6;
+    --yellow-500: #2563eb; /* Primary */
+    --yellow-600: #1d4ed8;
+    --yellow-700: #1e40af;
+    --yellow-800: #1e3a8a;
+    --yellow-900: #172554;
 
-    /* Gray / Dark */
-    --gray-50: #f1f3f5;
-    --gray-100: #e2e6ea;
-    --gray-200: #c5cdd5;
-    --gray-300: #3f3f3feb;
-    /* --gray-300: #8d9bad; */
-    --gray-400: #4a5568;
-    --gray-500: #0f1b2d;
+    /* Slate / Neutral Scale */
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #334155;
+    --gray-400: #64748b;
+    --gray-500: #0f172a;
     --gray-600: #0d1828;
     --gray-700: #0a121e;
     --gray-800: #070d15;
     --gray-900: #04070b;
 
-    /* Green */
+    /* Green / Success */
     --green-50: #ecfdf5;
     --green-100: #d1fae5;
     --green-200: #a7f3d0;
@@ -59,7 +59,7 @@
     --blue-800: #1e40af;
     --blue-900: #1e3a8a;
 
-    /* Red */
+    /* Red / Danger */
     --red-50: #fef2f2;
     --red-100: #fee2e2;
     --red-200: #fecaca;
@@ -70,16 +70,16 @@
     --red-700: #b91c1c;
     --red-800: #991b1b;
     --red-900: #7f1d1d;
-
 }
 
 html,
 body {
     scroll-behavior: smooth;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
-    background-color: #FBFBFE;
+    background-color: #F8FAFC;
+    color: #0F172A;
 }
 
 .scrollbar-none {
@@ -98,28 +98,32 @@ button {
     display: none !important;
 }
 
-
 .custom-textarea,
 .custom-input {
-    border: 1px solid #e2e8f0;
-    border-radius: 25px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
     padding: 8px 16px;
-    height: 48px;
+    height: 44px;
     outline: none;
-    transition: .2s linear;
-    font-size: 15px;
-    padding-left: 44px;
+    transition: all 0.15s ease-in-out;
+    font-size: 14px;
+    font-weight: 400;
+    color: #0f172a;
+    background: #ffffff;
+    padding-left: 42px;
 }
 
 .custom-textarea {
-    border-radius: 8px;
+    border-radius: 12px;
     padding-left: 16px;
+    height: auto;
 }
 
 .custom-textarea:focus,
 .custom-input:focus {
-    border: 1px solid var(--yellow-400);
-    background: var(--yellow-50);
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .custom-textarea:focus::placeholder,
@@ -131,8 +135,8 @@ button {
 .custom-input::placeholder {
     font-weight: 400;
     font-size: 14px;
-    letter-spacing: -0.02em;
-    color: var(--gray-300);
+    letter-spacing: -0.01em;
+    color: #94a3b8;
 }
 
 input:focus::placeholder {
@@ -145,9 +149,8 @@ input:focus::placeholder {
     transform: scaleY(0);
     opacity: 0;
     visibility: hidden;
-    transition: 0.3s ease;
+    transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 
 .dropdown-menu.active {
     transform: scaleY(1);
@@ -157,45 +160,41 @@ input:focus::placeholder {
 
 /* custom__active */
 .custom__active {
-    border: 1px solid var(--yellow-400) !important;
-    background: var(--yellow-50) !important;
-    color: var(--yellow-400) !important;
+    border: 1px solid #2563eb !important;
+    background: #eff6ff !important;
+    color: #2563eb !important;
 }
-
 
 /* Scroll bar */
 ::-webkit-scrollbar {
-    height: 8px;
-    width: 5px;
+    height: 6px;
+    width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--gray-50);
+    background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--yellow-400);
-    border-radius: 50px;
+    background: #cbd5e1;
     border-radius: 50px;
     transition: .2s ease-in-out;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--yellow-400);
+    background: #94a3b8;
 }
-
 
 /* backdrop */
 .backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g transform='rotate(45 16 16)'><circle cx='16' cy='16' r='1.5' fill='white' stroke='black' stroke-width='0.5'/><line x1='16' y1='0' x2='16' y2='32' stroke='white' stroke-width='2' stroke-linecap='round'/><line x1='0' y1='16' x2='32' y2='16' stroke='white' stroke-width='2' stroke-linecap='round'/><line x1='16' y1='0' x2='16' y2='32' stroke='white' stroke-width='0.5' stroke-linecap='round'/><line x1='0' y1='16' x2='32' y2='16' stroke='white' stroke-width='0.5' stroke-linecap='round'/></g></svg>") 16 16, crosshair;
-    backdrop-filter: blur(2px);
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
     opacity: 0;
     visibility: hidden;
-    transition: 0.3s;
-    z-index: 10;
+    transition: 0.2s ease;
+    z-index: 40;
 }
 
 .backdrop.active {
@@ -203,62 +202,71 @@ input:focus::placeholder {
     visibility: visible;
 }
 
-
-
+/* Tab button styling */
 .tab-btn a,
 .tab-btn button {
     font-weight: 500;
-    font-size: 16px;
-    color: var(--gray-300);
-    background: #fff;
-    border: 1px solid var(--gray-100);
-    border-radius: 100px;
-    transition: .2s linear;
+    font-size: 12.5px;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 5px 14px;
+    transition: all 0.15s ease;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 }
 
 .tab-btn a:hover,
 .tab-btn button:hover {
-    background: var(--gray-50);
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
 }
 
+.tab-btn a.active,
+.tab-btn button.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+}
 
-
-/*=========== dashbord table ==========*/
+/*=========== Dashboard Table (Legacy Compatibility) ==========*/
 .dashbord-table table thead tr th {
     font-weight: 600;
-    font-size: 14px;
-    letter-spacing: -0.02em;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--gray-300);
-    padding: 16px;
+    color: #475569;
+    padding: 10px 14px;
     text-align: start;
+    background-color: #f8fafc;
 }
 
 .dashbord-table table tbody tr td {
     font-weight: 500;
-    font-size: 16px;
-    letter-spacing: -0.02em;
-    color: var(--gray-300);
-    padding: 21px 16px;
+    font-size: 13px;
+    color: #0f172a;
+    padding: 10px 14px;
 }
 
 .dashbord-table table tbody tr td.id-no {
-    color: var(--gray-500);
+    color: #0f172a;
+    font-weight: 600;
 }
 
-
-
-
-/* ========modal========= */
+/* ======== Modal System ========= */
 .modal_container {
     display: none;
     position: fixed;
     inset: 0;
     justify-content: center;
     align-items: center;
-    z-index: 999;
-    padding: 0 8px;
+    z-index: 100;
+    padding: 16px;
 }
 
 .modal_container.active {
@@ -268,39 +276,41 @@ input:focus::placeholder {
 .modal_backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g transform='rotate(45 16 16)'><circle cx='16' cy='16' r='1.5' fill='white' stroke='black' stroke-width='0.5'/><line x1='16' y1='0' x2='16' y2='32' stroke='white' stroke-width='2' stroke-linecap='round'/><line x1='0' y1='16' x2='32' y2='16' stroke='white' stroke-width='2' stroke-linecap='round'/><line x1='16' y1='0' x2='16' y2='32' stroke='white' stroke-width='0.5' stroke-linecap='round'/><line x1='0' y1='16' x2='32' y2='16' stroke='white' stroke-width='0.5' stroke-linecap='round'/></g></svg>") 16 16, crosshair;
-    backdrop-filter: blur(2px);
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
 }
 
 .modal_content {
     position: relative;
-    background: #fff;
-    border-radius: 12px;
+    background: #ffffff;
+    border-radius: 16px;
     padding: 24px;
-    width: max-content;
-    height: max-content;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.2), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+    border: 1px solid #e2e8f0;
     z-index: 10;
     opacity: 0;
-    transform: scale(0.95);
-    transition: all 0.3s ease;
+    transform: scale(0.96) translateY(6px);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 90vh;
+    overflow-y: auto;
 }
-
 
 .modal_container.active .modal_content {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) translateY(0);
 }
 
 /* ==========================================================================
-   Table & List Page Filter Bar System
+   Table & List Page Filter Bar System (Compact & Polished)
    ========================================================================== */
 .table-filter-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 8px;
+    margin-bottom: 16px;
     width: 100%;
 }
 
@@ -312,24 +322,38 @@ input:focus::placeholder {
     position: relative;
     display: flex;
     align-items: center;
-    width: 280px;
-    min-width: 220px;
-    max-width: 380px;
-    flex: 0 1 280px;
+    width: 250px;
+    min-width: 180px;
+    flex: 0 1 250px;
 }
 
 .table-search-box .custom-input {
     width: 100% !important;
+    height: 38px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+    padding: 6px 12px 6px 36px !important;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
     margin: 0 !important;
+}
+
+.table-search-box .absolute {
+    left: 12px !important;
+}
+
+.table-search-box img {
+    width: 14px !important;
+    height: 14px !important;
 }
 
 .table-filter-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     width: auto;
-    flex: 0 1 auto;
+    flex: 1 1 auto;
 }
 
 .table-filter-bar.justify-between-wrap .table-filter-group {
@@ -337,18 +361,50 @@ input:focus::placeholder {
 }
 
 .table-filter-item {
-    width: 180px;
-    min-width: 150px;
+    width: 145px;
+    min-width: 115px;
     flex: 0 0 auto;
 }
 
 .table-filter-item.w-wide {
-    width: 220px;
+    width: 180px;
 }
 
 .table-filter-item.w-auto {
     width: auto;
     flex: 0 0 auto;
+}
+
+/* Compact Select2 inside filter bar */
+.table-filter-bar .select2-container--default .select2-selection--single {
+    height: 38px !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.table-filter-bar .select2-container--default .select2-selection--single .select2-selection__rendered {
+    font-size: 13px !important;
+    padding-left: 10px !important;
+    padding-right: 28px !important;
+    line-height: normal !important;
+    color: #0f172a !important;
+}
+
+.table-filter-bar .select2-container--default .select2-selection--single .select2-selection__placeholder {
+    font-size: 13px !important;
+    color: #94a3b8 !important;
+}
+
+.table-filter-bar .select2-container--default .select2-selection--single .select2-selection__arrow {
+    right: 8px !important;
+}
+
+.table-filter-bar .select2-container--default .select2-selection--single .select2-selection__clear {
+    margin-right: 14px !important;
+    font-size: 14px !important;
 }
 
 /* Reset margin & padding on nested form wrappers within filter bars */
@@ -374,13 +430,39 @@ input:focus::placeholder {
 .table-filter-item select,
 .table-filter-item input {
     margin-bottom: 0 !important;
+    height: 38px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
 }
 
+/* Responsive Table Filter Bar for Tablets & Mobiles */
+@media (max-width: 768px) {
+    .table-filter-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
 
-/* .modal_content form {
-    height: max-content;
-    overflow-y: scroll;
-    overflow-x: hidden;
-    scrollbar-width: thin;
-    scrollbar-color: var(--primary-shade-2-200) transparent;
-} */
+    .table-search-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    .table-filter-group {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
+        gap: 8px !important;
+        justify-content: stretch !important;
+    }
+
+    .table-filter-item {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .table-filter-item.w-wide {
+        width: 100% !important;
+    }
+}

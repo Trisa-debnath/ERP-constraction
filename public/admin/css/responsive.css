@@ -95,6 +95,8 @@
 
     .page__body-wrapper {
         width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
     }
 }
 
@@ -317,35 +319,41 @@
 }
 
 /* ==========================================================================
-   Responsive Filter Bar Rules
+   Responsive Filter Bar Rules (Compact & Aligned)
    ========================================================================== */
 @media (min-width: 1024px) {
     .table-search-box {
-        width: 300px;
-        min-width: 260px;
+        width: 230px;
+        min-width: 180px;
+        flex: 0 1 230px;
     }
 
     .table-filter-item {
-        width: 190px;
+        width: 135px;
+        min-width: 110px;
+        flex: 0 0 auto;
     }
 
     .table-filter-item.w-wide {
-        width: 230px;
+        width: 160px;
     }
 }
 
-@media (max-width: 1023px) and (min-width: 640px) {
+@media (max-width: 1023px) and (min-width: 768px) {
     .table-search-box {
-        width: 240px;
-        min-width: 200px;
+        width: 200px;
+        min-width: 160px;
+        flex: 0 1 200px;
     }
 
     .table-filter-item {
-        width: 165px;
+        width: 125px;
+        min-width: 100px;
+        flex: 0 0 auto;
     }
 
     .table-filter-item.w-wide {
-        width: 200px;
+        width: 150px;
     }
 }
 

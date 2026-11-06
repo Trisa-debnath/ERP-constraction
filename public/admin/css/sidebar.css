@@ -116,35 +116,29 @@
     color: #334155;
 }
 
-/* Active state: Brand warm orange tint with high-contrast text and sleek pill */
+/* Active state: BuildAxis Blue solid pill with white contrast */
 .sidebar-list > li > a.active {
-    color: #EA580C;
-    background: #FFF5EB;
-    border-color: rgba(255, 106, 0, 0.18);
-    font-weight: 500;
+    color: #ffffff !important;
+    background: #2563EB !important;
+    border-color: #2563EB !important;
+    font-weight: 600;
+    box-shadow: 0 4px 10px -1px rgba(37, 99, 235, 0.25);
+}
+
+.sidebar-list > li > a.active span {
+    color: #ffffff !important;
 }
 
 .sidebar-list > li > a.active img {
-    filter: brightness(0) saturate(100%) invert(44%) sepia(87%) saturate(2250%) hue-rotate(6deg) brightness(99%) contrast(102%);
+    filter: brightness(0) invert(1) !important;
 }
 
 .sidebar-list > li > a.active i {
-    color: #FF6A00;
+    color: #ffffff !important;
 }
 
-/* Subtle active pill indicator on the right edge */
 .sidebar-list > li > a.active::after {
-    display: block !important;
-    position: absolute;
-    content: "" !important;
-    border-radius: 9999px;
-    width: 3px;
-    height: 16px;
-    background: #FF6A00;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: all 0.2s ease;
+    display: none !important;
 }
 
 /* Dropdown Chevron Indicator */
@@ -158,19 +152,20 @@
 .dropdown-open > a .dropdown-chevron,
 .dropdown-chevron.rotate-180 {
     transform: rotate(180deg);
-    color: #EA580C;
+    color: #2563EB;
 }
 
 /* Sidebar default dimensions */
 .rs-sidebar-wrapper {
     width: 307px;
-    transition: width 0.35s ease;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Main content default */
 .page__body-wrapper {
+    margin-left: 307px;
     width: calc(100% - 307px);
-    transition: all 0.35s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .side-bar-logo {
@@ -213,11 +208,17 @@
     }
 
     body.sidebar-collapsed .page__body-wrapper {
+        margin-left: 80px;
         width: calc(100% - 80px);
     }
 
     body.sidebar-collapsed .sidebar-area span {
-        color: transparent;
+        display: none !important;
+    }
+
+    body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-area span {
+        display: inline-block !important;
+        color: #334155 !important;
     }
 
     body.sidebar-collapsed .main-content > .item > h4 {

@@ -32,7 +32,35 @@
     </div>
 
     <!-- header right: action icons + user -->
-    <div class="right-content flex items-center gap-2 flex-shrink-0">
+    <div class="right-content flex items-center gap-2.5 flex-shrink-0">
+
+        <!-- Quick Create Button (BuildAxis style) -->
+        <div class="relative hidden sm:block">
+            <details class="group">
+                <summary class="list-none cursor-pointer flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm hover:shadow transition-all">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>{{ __('Quick Create') }}</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] opacity-75 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="absolute right-0 top-11 z-50 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                    <a href="{{ route('admin.projects.index') }}" class="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition">
+                        <i class="fa-solid fa-diagram-project text-blue-500 w-4 text-center"></i> {{ __('New Project') }}
+                    </a>
+                    <a href="{{ route('admin.material-issuances.index') }}" class="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition">
+                        <i class="fa-solid fa-boxes-stacked text-amber-500 w-4 text-center"></i> {{ __('Material Request') }}
+                    </a>
+                    <a href="{{ route('admin.purchasing.reorders.index') }}" class="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition">
+                        <i class="fa-solid fa-cart-shopping text-emerald-500 w-4 text-center"></i> {{ __('Purchase Reorder') }}
+                    </a>
+                    <a href="{{ route('admin.progress-reports.index') }}" class="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition">
+                        <i class="fa-solid fa-file-signature text-purple-500 w-4 text-center"></i> {{ __('Daily Progress Report') }}
+                    </a>
+                    <a href="{{ route('admin.equipment.maintenance.index') }}" class="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition">
+                        <i class="fa-solid fa-wrench text-rose-500 w-4 text-center"></i> {{ __('Schedule Service') }}
+                    </a>
+                </div>
+            </details>
+        </div>
 
         <!-- Notification Bell -->
         <details class="relative">
@@ -56,7 +84,7 @@
 
                 <div class="mt-4 space-y-3">
                     @forelse (($recentOperationalNotifications ?? collect()) as $notification)
-                        <a href="{{ data_get($notification->data, 'url', route('admin.notifications.index')) }}" class="block rounded-2xl border {{ $notification->read_at ? 'border-[#E2E6EA]' : 'border-[#FF6A00] bg-[#FFFBEA]' }} px-4 py-3">
+                        <a href="{{ data_get($notification->data, 'url', route('admin.notifications.index')) }}" class="block rounded-2xl border {{ $notification->read_at ? 'border-[#E2E6EA]' : 'border-blue-600 bg-[#FFFBEA]' }} px-4 py-3">
                             <div class="flex items-start justify-between gap-3">
                                 <div>
                                     <p class="font-medium text-[#0F172A]">{{ $notification->title }}</p>

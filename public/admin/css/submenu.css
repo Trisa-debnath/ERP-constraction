@@ -70,9 +70,9 @@
 
 /* Submenu active */
 .sidebar-list .submenu li a.active {
-    color: #EA580C !important;
-    background: #FFF4EB !important;
-    font-weight: 500 !important;
+    color: #2563EB !important;
+    background: #EFF6FF !important;
+    font-weight: 600 !important;
 }
 
 /* Reset legacy pseudo-elements completely */
@@ -100,8 +100,8 @@
 }
 
 .sidebar-list .submenu li a.active .submenu-dot {
-    background: #FF6A00;
-    transform: scale(1.2);
+    background: #2563EB;
+    transform: scale(1.3);
 }
 
 /* Collapsed sidebar submenu behavior */
