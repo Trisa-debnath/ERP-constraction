@@ -1,0 +1,855 @@
+// ============================================================================
+// CapitalIcon Construction ERP - DMS, Media, Signatures, Archives & Notifications Subsystem
+// Generated for: dbdiagram.io (DBML v2)
+// Database: MySQL 8.0 / Laravel 12
+// Total Tables: 41
+// Generated at: 2026-11-04 16:52:33 UTC
+// ============================================================================
+
+// ============================================================================
+// 1. ENUMS DEFINITIONS
+// ============================================================================
+
+enum record_status {
+  active
+  inactive
+  archived
+}
+
+enum gender_type {
+  male
+  female
+  other
+}
+
+enum archive_status {
+  pending
+  filed
+  superseded
+  voided
+}
+
+enum attachment_category {
+  drawing
+  invoice
+  photo
+  report
+  certificate
+  contract
+  receipt
+  other
+}
+
+enum attachment_visibility {
+  private
+  site_users
+  organization_users
+  public_link
+}
+
+enum digital_signature_mode {
+  typed_acknowledgement
+  uploaded_signature
+  drawn_signature
+  physical_placeholder
+}
+
+enum notification_channel {
+  in_app
+  email
+  sms
+  whatsapp
+  push
+}
+
+enum notification_delivery_status {
+  queued
+  sent
+  delivered
+  failed
+  read
+}
+
+enum notification_priority {
+  low
+  normal
+  high
+  critical
+}
+
+enum notification_type {
+  low_stock_alert
+  approval_pending
+  approval_completed
+  material_issuance_stage
+  material_transfer_stage
+  material_transfer_discrepancy
+  progress_review
+  maintenance_reminder
+}
+
+enum printable_document_log_action {
+  print
+  download
+}
+
+enum report_export_format {
+  pdf
+  excel
+  csv
+}
+
+enum report_export_status {
+  queued
+  processing
+  completed
+  failed
+}
+
+// ============================================================================
+// 2. TABLE GROUPS
+// ============================================================================
+
+TableGroup Auth_and_Security {
+  users
+  roles
+  permissions
+  model_has_roles
+  model_has_permissions
+  role_has_permissions
+  user_site_access
+  personal_access_tokens
+  password_reset_tokens
+  sessions
+}
+
+TableGroup Documents_and_Media {
+  media_categories
+  media_folders
+  media
+  attachments
+  document_categories
+  document_folders
+  documents
+  document_versions
+  file_download_logs
+}
+
+TableGroup Print_Signatures_and_Archives {
+  printable_documents
+  print_logs
+  digital_signatures
+  digital_archive_records
+}
+
+TableGroup Notifications_and_Alerts {
+  notifications
+  notification_deliveries
+  notification_preferences
+  push_subscriptions
+}
+
+TableGroup System_and_Reports {
+  company_profiles
+  languages
+  general_settings
+  document_sequences
+  saved_reports
+  report_exports
+  system_logs
+  activity_log
+  jobs
+  job_batches
+  failed_jobs
+  cache
+  cache_locks
+  migrations
+}
+
+// ============================================================================
+// 3. TABLES DEFINITIONS
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Group: Auth_and_Security
+// ----------------------------------------------------------------------------
+
+Table users [note: 'System users including administrators, site managers, supervisors, and employees'] {
+  id bigint [pk, increment]
+  name varchar(191)
+  phone_code varchar(20)
+  phone varchar(20) [unique]
+  email varchar(191) [unique]
+  media_id bigint
+  is_active boolean [not null, default: true]
+  email_verified_at timestamp
+  last_login_at timestamp
+  last_login_ip varchar(45)
+  phone_verified_at timestamp
+  password varchar(191)
+  is_forget_password tinyint [not null, default: 0]
+  last_seen_at timestamp
+  referral_code varchar(191) [unique]
+  two_factor_auth boolean [not null, default: false]
+  gender gender_type
+  remember_token varchar(100)
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table roles [note: 'Spatie authorization roles defining organizational access tiers'] {
+  id bigint [pk, increment]
+  name varchar(125) [not null]
+  guard_name varchar(125) [not null]
+  is_system boolean [not null, default: false]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (name, guard_name) [unique, name: 'roles_name_guard_name_unique']
+  }
+}
+
+Table permissions [note: 'Fine-grained system permissions assigned to roles or users'] {
+  id bigint [pk, increment]
+  name varchar(125) [not null]
+  group varchar(125)
+  guard_name varchar(125) [not null]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (name, guard_name) [unique, name: 'permissions_name_guard_name_unique']
+  }
+}
+
+Table model_has_roles [note: 'Polymorphic pivot linking users/models to their assigned roles'] {
+  role_id bigint
+  model_type varchar(125)
+  model_id bigint
+
+  indexes {
+    (role_id, model_id, model_type) [pk]
+  }
+}
+
+Table model_has_permissions [note: 'Polymorphic pivot linking users/models directly to specific permissions'] {
+  permission_id bigint
+  model_type varchar(125)
+  model_id bigint
+
+  indexes {
+    (permission_id, model_id, model_type) [pk]
+  }
+}
+
+Table role_has_permissions [note: 'Pivot mapping permissions assigned to each role'] {
+  permission_id bigint
+  role_id bigint
+
+  indexes {
+    (permission_id, role_id) [pk]
+  }
+}
+
+Table user_site_access [note: 'Scoped site access control allowing users to manage designated sites'] {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  site_id bigint [not null]
+  role_id bigint
+  can_view_all_site_data boolean [not null, default: true]
+  starts_at date
+  ends_at date
+  assigned_by bigint
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (user_id, site_id, role_id) [unique, name: 'user_site_access_user_id_site_id_role_id_unique']
+  }
+}
+
+Table personal_access_tokens [note: 'Sanctum API tokens for mobile app and API authentication'] {
+  id bigint [pk, increment]
+  tokenable_type varchar(191) [not null]
+  tokenable_id bigint [not null]
+  name text [not null]
+  token varchar(64) [unique, not null]
+  abilities text
+  last_used_at timestamp
+  expires_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table password_reset_tokens [note: 'Security tokens for account password recovery'] {
+  email varchar(191) [pk]
+  token varchar(191) [not null]
+  created_at timestamp
+}
+
+Table sessions [note: 'Active user web sessions and state store'] {
+  id varchar(191) [pk]
+  user_id bigint
+  ip_address varchar(45)
+  user_agent text
+  payload text [not null]
+  last_activity int [not null]
+}
+
+// ----------------------------------------------------------------------------
+// Group: Documents_and_Media
+// ----------------------------------------------------------------------------
+
+Table media_categories [note: 'Taxonomy categories for stored images and media assets'] {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  code varchar(80) [unique, not null]
+  description varchar(500)
+  system boolean [not null, default: false]
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table media_folders [note: 'Virtual folder tree hierarchy for media gallery organization'] {
+  id bigint [pk, increment]
+  parent_id bigint
+  name varchar(220) [not null]
+  slug varchar(220) [unique, not null]
+  description varchar(500)
+  system boolean [not null, default: false]
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table media [note: 'Spatie media library file assets metadata and disk paths'] {
+  id bigint [pk, increment]
+  type varchar(45) [default: 'image']
+  name text
+  src text [not null]
+  extention varchar(45)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table attachments [note: 'Polymorphic file attachments linked to any system entity'] {
+  id bigint [pk, increment]
+  site_id bigint
+  attachable_type varchar(120) [not null]
+  attachable_id bigint [not null]
+  purpose varchar(120)
+  category attachment_category [not null, default: 'other']
+  original_name varchar(255) [not null]
+  stored_name varchar(255) [not null]
+  storage_disk varchar(80) [not null, default: 'private']
+  storage_path varchar(1000) [not null]
+  mime_type varchar(150) [not null]
+  file_extension varchar(20) [not null]
+  file_size bigint [not null]
+  checksum_sha256 char(64)
+  caption varchar(500)
+  metadata json
+  uploaded_by bigint [not null]
+  uploaded_at timestamp [not null]
+  media_folder_id bigint
+  media_category_id bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table document_categories [note: 'Classification tags for formal engineering and contract documents'] {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  code varchar(80) [unique, not null]
+  description varchar(500)
+  status record_status [not null, default: 'active']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table document_folders [note: 'Hierarchical folder tree for technical documentation and drawings'] {
+  id bigint [pk, increment]
+  site_id bigint
+  parent_id bigint
+  name varchar(220) [not null]
+  path varchar(1000)
+  created_by bigint [not null]
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table documents [note: 'Technical drawings, contracts, specification docs, and transmittals'] {
+  id bigint [pk, increment]
+  site_id bigint
+  folder_id bigint
+  category_id bigint
+  document_number varchar(100) [unique]
+  title varchar(255) [not null]
+  description text
+  current_version_no int [not null, default: 1]
+  visibility attachment_visibility [not null, default: 'site_users']
+  is_locked boolean [not null, default: false]
+  archived_at timestamp
+  created_by bigint [not null]
+  updated_by bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table document_versions [note: 'Version control revisions and file checksums for managed documents'] {
+  id bigint [pk, increment]
+  document_id bigint [not null]
+  version_no int [not null]
+  original_name varchar(255) [not null]
+  stored_name varchar(255) [not null]
+  storage_disk varchar(80) [not null, default: 'private']
+  storage_path varchar(1000) [not null]
+  mime_type varchar(150) [not null]
+  file_extension varchar(20) [not null]
+  file_size bigint [not null]
+  checksum_sha256 char(64)
+  change_notes text
+  uploaded_by bigint [not null]
+  uploaded_at timestamp [not null]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (document_id, version_no) [unique, name: 'document_versions_document_id_version_no_unique']
+  }
+}
+
+Table file_download_logs [note: 'Security access audit log of user document downloads'] {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  document_version_id bigint
+  attachment_id bigint
+  downloaded_at timestamp [not null]
+  ip_address varchar(45)
+  user_agent text
+}
+
+// ----------------------------------------------------------------------------
+// Group: Print_Signatures_and_Archives
+// ----------------------------------------------------------------------------
+
+Table printable_documents [note: 'Generated print-ready PDF certificates, vouchers, and reports'] {
+  id bigint [pk, increment]
+  site_id bigint
+  printable_type varchar(120) [not null]
+  printable_id bigint [not null]
+  document_number varchar(100) [not null]
+  title varchar(191) [not null]
+  template_code varchar(100) [not null]
+  template_version varchar(50) [not null, default: 'v1']
+  generated_file_disk varchar(80) [not null, default: 'private']
+  generated_file_path varchar(1000)
+  generated_file_hash char(64)
+  source_snapshot json
+  source_snapshot_hash char(64)
+  generated_by bigint [not null]
+  generated_at timestamp [not null]
+  print_count int [not null, default: 0]
+  last_printed_at timestamp
+  archive_status archive_status [not null, default: 'pending']
+  finalized_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table print_logs [note: 'Audit log tracking physical print actions and PDF downloads'] {
+  id bigint [pk, increment]
+  printable_document_id bigint [not null]
+  action_type printable_document_log_action [not null, default: 'print']
+  logged_by bigint [not null]
+  logged_at timestamp [not null]
+  copies int [not null, default: 1]
+  ip_address varchar(45)
+  remarks text
+}
+
+Table digital_signatures [note: 'Cryptographic signatures and biometric/drawn sign-offs on documents'] {
+  id bigint [pk, increment]
+  signable_type varchar(120) [not null]
+  signable_id bigint [not null]
+  signature_role varchar(100) [not null]
+  signature_mode digital_signature_mode [not null, default: 'physical_placeholder']
+  signed_by bigint
+  signer_name varchar(180) [not null]
+  typed_acknowledgement text
+  signature_attachment_id bigint
+  signature_hash char(64)
+  metadata json
+  signed_at timestamp [not null]
+  ip_address varchar(45)
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table digital_archive_records [note: 'Immutable long-term compliance archive records with checksum verification'] {
+  id bigint [pk, increment]
+  site_id bigint
+  printable_document_id bigint
+  source_type varchar(120) [not null]
+  source_id bigint [not null]
+  request_number varchar(100)
+  equipment_id bigint
+  material_id bigint
+  record_date date [not null]
+  record_status varchar(100) [not null]
+  archive_status archive_status [not null, default: 'filed']
+  archive_checksum char(64)
+  template_version varchar(50) [not null, default: 'v1']
+  search_metadata json
+  archived_by bigint [not null]
+  archived_at timestamp [not null]
+  retention_until date
+  storage_reference varchar(1000)
+  remarks text
+}
+
+// ----------------------------------------------------------------------------
+// Group: Notifications_and_Alerts
+// ----------------------------------------------------------------------------
+
+Table notifications [note: 'System notifications and event alerts dispatched to users'] {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  site_id bigint
+  type varchar(120) [not null]
+  title varchar(191) [not null]
+  message text [not null]
+  data json
+  priority notification_priority [not null, default: 'normal']
+  dedupe_key varchar(190)
+  read_at timestamp
+  created_at timestamp [not null]
+}
+
+Table notification_deliveries [note: 'Multi-channel dispatch logs (in-app, email, SMS, WhatsApp, push)'] {
+  id bigint [pk, increment]
+  notification_id bigint [not null]
+  channel notification_channel [not null]
+  recipient varchar(191)
+  status notification_delivery_status [not null, default: 'queued']
+  provider_message_id varchar(191)
+  attempted_at timestamp
+  delivered_at timestamp
+  failure_reason text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (notification_id, channel) [unique, name: 'notification_deliveries_notification_id_channel_unique']
+  }
+}
+
+Table notification_preferences [note: 'User notification subscription preferences by event type'] {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  site_id bigint
+  notification_type notification_type [not null]
+  in_app_enabled boolean [not null, default: true]
+  email_enabled boolean [not null, default: true]
+  sms_enabled boolean [not null, default: false]
+  whatsapp_enabled boolean [not null, default: false]
+  push_enabled boolean [not null, default: false]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (user_id, site_id, notification_type) [unique, name: 'notification_preferences_scope_unique']
+  }
+}
+
+Table push_subscriptions [note: 'Web Push (W3C standard) subscription endpoints and keys'] {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  endpoint text [not null]
+  endpoint_hash char(64) [unique, not null]
+  public_key varchar(191) [not null]
+  auth_token varchar(191) [not null]
+  content_encoding varchar(50)
+  user_agent varchar(191)
+  last_used_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ----------------------------------------------------------------------------
+// Group: System_and_Reports
+// ----------------------------------------------------------------------------
+
+Table company_profiles [note: 'Corporate profile, tax registrations, branding, and contact details'] {
+  id bigint [pk, increment]
+  company_name varchar(200)
+  registration_number varchar(100)
+  tax_number varchar(100)
+  phone_code varchar(20)
+  phone varchar(50)
+  email varchar(150)
+  website varchar(200)
+  address text
+  logo_path varchar(500)
+  timezone varchar(100) [not null, default: 'Asia/Dhaka']
+  currency_code varchar(10) [not null, default: 'BDT']
+  date_format varchar(30) [not null, default: 'd M Y']
+  document_footer text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table languages [note: 'Supported UI localization languages'] {
+  id bigint [pk, increment]
+  title varchar(191) [not null]
+  name varchar(191) [not null]
+  direction varchar(191) [default: 'ltr']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table general_settings [note: 'System-wide configuration settings and key-value parameters'] {
+  id bigint [pk, increment]
+  website_name varchar(191)
+  logo_id bigint
+  favicon_id bigint
+  phone_code varchar(191)
+  phone varchar(191)
+  whatsapp_code varchar(191)
+  whatsapp varchar(191)
+  email varchar(191)
+  address varchar(191)
+  footer_logo_id bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table document_sequences [note: 'Document auto-numbering prefixes and sequential counters (PO, GRN, IPC, etc.)'] {
+  id bigint [pk, increment]
+  type varchar(191) [not null]
+  scope varchar(191) [not null, default: '']
+  period varchar(20) [not null]
+  prefix varchar(50) [not null]
+  number bigint [not null, default: 0]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (type, scope, period) [unique, name: 'document_sequences_type_scope_period_unique']
+  }
+}
+
+Table saved_reports [note: 'Custom configured reporting templates and parameter presets'] {
+  id bigint [pk, increment]
+  name varchar(220) [not null]
+  report_type varchar(120) [not null]
+  description text
+  filters json
+  columns json
+  is_shared boolean [not null, default: false]
+  created_by bigint [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table report_exports [note: 'Background async report generation queue and downloaded artifact paths'] {
+  id bigint [pk, increment]
+  saved_report_id bigint
+  report_type varchar(120) [not null]
+  filters json
+  format report_export_format [not null]
+  status report_export_status [not null, default: 'queued']
+  requested_by bigint [not null]
+  requested_at timestamp [not null]
+  started_at timestamp
+  completed_at timestamp
+  file_path varchar(1000)
+  file_size bigint
+  failure_reason text
+  expires_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table system_logs [note: 'API request/response audit trails, error diagnostics, and exception logs'] {
+  id bigint [pk, increment]
+  user_id bigint
+  action varchar(191) [not null]
+  method varchar(10) [not null, default: 'GET']
+  url text
+  route_name varchar(191)
+  user_type varchar(191)
+  ip varchar(191) [not null]
+  user_agent varchar(191)
+  session_id varchar(191)
+  request_payload json
+  response_status smallint
+  referer varchar(500)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table activity_log [note: 'Spatie user activity audit trail tracking model creations/updates/deletions'] {
+  id bigint [pk, increment]
+  log_name varchar(191)
+  description text [not null]
+  subject_type varchar(191)
+  subject_id bigint
+  event varchar(191)
+  causer_type varchar(191)
+  causer_id bigint
+  attribute_changes json
+  properties json
+  batch_uuid char(36)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table jobs [note: 'Laravel background queue job worker tasks'] {
+  id bigint [pk, increment]
+  queue varchar(191) [not null]
+  payload text [not null]
+  attempts tinyint [not null]
+  reserved_at int
+  available_at int [not null]
+  created_at int [not null]
+}
+
+Table job_batches [note: 'Batch processing records for aggregated queue jobs'] {
+  id varchar(191) [pk]
+  name varchar(191) [not null]
+  total_jobs int [not null]
+  pending_jobs int [not null]
+  failed_jobs int [not null]
+  failed_job_ids text [not null]
+  options text
+  cancelled_at int
+  created_at int [not null]
+  finished_at int
+}
+
+Table failed_jobs [note: 'Dead letter queue recording failed background tasks'] {
+  id bigint [pk, increment]
+  uuid varchar(191) [unique, not null]
+  connection text [not null]
+  queue text [not null]
+  payload text [not null]
+  exception text [not null]
+  failed_at timestamp [not null, default: `now()`]
+}
+
+Table cache [note: 'Framework key-value application cache storage'] {
+  key varchar(191) [pk]
+  value text [not null]
+  expiration int [not null]
+}
+
+Table cache_locks [note: 'Distributed atomic cache locks for concurrency control'] {
+  key varchar(191) [pk]
+  owner varchar(191) [not null]
+  expiration int [not null]
+}
+
+Table migrations [note: 'Laravel database schema versioning migration records'] {
+  id int [pk, increment]
+  migration varchar(191) [not null]
+  batch int [not null]
+}
+
+// ============================================================================
+// 4. RELATIONSHIPS (FOREIGN KEYS)
+// ============================================================================
+
+// attachments relations
+Ref: attachments.media_category_id > media_categories.id [delete: set null]
+Ref: attachments.media_folder_id > media_folders.id [delete: set null]
+Ref: attachments.uploaded_by > users.id
+
+// digital_archive_records relations
+Ref: digital_archive_records.archived_by > users.id [delete: cascade]
+Ref: digital_archive_records.printable_document_id > printable_documents.id [delete: set null]
+
+// digital_signatures relations
+Ref: digital_signatures.signature_attachment_id > attachments.id [delete: set null]
+Ref: digital_signatures.signed_by > users.id [delete: set null]
+
+// document_folders relations
+Ref: document_folders.created_by > users.id
+Ref: document_folders.parent_id > document_folders.id [delete: set null]
+
+// document_versions relations
+Ref: document_versions.document_id > documents.id [delete: cascade]
+Ref: document_versions.uploaded_by > users.id
+
+// documents relations
+Ref: documents.category_id > document_categories.id [delete: set null]
+Ref: documents.created_by > users.id
+Ref: documents.folder_id > document_folders.id [delete: set null]
+Ref: documents.updated_by > users.id [delete: set null]
+
+// file_download_logs relations
+Ref: file_download_logs.attachment_id > attachments.id [delete: set null]
+Ref: file_download_logs.document_version_id > document_versions.id [delete: set null]
+Ref: file_download_logs.user_id > users.id
+
+// general_settings relations
+Ref: general_settings.favicon_id > media.id [delete: set null]
+Ref: general_settings.footer_logo_id > media.id [delete: set null]
+Ref: general_settings.logo_id > media.id [delete: set null]
+
+// media_folders relations
+Ref: media_folders.parent_id > media_folders.id [delete: set null]
+
+// model_has_permissions relations
+Ref: model_has_permissions.permission_id > permissions.id [delete: cascade]
+
+// model_has_roles relations
+Ref: model_has_roles.role_id > roles.id [delete: cascade]
+
+// notification_deliveries relations
+Ref: notification_deliveries.notification_id > notifications.id [delete: cascade]
+
+// notification_preferences relations
+Ref: notification_preferences.user_id > users.id [delete: cascade]
+
+// notifications relations
+Ref: notifications.user_id > users.id [delete: cascade]
+
+// print_logs relations
+Ref: print_logs.logged_by > users.id [delete: cascade]
+Ref: print_logs.printable_document_id > printable_documents.id [delete: cascade]
+
+// printable_documents relations
+Ref: printable_documents.generated_by > users.id [delete: cascade]
+
+// push_subscriptions relations
+Ref: push_subscriptions.user_id > users.id [delete: cascade]
+
+// report_exports relations
+Ref: report_exports.requested_by > users.id [delete: cascade]
+Ref: report_exports.saved_report_id > saved_reports.id [delete: set null]
+
+// role_has_permissions relations
+Ref: role_has_permissions.permission_id > permissions.id [delete: cascade]
+Ref: role_has_permissions.role_id > roles.id [delete: cascade]
+
+// saved_reports relations
+Ref: saved_reports.created_by > users.id [delete: cascade]
+
+// system_logs relations
+Ref: system_logs.user_id > users.id [delete: set null]
+
+// user_site_access relations
+Ref: user_site_access.assigned_by > users.id [delete: set null]
+Ref: user_site_access.role_id > roles.id [delete: set null]
+Ref: user_site_access.user_id > users.id
+
+// users relations
+Ref: users.media_id > media.id [delete: set null]

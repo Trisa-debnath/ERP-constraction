@@ -1,0 +1,769 @@
+// ============================================================================
+// CapitalIcon Construction ERP - Materials, Inventory, Purchasing & Transfer Subsystem
+// Generated for: dbdiagram.io (DBML v2)
+// Database: MySQL 8.0 / Laravel 12
+// Total Tables: 28
+// Generated at: 2026-11-04 16:52:33 UTC
+// ============================================================================
+
+// ============================================================================
+// 1. ENUMS DEFINITIONS
+// ============================================================================
+
+enum record_status {
+  active
+  inactive
+  archived
+}
+
+enum project_status {
+  planning
+  active
+  on_hold
+  completed
+  cancelled
+}
+
+enum approval_decision {
+  pending
+  approved
+  rejected
+  returned
+  cancelled
+}
+
+enum inventory_transaction_type {
+  opening_balance
+  purchase_receipt
+  material_issue
+  material_return
+  transfer_dispatch
+  transfer_receipt
+  damaged
+  lost
+  positive_adjustment
+  negative_adjustment
+  correction
+  purchase_return
+}
+
+enum material_issue_status {
+  draft
+  pending_site_manager_approval
+  site_manager_approved
+  site_manager_rejected
+  pending_office_admin_confirmation
+  confirmed
+  issued
+  closed
+}
+
+enum material_transfer_status {
+  draft
+  pending
+  approved
+  rejected
+  in_transit
+  partially_received
+  received
+  completed
+  cancelled
+}
+
+enum purchase_request_status {
+  draft
+  pending_authorization
+  approved
+  rejected
+  purchased
+  closed
+}
+
+enum purchase_return_status {
+  draft
+  pending_approval
+  completed
+  cancelled
+}
+
+enum stock_alert_status {
+  open
+  acknowledged
+  resolved
+  ignored
+}
+
+enum stock_alert_type {
+  low_stock
+  out_of_stock
+  excess_stock
+}
+
+// ============================================================================
+// 2. TABLE GROUPS
+// ============================================================================
+
+TableGroup Projects_and_Sites {
+  projects
+  sites
+  site_stores
+  site_status_histories
+  site_manager_assignments
+}
+
+TableGroup Inventory_and_Materials {
+  units_of_measure
+  material_categories
+  materials
+  suppliers
+  site_material_stocks
+  inventory_transactions
+  stock_adjustments
+  stock_adjustment_items
+  stock_alerts
+}
+
+TableGroup Procurement_and_Purchasing {
+  purchase_reorder_requests
+  purchase_reorder_items
+  purchase_receipts
+  purchase_receipt_items
+  purchase_returns
+  purchase_return_items
+}
+
+TableGroup Material_Issuance_and_Transfers {
+  material_issue_requests
+  material_issue_items
+  material_issue_receipts
+  material_issue_returns
+  material_issue_return_items
+  material_transfers
+  material_transfer_items
+  material_transfer_events
+}
+
+// ============================================================================
+// 3. TABLES DEFINITIONS
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Group: Projects_and_Sites
+// ----------------------------------------------------------------------------
+
+Table projects [note: 'Master construction projects containing multiple construction sites'] {
+  id bigint [pk, increment]
+  project_code varchar(80) [unique, not null]
+  project_name varchar(220) [not null]
+  project_description text
+  start_date date
+  expected_end_date date
+  actual_end_date date
+  estimated_budget decimal(18,2)
+  status project_status [not null, default: 'planning']
+  project_manager_user_id bigint
+  created_by bigint [not null]
+  updated_by bigint
+  archived_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table sites [note: 'Specific construction site locations under a project'] {
+  id bigint [pk, increment]
+  project_id bigint [not null]
+  site_code varchar(80) [unique, not null]
+  site_name varchar(220) [not null]
+  site_description text
+  site_address text [not null]
+  latitude decimal(10,7)
+  longitude decimal(10,7)
+  start_date date
+  expected_end_date date
+  actual_end_date date
+  estimated_budget decimal(18,2)
+  status project_status [not null, default: 'planning']
+  assigned_site_manager_user_id bigint
+  is_active boolean [not null, default: true]
+  created_by bigint [not null]
+  updated_by bigint
+  archived_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_stores [note: 'Material warehouses and storage facilities situated at construction sites'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  store_code varchar(80) [not null]
+  store_name varchar(180) [not null]
+  location_description varchar(500)
+  manager_user_id bigint
+  status record_status [not null, default: 'active']
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (site_id, store_code) [unique, name: 'site_stores_site_id_store_code_unique']
+  }
+}
+
+Table site_status_histories [note: 'Audit trail of site lifecycle status changes'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  from_status project_status
+  to_status project_status [not null]
+  remarks text
+  changed_by bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_manager_assignments [note: 'Historical record of assigned site project managers'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  manager_user_id bigint [not null]
+  assigned_from date [not null]
+  assigned_to date
+  assigned_by bigint
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ----------------------------------------------------------------------------
+// Group: Inventory_and_Materials
+// ----------------------------------------------------------------------------
+
+Table units_of_measure [note: 'Standard metric/imperial units (bags, kg, tons, meters, cft, etc.)'] {
+  id bigint [pk, increment]
+  name varchar(80) [not null]
+  symbol varchar(30) [unique, not null]
+  precision_scale tinyint [not null, default: 3]
+  status record_status [not null, default: 'active']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table material_categories [note: 'Hierarchical categorization for building materials and supplies'] {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  code varchar(60) [unique, not null]
+  description varchar(500)
+  status record_status [not null, default: 'active']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table materials [note: 'Master catalog of construction materials, SKU, minimum threshold levels'] {
+  id bigint [pk, increment]
+  material_code varchar(80) [unique, not null]
+  material_name varchar(220) [not null]
+  category_id bigint
+  unit_id bigint [not null]
+  default_reorder_level decimal(18,3) [not null, default: 0.000]
+  maximum_stock_level decimal(18,3)
+  purchase_cost decimal(18,4) [not null, default: 0.0000]
+  description text
+  status record_status [not null, default: 'active']
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table suppliers [note: 'Approved vendors and suppliers providing materials and equipment'] {
+  id bigint [pk, increment]
+  supplier_code varchar(80) [unique, not null]
+  supplier_name varchar(220) [not null]
+  contact_person varchar(180)
+  phone varchar(50)
+  email varchar(180)
+  address text
+  tax_number varchar(100)
+  status record_status [not null, default: 'active']
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_material_stocks [note: 'Live inventory stock levels per material per site warehouse'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  store_id bigint [not null]
+  material_id bigint [not null]
+  quantity_on_hand decimal(18,3) [not null, default: 0.000]
+  quantity_reserved decimal(18,3) [not null, default: 0.000]
+  reorder_level decimal(18,3) [not null, default: 0.000]
+  maximum_stock_level decimal(18,3)
+  average_cost decimal(18,4) [not null, default: 0.0000]
+  last_transaction_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (store_id, material_id) [unique, name: 'site_material_stocks_store_id_material_id_unique']
+  }
+}
+
+Table inventory_transactions [note: 'Immutable audit ledger of every stock movement, receipt, or issuance'] {
+  id bigint [pk, increment]
+  transaction_number varchar(100) [unique, not null]
+  site_id bigint [not null]
+  store_id bigint [not null]
+  material_id bigint [not null]
+  transaction_type inventory_transaction_type [not null, default: 'opening_balance']
+  transaction_date timestamp [not null]
+  quantity_in decimal(18,3) [not null, default: 0.000]
+  quantity_out decimal(18,3) [not null, default: 0.000]
+  unit_cost decimal(18,4)
+  total_cost decimal(18,4)
+  balance_before decimal(18,3) [not null, default: 0.000]
+  balance_after decimal(18,3) [not null, default: 0.000]
+  reference_type varchar(191)
+  reference_id bigint
+  supplier_id bigint
+  employee_id bigint
+  reason text
+  remarks text
+  created_by bigint [not null]
+  approved_by bigint
+  approved_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table stock_adjustments [note: 'Stock adjustment vouchers for stocktaking variances and corrections'] {
+  id bigint [pk, increment]
+  adjustment_number varchar(100) [unique, not null]
+  site_id bigint [not null]
+  store_id bigint [not null]
+  adjustment_date date [not null]
+  reason varchar(255) [not null]
+  status approval_decision [not null, default: 'pending']
+  requested_by bigint [not null]
+  approved_by bigint
+  approved_at timestamp
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table stock_adjustment_items [note: 'Line items for stock adjustment vouchers'] {
+  id bigint [pk, increment]
+  stock_adjustment_id bigint [not null]
+  material_id bigint [not null]
+  system_quantity decimal(18,3) [not null]
+  counted_quantity decimal(18,3) [not null]
+  difference_quantity decimal(18,3) [not null]
+  adjustment_type inventory_transaction_type [not null]
+  reason text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (stock_adjustment_id, material_id) [unique, name: 'stock_adjustment_items_stock_adjustment_id_material_id_unique']
+  }
+}
+
+Table stock_alerts [note: 'Automated alerts triggered when stock falls below reorder thresholds'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  store_id bigint [not null]
+  material_id bigint [not null]
+  alert_type stock_alert_type [not null, default: 'low_stock']
+  quantity_on_hand decimal(18,3) [not null]
+  threshold_quantity decimal(18,3)
+  status stock_alert_status [not null, default: 'open']
+  detected_at timestamp [not null]
+  acknowledged_by bigint
+  acknowledged_at timestamp
+  resolved_at timestamp
+  resolution_notes text
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ----------------------------------------------------------------------------
+// Group: Procurement_and_Purchasing
+// ----------------------------------------------------------------------------
+
+Table purchase_reorder_requests [note: 'Material purchase requisitions initiated by site or procurement'] {
+  id bigint [pk, increment]
+  reorder_number varchar(100) [unique, not null]
+  site_id bigint [not null]
+  store_id bigint [not null]
+  supplier_id bigint
+  required_date date
+  requested_by bigint [not null]
+  authorized_by bigint
+  authorized_at timestamp
+  status purchase_request_status [not null, default: 'draft']
+  remarks text
+  submitted_at timestamp
+  purchased_at timestamp
+  closed_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table purchase_reorder_items [note: 'Material items, requested quantities, and estimates on requisitions'] {
+  id bigint [pk, increment]
+  purchase_reorder_request_id bigint [not null]
+  material_id bigint [not null]
+  current_stock decimal(18,3) [not null]
+  reorder_level decimal(18,3) [not null]
+  requested_quantity decimal(18,3) [not null]
+  estimated_unit_cost decimal(18,4)
+  approved_quantity decimal(18,3)
+  accepted_quantity_total decimal(18,3) [not null, default: 0.000]
+  rejected_quantity_total decimal(18,3) [not null, default: 0.000]
+  damaged_quantity_total decimal(18,3) [not null, default: 0.000]
+  supplier_id bigint
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (purchase_reorder_request_id, material_id) [unique, name: 'pri_request_material_unq']
+  }
+}
+
+Table purchase_receipts [note: 'Goods Received Notes (GRN) recording delivered items into store'] {
+  id bigint [pk, increment]
+  receipt_number varchar(100) [unique, not null]
+  site_id bigint [not null]
+  store_id bigint [not null]
+  supplier_id bigint
+  purchase_request_id bigint
+  supplier_reference varchar(120)
+  supplier_invoice_number varchar(120)
+  idempotency_key varchar(120) [unique]
+  received_date date [not null]
+  received_by bigint [not null]
+  approved_by bigint
+  approved_at timestamp
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table purchase_receipt_items [note: 'Item lines on Goods Received Notes with received/accepted quantities'] {
+  id bigint [pk, increment]
+  purchase_receipt_id bigint [not null]
+  purchase_reorder_item_id bigint
+  material_id bigint [not null]
+  accepted_quantity decimal(18,3) [not null, default: 0.000]
+  rejected_quantity decimal(18,3) [not null, default: 0.000]
+  damaged_quantity decimal(18,3) [not null, default: 0.000]
+  actual_unit_cost decimal(18,4) [not null, default: 0.0000]
+  total_cost decimal(18,4) [not null, default: 0.0000]
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (purchase_receipt_id, material_id) [unique, name: 'prci_receipt_material_unq']
+  }
+}
+
+Table purchase_returns [note: 'Return to vendor (RTV) documents for rejected or excess materials'] {
+  id bigint [pk, increment]
+  return_number varchar(100) [unique, not null]
+  purchase_receipt_id bigint [not null]
+  site_id bigint [not null]
+  store_id bigint [not null]
+  supplier_id bigint
+  requested_by bigint [not null]
+  status purchase_return_status [not null, default: 'draft']
+  remarks text
+  submitted_at timestamp
+  approved_by bigint
+  approved_at timestamp
+  completed_by bigint
+  completed_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table purchase_return_items [note: 'Line items of materials returned to suppliers'] {
+  id bigint [pk, increment]
+  purchase_return_id bigint [not null]
+  purchase_receipt_item_id bigint [not null]
+  material_id bigint [not null]
+  quantity_returned decimal(18,3) [not null]
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (purchase_return_id, material_id) [unique, name: 'prti_return_material_unq']
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Group: Material_Issuance_and_Transfers
+// ----------------------------------------------------------------------------
+
+Table material_issue_requests [note: 'Store requisition requests to consume materials on site work packages'] {
+  id bigint [pk, increment]
+  issue_request_number varchar(100) [unique, not null]
+  site_id bigint [not null]
+  store_id bigint [not null]
+  requested_by bigint [not null]
+  requested_for_employee_id bigint
+  receiver_name varchar(180)
+  purpose_of_use text [not null]
+  site_manager_approval_status approval_decision [not null, default: 'pending']
+  site_manager_approved_by bigint
+  site_manager_approved_at timestamp
+  site_manager_remarks text
+  office_admin_confirmation_status approval_decision [not null, default: 'pending']
+  office_admin_confirmed_by bigint
+  office_admin_confirmed_at timestamp
+  office_admin_remarks text
+  confirmation_receipt_number varchar(100) [unique]
+  issue_date date
+  status material_issue_status [not null, default: 'draft']
+  submitted_at timestamp
+  issued_by bigint
+  issued_at timestamp
+  closed_at timestamp
+  remarks text
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table material_issue_items [note: 'Specific materials and quantities requested for issuance'] {
+  id bigint [pk, increment]
+  material_issue_request_id bigint [not null]
+  material_id bigint [not null]
+  quantity_requested decimal(18,3) [not null]
+  quantity_approved decimal(18,3) [not null, default: 0.000]
+  quantity_confirmed decimal(18,3) [not null, default: 0.000]
+  quantity_issued decimal(18,3) [not null, default: 0.000]
+  quantity_returned_total decimal(18,3) [not null, default: 0.000]
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (material_issue_request_id, material_id) [unique, name: 'mii_request_material_unq']
+  }
+}
+
+Table material_issue_receipts [note: 'Issued gate pass / store delivery receipts confirming handover'] {
+  id bigint [pk, increment]
+  material_issue_request_id bigint [unique, not null]
+  receipt_number varchar(100) [unique, not null]
+  issue_date date [not null]
+  receiver_name varchar(180) [not null]
+  receiver_employee_id bigint
+  issued_by bigint [not null]
+  confirmed_by bigint [not null]
+  receiver_signature_attachment_id bigint
+  remarks text
+  printed_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table material_issue_returns [note: 'Material returns back to store from site work surpluses'] {
+  id bigint [pk, increment]
+  material_issue_request_id bigint [not null]
+  return_number varchar(100) [unique, not null]
+  return_date date [not null]
+  returned_by bigint [not null]
+  received_by bigint [not null]
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table material_issue_return_items [note: 'Surplus material items returned into warehouse'] {
+  id bigint [pk, increment]
+  material_issue_return_id bigint [not null]
+  material_issue_item_id bigint [not null]
+  material_id bigint [not null]
+  quantity_returned decimal(18,3) [not null]
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (material_issue_return_id, material_id) [unique, name: 'miri_return_material_unq']
+  }
+}
+
+Table material_transfers [note: 'Inter-site material transfers dispatching stock from one site to another'] {
+  id bigint [pk, increment]
+  transfer_number varchar(100) [unique, not null]
+  source_site_id bigint [not null]
+  source_store_id bigint [not null]
+  destination_site_id bigint [not null]
+  destination_store_id bigint [not null]
+  requested_by bigint [not null]
+  approved_by bigint
+  approved_at timestamp
+  rejected_by bigint
+  rejected_at timestamp
+  transfer_date date
+  dispatched_by bigint
+  dispatched_at timestamp
+  received_by bigint
+  received_at timestamp
+  completed_by bigint
+  completed_at timestamp
+  submitted_at timestamp
+  status material_transfer_status [not null, default: 'draft']
+  remarks text
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table material_transfer_items [note: 'Inventory items in transit between construction sites'] {
+  id bigint [pk, increment]
+  material_transfer_id bigint [not null]
+  material_id bigint [not null]
+  quantity_requested decimal(18,3) [not null]
+  quantity_approved decimal(18,3) [not null, default: 0.000]
+  quantity_dispatched decimal(18,3) [not null, default: 0.000]
+  quantity_received decimal(18,3) [not null, default: 0.000]
+  quantity_damaged decimal(18,3) [not null, default: 0.000]
+  quantity_missing decimal(18,3) [not null, default: 0.000]
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (material_transfer_id, material_id) [unique, name: 'mti_transfer_material_unq']
+  }
+}
+
+Table material_transfer_events [note: 'Lifecycle milestone events for inter-site material transfers'] {
+  id bigint [pk, increment]
+  material_transfer_id bigint [not null]
+  event_type varchar(60)
+  action_token varchar(120) [unique]
+  from_status material_transfer_status
+  to_status material_transfer_status [not null]
+  action_by bigint [not null]
+  action_at timestamp [not null]
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ============================================================================
+// 4. RELATIONSHIPS (FOREIGN KEYS)
+// ============================================================================
+
+// inventory_transactions relations
+Ref: inventory_transactions.material_id > materials.id
+Ref: inventory_transactions.site_id > sites.id [delete: cascade]
+Ref: inventory_transactions.store_id > site_stores.id [delete: cascade]
+Ref: inventory_transactions.supplier_id > suppliers.id [delete: set null]
+
+// material_issue_items relations
+Ref: material_issue_items.material_id > materials.id
+Ref: material_issue_items.material_issue_request_id > material_issue_requests.id [delete: cascade]
+
+// material_issue_receipts relations
+Ref: material_issue_receipts.material_issue_request_id > material_issue_requests.id [delete: cascade]
+
+// material_issue_requests relations
+Ref: material_issue_requests.site_id > sites.id [delete: cascade]
+Ref: material_issue_requests.store_id > site_stores.id [delete: cascade]
+
+// material_issue_return_items relations
+Ref: material_issue_return_items.material_id > materials.id
+Ref: material_issue_return_items.material_issue_item_id > material_issue_items.id [delete: cascade]
+Ref: material_issue_return_items.material_issue_return_id > material_issue_returns.id [delete: cascade]
+
+// material_issue_returns relations
+Ref: material_issue_returns.material_issue_request_id > material_issue_requests.id [delete: cascade]
+
+// material_transfer_events relations
+Ref: material_transfer_events.material_transfer_id > material_transfers.id [delete: cascade]
+
+// material_transfer_items relations
+Ref: material_transfer_items.material_id > materials.id
+Ref: material_transfer_items.material_transfer_id > material_transfers.id [delete: cascade]
+
+// material_transfers relations
+Ref: material_transfers.destination_site_id > sites.id [delete: cascade]
+Ref: material_transfers.destination_store_id > site_stores.id [delete: cascade]
+Ref: material_transfers.source_site_id > sites.id [delete: cascade]
+Ref: material_transfers.source_store_id > site_stores.id [delete: cascade]
+
+// materials relations
+Ref: materials.category_id > material_categories.id [delete: set null]
+Ref: materials.unit_id > units_of_measure.id
+
+// purchase_receipt_items relations
+Ref: purchase_receipt_items.material_id > materials.id
+Ref: purchase_receipt_items.purchase_receipt_id > purchase_receipts.id [delete: cascade]
+Ref: purchase_receipt_items.purchase_reorder_item_id > purchase_reorder_items.id [delete: set null]
+
+// purchase_receipts relations
+Ref: purchase_receipts.purchase_request_id > purchase_reorder_requests.id [delete: set null]
+Ref: purchase_receipts.site_id > sites.id [delete: cascade]
+Ref: purchase_receipts.store_id > site_stores.id [delete: cascade]
+Ref: purchase_receipts.supplier_id > suppliers.id [delete: set null]
+
+// purchase_reorder_items relations
+Ref: purchase_reorder_items.material_id > materials.id
+Ref: purchase_reorder_items.purchase_reorder_request_id > purchase_reorder_requests.id [delete: cascade]
+Ref: purchase_reorder_items.supplier_id > suppliers.id [delete: set null]
+
+// purchase_reorder_requests relations
+Ref: purchase_reorder_requests.site_id > sites.id [delete: cascade]
+Ref: purchase_reorder_requests.store_id > site_stores.id [delete: cascade]
+Ref: purchase_reorder_requests.supplier_id > suppliers.id [delete: set null]
+
+// purchase_return_items relations
+Ref: purchase_return_items.material_id > materials.id
+Ref: purchase_return_items.purchase_receipt_item_id > purchase_receipt_items.id [delete: cascade]
+Ref: purchase_return_items.purchase_return_id > purchase_returns.id [delete: cascade]
+
+// purchase_returns relations
+Ref: purchase_returns.purchase_receipt_id > purchase_receipts.id [delete: cascade]
+Ref: purchase_returns.site_id > sites.id [delete: cascade]
+Ref: purchase_returns.store_id > site_stores.id [delete: cascade]
+Ref: purchase_returns.supplier_id > suppliers.id [delete: set null]
+
+// site_manager_assignments relations
+Ref: site_manager_assignments.site_id > sites.id [delete: cascade]
+
+// site_material_stocks relations
+Ref: site_material_stocks.material_id > materials.id
+Ref: site_material_stocks.site_id > sites.id [delete: cascade]
+Ref: site_material_stocks.store_id > site_stores.id [delete: cascade]
+
+// site_status_histories relations
+Ref: site_status_histories.site_id > sites.id [delete: cascade]
+
+// site_stores relations
+Ref: site_stores.site_id > sites.id [delete: cascade]
+
+// sites relations
+Ref: sites.project_id > projects.id
+
+// stock_adjustment_items relations
+Ref: stock_adjustment_items.material_id > materials.id
+Ref: stock_adjustment_items.stock_adjustment_id > stock_adjustments.id [delete: cascade]
+
+// stock_adjustments relations
+Ref: stock_adjustments.site_id > sites.id [delete: cascade]
+Ref: stock_adjustments.store_id > site_stores.id [delete: cascade]
+
+// stock_alerts relations
+Ref: stock_alerts.material_id > materials.id
+Ref: stock_alerts.site_id > sites.id [delete: cascade]
+Ref: stock_alerts.store_id > site_stores.id [delete: cascade]

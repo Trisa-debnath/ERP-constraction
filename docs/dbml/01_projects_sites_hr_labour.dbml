@@ -1,0 +1,680 @@
+// ============================================================================
+// CapitalIcon Construction ERP - Projects, Sites, HR, Staff & Labour Management Subsystem
+// Generated for: dbdiagram.io (DBML v2)
+// Database: MySQL 8.0 / Laravel 12
+// Total Tables: 28
+// Generated at: 2026-11-04 16:52:33 UTC
+// ============================================================================
+
+// ============================================================================
+// 1. ENUMS DEFINITIONS
+// ============================================================================
+
+enum record_status {
+  active
+  inactive
+  archived
+}
+
+enum project_status {
+  planning
+  active
+  on_hold
+  completed
+  cancelled
+}
+
+enum gender_type {
+  male
+  female
+  other
+}
+
+enum attendance_source {
+  manual
+  web
+  mobile_gps
+  biometric
+  imported
+}
+
+enum attendance_status {
+  present
+  absent
+  late
+  half_day
+  leave
+  holiday
+  weekend
+  on_duty
+}
+
+enum labour_skill_type {
+  skilled
+  unskilled
+}
+
+enum occupancy_status {
+  active
+  ended
+  cancelled
+}
+
+enum occupant_type {
+  staff
+  contractor
+  consultant
+  visitor
+  vendor
+}
+
+enum payroll_status {
+  draft
+  generated
+  finalized
+}
+
+// ============================================================================
+// 2. TABLE GROUPS
+// ============================================================================
+
+TableGroup Auth_and_Security {
+  users
+  roles
+  permissions
+  model_has_roles
+  model_has_permissions
+  role_has_permissions
+  user_site_access
+  personal_access_tokens
+  password_reset_tokens
+  sessions
+}
+
+TableGroup Projects_and_Sites {
+  projects
+  sites
+  site_stores
+  site_status_histories
+  site_manager_assignments
+}
+
+TableGroup HR_and_Staff {
+  departments
+  designations
+  employees
+  employee_site_assignments
+  attendance_shifts
+  attendance_records
+  attendance_change_logs
+  occupants
+  occupancy_allocations
+}
+
+TableGroup Labour_and_Payroll {
+  labourers
+  labour_attendances
+  labour_weekly_payrolls
+  labour_weekly_payroll_lines
+}
+
+// ============================================================================
+// 3. TABLES DEFINITIONS
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Group: Auth_and_Security
+// ----------------------------------------------------------------------------
+
+Table users [note: 'System users including administrators, site managers, supervisors, and employees'] {
+  id bigint [pk, increment]
+  name varchar(191)
+  phone_code varchar(20)
+  phone varchar(20) [unique]
+  email varchar(191) [unique]
+  media_id bigint
+  is_active boolean [not null, default: true]
+  email_verified_at timestamp
+  last_login_at timestamp
+  last_login_ip varchar(45)
+  phone_verified_at timestamp
+  password varchar(191)
+  is_forget_password tinyint [not null, default: 0]
+  last_seen_at timestamp
+  referral_code varchar(191) [unique]
+  two_factor_auth boolean [not null, default: false]
+  gender gender_type
+  remember_token varchar(100)
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table roles [note: 'Spatie authorization roles defining organizational access tiers'] {
+  id bigint [pk, increment]
+  name varchar(125) [not null]
+  guard_name varchar(125) [not null]
+  is_system boolean [not null, default: false]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (name, guard_name) [unique, name: 'roles_name_guard_name_unique']
+  }
+}
+
+Table permissions [note: 'Fine-grained system permissions assigned to roles or users'] {
+  id bigint [pk, increment]
+  name varchar(125) [not null]
+  group varchar(125)
+  guard_name varchar(125) [not null]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (name, guard_name) [unique, name: 'permissions_name_guard_name_unique']
+  }
+}
+
+Table model_has_roles [note: 'Polymorphic pivot linking users/models to their assigned roles'] {
+  role_id bigint
+  model_type varchar(125)
+  model_id bigint
+
+  indexes {
+    (role_id, model_id, model_type) [pk]
+  }
+}
+
+Table model_has_permissions [note: 'Polymorphic pivot linking users/models directly to specific permissions'] {
+  permission_id bigint
+  model_type varchar(125)
+  model_id bigint
+
+  indexes {
+    (permission_id, model_id, model_type) [pk]
+  }
+}
+
+Table role_has_permissions [note: 'Pivot mapping permissions assigned to each role'] {
+  permission_id bigint
+  role_id bigint
+
+  indexes {
+    (permission_id, role_id) [pk]
+  }
+}
+
+Table user_site_access [note: 'Scoped site access control allowing users to manage designated sites'] {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  site_id bigint [not null]
+  role_id bigint
+  can_view_all_site_data boolean [not null, default: true]
+  starts_at date
+  ends_at date
+  assigned_by bigint
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (user_id, site_id, role_id) [unique, name: 'user_site_access_user_id_site_id_role_id_unique']
+  }
+}
+
+Table personal_access_tokens [note: 'Sanctum API tokens for mobile app and API authentication'] {
+  id bigint [pk, increment]
+  tokenable_type varchar(191) [not null]
+  tokenable_id bigint [not null]
+  name text [not null]
+  token varchar(64) [unique, not null]
+  abilities text
+  last_used_at timestamp
+  expires_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table password_reset_tokens [note: 'Security tokens for account password recovery'] {
+  email varchar(191) [pk]
+  token varchar(191) [not null]
+  created_at timestamp
+}
+
+Table sessions [note: 'Active user web sessions and state store'] {
+  id varchar(191) [pk]
+  user_id bigint
+  ip_address varchar(45)
+  user_agent text
+  payload text [not null]
+  last_activity int [not null]
+}
+
+// ----------------------------------------------------------------------------
+// Group: Projects_and_Sites
+// ----------------------------------------------------------------------------
+
+Table projects [note: 'Master construction projects containing multiple construction sites'] {
+  id bigint [pk, increment]
+  project_code varchar(80) [unique, not null]
+  project_name varchar(220) [not null]
+  project_description text
+  start_date date
+  expected_end_date date
+  actual_end_date date
+  estimated_budget decimal(18,2)
+  status project_status [not null, default: 'planning']
+  project_manager_user_id bigint
+  created_by bigint [not null]
+  updated_by bigint
+  archived_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table sites [note: 'Specific construction site locations under a project'] {
+  id bigint [pk, increment]
+  project_id bigint [not null]
+  site_code varchar(80) [unique, not null]
+  site_name varchar(220) [not null]
+  site_description text
+  site_address text [not null]
+  latitude decimal(10,7)
+  longitude decimal(10,7)
+  start_date date
+  expected_end_date date
+  actual_end_date date
+  estimated_budget decimal(18,2)
+  status project_status [not null, default: 'planning']
+  assigned_site_manager_user_id bigint
+  is_active boolean [not null, default: true]
+  created_by bigint [not null]
+  updated_by bigint
+  archived_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_stores [note: 'Material warehouses and storage facilities situated at construction sites'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  store_code varchar(80) [not null]
+  store_name varchar(180) [not null]
+  location_description varchar(500)
+  manager_user_id bigint
+  status record_status [not null, default: 'active']
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (site_id, store_code) [unique, name: 'site_stores_site_id_store_code_unique']
+  }
+}
+
+Table site_status_histories [note: 'Audit trail of site lifecycle status changes'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  from_status project_status
+  to_status project_status [not null]
+  remarks text
+  changed_by bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_manager_assignments [note: 'Historical record of assigned site project managers'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  manager_user_id bigint [not null]
+  assigned_from date [not null]
+  assigned_to date
+  assigned_by bigint
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ----------------------------------------------------------------------------
+// Group: HR_and_Staff
+// ----------------------------------------------------------------------------
+
+Table departments [note: 'Corporate and operational divisions/departments'] {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  code varchar(60) [unique, not null]
+  description varchar(500)
+  status record_status [not null, default: 'active']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table designations [note: 'Job titles and hierarchical positions within departments'] {
+  id bigint [pk, increment]
+  department_id bigint
+  name varchar(150) [not null]
+  code varchar(60) [not null]
+  description varchar(500)
+  status record_status [not null, default: 'active']
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (department_id, code) [unique, name: 'designations_department_code_unique']
+  }
+}
+
+Table employees [note: 'Staff members, site engineers, supervisors, and administrative personnel'] {
+  id bigint [pk, increment]
+  user_id bigint [unique]
+  employee_number varchar(80) [unique, not null]
+  name varchar(180) [not null]
+  email varchar(180)
+  phone varchar(50)
+  designation_id bigint
+  department_id bigint
+  hourly_rate decimal(12,2) [not null, default: 0.00]
+  daily_rate decimal(12,2) [not null, default: 0.00]
+  monthly_salary decimal(12,2) [not null, default: 0.00]
+  assigned_site_id bigint
+  address text
+  emergency_contact_name varchar(180)
+  emergency_contact_phone varchar(50)
+  join_date date
+  leaving_date date
+  status record_status [not null, default: 'active']
+  created_by bigint
+  updated_by bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table employee_site_assignments [note: 'Deployment assignments of employees to specific construction sites'] {
+  id bigint [pk, increment]
+  employee_id bigint [not null]
+  site_id bigint [not null]
+  designation_id bigint
+  assigned_from date [not null]
+  assigned_to date
+  is_primary boolean [not null, default: true]
+  assigned_by bigint
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (employee_id, site_id, assigned_from) [unique, name: 'employee_site_assignment_unique']
+  }
+}
+
+Table attendance_shifts [note: 'Work shift schedules (morning, evening, night) with grace periods'] {
+  id bigint [pk, increment]
+  name varchar(120) [not null]
+  code varchar(40) [unique, not null]
+  start_time time [not null]
+  end_time time [not null]
+  break_minutes smallint [not null, default: 0]
+  grace_minutes smallint [not null, default: 0]
+  status record_status [not null, default: 'active']
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table attendance_records [note: 'Daily employee attendance logs, check-in/out, GPS and biometric flags'] {
+  id bigint [pk, increment]
+  employee_id bigint [not null]
+  site_id bigint [not null]
+  shift_id bigint
+  attendance_date date [not null]
+  check_in_at timestamp
+  check_out_at timestamp
+  check_in_latitude decimal(10,7)
+  check_in_longitude decimal(10,7)
+  check_out_latitude decimal(10,7)
+  check_out_longitude decimal(10,7)
+  status attendance_status [not null, default: 'present']
+  working_minutes int
+  overtime_minutes int [not null, default: 0]
+  source attendance_source [not null, default: 'manual']
+  recorded_by bigint
+  edited_by bigint
+  edit_reason text
+  remarks text
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (employee_id, site_id, attendance_date) [unique, name: 'attendance_employee_site_date_unique']
+  }
+}
+
+Table attendance_change_logs [note: 'Manager correction and override history for employee attendance'] {
+  id bigint [pk, increment]
+  attendance_record_id bigint [not null]
+  requested_by bigint
+  approved_by bigint
+  old_values json [not null]
+  new_values json [not null]
+  reason text [not null]
+  requested_at timestamp [not null]
+  approved_at timestamp
+  changed_at timestamp [not null]
+}
+
+Table occupants [note: 'Personnel and guests occupying site accommodations or facilities'] {
+  id bigint [pk, increment]
+  occupant_code varchar(80) [unique, not null]
+  occupant_name varchar(180) [not null]
+  identity_number varchar(120)
+  email varchar(180)
+  contact_number varchar(50)
+  type occupant_type [not null]
+  company_name varchar(220)
+  address text
+  emergency_contact_name varchar(180)
+  emergency_contact_number varchar(50)
+  linked_employee_id bigint [unique]
+  linked_supplier_id bigint
+  status record_status [not null, default: 'active']
+  created_by bigint
+  updated_by bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table occupancy_allocations [note: 'Room/facility bed allocations and duration for site occupants'] {
+  id bigint [pk, increment]
+  occupant_id bigint [not null]
+  site_id bigint [not null]
+  allocation_area varchar(255)
+  allocated_from date [not null]
+  expected_release_date date
+  allocated_to date
+  status occupancy_status [not null, default: 'active']
+  allocated_by bigint
+  ended_by bigint
+  end_reason text
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (occupant_id, site_id, allocated_from) [unique, name: 'occupancy_allocation_unique']
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Group: Labour_and_Payroll
+// ----------------------------------------------------------------------------
+
+Table labourers [note: 'Daily wage labourers and tradesmen working on site'] {
+  id bigint [pk, increment]
+  labour_code varchar(80) [unique, not null]
+  name varchar(180) [not null]
+  id_no varchar(80)
+  kra_pin varchar(60)
+  profession varchar(120)
+  skill_type labour_skill_type [not null, default: 'unskilled']
+  phone varchar(50)
+  daily_rate decimal(12,2) [not null, default: 0.00]
+  assigned_site_id bigint
+  status record_status [not null, default: 'active']
+  created_by bigint
+  updated_by bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table labour_attendances [note: 'Daily muster roll attendance and work units for site labourers'] {
+  id bigint [pk, increment]
+  labour_id bigint [not null]
+  site_id bigint [not null]
+  work_date date [not null]
+  present boolean [not null, default: true]
+  day_value decimal(4,2) [not null, default: 1.00]
+  recorded_by bigint
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (labour_id, work_date) [unique, name: 'labour_attendance_unique']
+  }
+}
+
+Table labour_weekly_payrolls [note: 'Weekly payroll summaries and calculations for site labourers'] {
+  id bigint [pk, increment]
+  payroll_number varchar(100) [unique, not null]
+  site_id bigint [not null]
+  week_start date [not null]
+  week_end date [not null]
+  total_amount decimal(18,2) [not null, default: 0.00]
+  status payroll_status [not null, default: 'generated']
+  generated_by bigint
+  finalized_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (site_id, week_start) [unique, name: 'labour_payroll_site_week_unique']
+  }
+}
+
+Table labour_weekly_payroll_lines [note: 'Individual line items for labourer weekly pay, OT, and deductions'] {
+  id bigint [pk, increment]
+  payroll_id bigint [not null]
+  labour_id bigint [not null]
+  days_present decimal(5,2) [not null, default: 0.00]
+  daily_rate decimal(12,2) [not null, default: 0.00]
+  gross_wage decimal(18,2) [not null, default: 0.00]
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ============================================================================
+// 4. RELATIONSHIPS (FOREIGN KEYS)
+// ============================================================================
+
+// attendance_change_logs relations
+Ref: attendance_change_logs.approved_by > users.id [delete: set null]
+Ref: attendance_change_logs.attendance_record_id > attendance_records.id [delete: cascade]
+Ref: attendance_change_logs.requested_by > users.id [delete: set null]
+
+// attendance_records relations
+Ref: attendance_records.edited_by > users.id [delete: set null]
+Ref: attendance_records.employee_id > employees.id
+Ref: attendance_records.recorded_by > users.id [delete: set null]
+Ref: attendance_records.shift_id > attendance_shifts.id [delete: set null]
+Ref: attendance_records.site_id > sites.id
+
+// designations relations
+Ref: designations.department_id > departments.id [delete: set null]
+
+// employee_site_assignments relations
+Ref: employee_site_assignments.assigned_by > users.id [delete: set null]
+Ref: employee_site_assignments.designation_id > designations.id [delete: set null]
+Ref: employee_site_assignments.employee_id > employees.id [delete: cascade]
+Ref: employee_site_assignments.site_id > sites.id
+
+// employees relations
+Ref: employees.assigned_site_id > sites.id [delete: set null]
+Ref: employees.created_by > users.id [delete: set null]
+Ref: employees.department_id > departments.id [delete: set null]
+Ref: employees.designation_id > designations.id [delete: set null]
+Ref: employees.updated_by > users.id [delete: set null]
+Ref: employees.user_id > users.id [delete: set null]
+
+// labour_attendances relations
+Ref: labour_attendances.labour_id > labourers.id [delete: cascade]
+Ref: labour_attendances.recorded_by > users.id [delete: set null]
+Ref: labour_attendances.site_id > sites.id
+
+// labour_weekly_payroll_lines relations
+Ref: labour_weekly_payroll_lines.labour_id > labourers.id
+Ref: labour_weekly_payroll_lines.payroll_id > labour_weekly_payrolls.id [delete: cascade]
+
+// labour_weekly_payrolls relations
+Ref: labour_weekly_payrolls.generated_by > users.id [delete: set null]
+Ref: labour_weekly_payrolls.site_id > sites.id
+
+// labourers relations
+Ref: labourers.assigned_site_id > sites.id [delete: set null]
+Ref: labourers.created_by > users.id [delete: set null]
+Ref: labourers.updated_by > users.id [delete: set null]
+
+// model_has_permissions relations
+Ref: model_has_permissions.permission_id > permissions.id [delete: cascade]
+
+// model_has_roles relations
+Ref: model_has_roles.role_id > roles.id [delete: cascade]
+
+// occupancy_allocations relations
+Ref: occupancy_allocations.allocated_by > users.id [delete: set null]
+Ref: occupancy_allocations.ended_by > users.id [delete: set null]
+Ref: occupancy_allocations.occupant_id > occupants.id [delete: cascade]
+Ref: occupancy_allocations.site_id > sites.id
+
+// occupants relations
+Ref: occupants.created_by > users.id [delete: set null]
+Ref: occupants.linked_employee_id > employees.id [delete: set null]
+Ref: occupants.updated_by > users.id [delete: set null]
+
+// projects relations
+Ref: projects.created_by > users.id
+Ref: projects.project_manager_user_id > users.id [delete: set null]
+Ref: projects.updated_by > users.id [delete: set null]
+
+// role_has_permissions relations
+Ref: role_has_permissions.permission_id > permissions.id [delete: cascade]
+Ref: role_has_permissions.role_id > roles.id [delete: cascade]
+
+// site_manager_assignments relations
+Ref: site_manager_assignments.assigned_by > users.id [delete: set null]
+Ref: site_manager_assignments.manager_user_id > users.id
+Ref: site_manager_assignments.site_id > sites.id [delete: cascade]
+
+// site_status_histories relations
+Ref: site_status_histories.changed_by > users.id [delete: set null]
+Ref: site_status_histories.site_id > sites.id [delete: cascade]
+
+// site_stores relations
+Ref: site_stores.manager_user_id > users.id [delete: set null]
+Ref: site_stores.site_id > sites.id [delete: cascade]
+
+// sites relations
+Ref: sites.assigned_site_manager_user_id > users.id [delete: set null]
+Ref: sites.created_by > users.id
+Ref: sites.project_id > projects.id
+Ref: sites.updated_by > users.id [delete: set null]
+
+// user_site_access relations
+Ref: user_site_access.assigned_by > users.id [delete: set null]
+Ref: user_site_access.role_id > roles.id [delete: set null]
+Ref: user_site_access.site_id > sites.id [delete: cascade]
+Ref: user_site_access.user_id > users.id

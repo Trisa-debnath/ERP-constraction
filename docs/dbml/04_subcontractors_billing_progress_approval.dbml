@@ -1,0 +1,583 @@
+// ============================================================================
+// CapitalIcon Construction ERP - Subcontractors, Billing, Site Progress & Approval Engine Subsystem
+// Generated for: dbdiagram.io (DBML v2)
+// Database: MySQL 8.0 / Laravel 12
+// Total Tables: 19
+// Generated at: 2026-11-04 16:52:33 UTC
+// ============================================================================
+
+// ============================================================================
+// 1. ENUMS DEFINITIONS
+// ============================================================================
+
+enum record_status {
+  active
+  inactive
+  archived
+}
+
+enum project_status {
+  planning
+  active
+  on_hold
+  completed
+  cancelled
+}
+
+enum approval_action_decision {
+  submitted
+  approved
+  rejected
+  returned
+  cancelled
+  resubmitted
+}
+
+enum approval_request_status {
+  draft
+  submitted
+  in_progress
+  approved
+  rejected
+  returned
+  cancelled
+}
+
+enum approval_request_step_status {
+  pending
+  current
+  approved
+  rejected
+  returned
+  cancelled
+}
+
+enum approval_step_approver_type {
+  role
+  user
+}
+
+enum payment_certificate_status {
+  draft
+  submitted
+  approved
+  rejected
+  paid
+  cancelled
+}
+
+enum progress_report_period_type {
+  daily
+  weekly
+  monthly
+}
+
+enum progress_report_status {
+  draft
+  submitted
+  under_review
+  returned
+  approved
+}
+
+enum subcontractor_contract_status {
+  draft
+  active
+  completed
+  closed
+  cancelled
+}
+
+enum subcontractor_type {
+  individual
+  company
+}
+
+enum subcontractor_retention_status {
+  held
+  released
+}
+
+// ============================================================================
+// 2. TABLE GROUPS
+// ============================================================================
+
+TableGroup Projects_and_Sites {
+  projects
+  sites
+  site_stores
+  site_status_histories
+  site_manager_assignments
+}
+
+TableGroup Subcontractors_and_Contracts {
+  subcontractors
+  subcontractor_contracts
+  subcontractor_payment_certificates
+  subcontractor_advances
+  subcontractor_retention_ledger
+}
+
+TableGroup Progress_Reporting {
+  progress_reports
+  progress_report_work_items
+  progress_report_issue_items
+  progress_report_status_histories
+}
+
+TableGroup Approval_Engine {
+  approval_workflows
+  approval_workflow_steps
+  approval_instances
+  approval_actions
+  request_steps
+}
+
+// ============================================================================
+// 3. TABLES DEFINITIONS
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Group: Projects_and_Sites
+// ----------------------------------------------------------------------------
+
+Table projects [note: 'Master construction projects containing multiple construction sites'] {
+  id bigint [pk, increment]
+  project_code varchar(80) [unique, not null]
+  project_name varchar(220) [not null]
+  project_description text
+  start_date date
+  expected_end_date date
+  actual_end_date date
+  estimated_budget decimal(18,2)
+  status project_status [not null, default: 'planning']
+  project_manager_user_id bigint
+  created_by bigint [not null]
+  updated_by bigint
+  archived_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table sites [note: 'Specific construction site locations under a project'] {
+  id bigint [pk, increment]
+  project_id bigint [not null]
+  site_code varchar(80) [unique, not null]
+  site_name varchar(220) [not null]
+  site_description text
+  site_address text [not null]
+  latitude decimal(10,7)
+  longitude decimal(10,7)
+  start_date date
+  expected_end_date date
+  actual_end_date date
+  estimated_budget decimal(18,2)
+  status project_status [not null, default: 'planning']
+  assigned_site_manager_user_id bigint
+  is_active boolean [not null, default: true]
+  created_by bigint [not null]
+  updated_by bigint
+  archived_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_stores [note: 'Material warehouses and storage facilities situated at construction sites'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  store_code varchar(80) [not null]
+  store_name varchar(180) [not null]
+  location_description varchar(500)
+  manager_user_id bigint
+  status record_status [not null, default: 'active']
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (site_id, store_code) [unique, name: 'site_stores_site_id_store_code_unique']
+  }
+}
+
+Table site_status_histories [note: 'Audit trail of site lifecycle status changes'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  from_status project_status
+  to_status project_status [not null]
+  remarks text
+  changed_by bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_manager_assignments [note: 'Historical record of assigned site project managers'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  manager_user_id bigint [not null]
+  assigned_from date [not null]
+  assigned_to date
+  assigned_by bigint
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ----------------------------------------------------------------------------
+// Group: Subcontractors_and_Contracts
+// ----------------------------------------------------------------------------
+
+Table subcontractors [note: 'External trade contractors, specialty firms, and labor suppliers'] {
+  id bigint [pk, increment]
+  subcontractor_code varchar(80) [unique, not null]
+  name varchar(200) [not null]
+  type subcontractor_type [not null, default: 'individual']
+  contact_person varchar(180)
+  phone varchar(50)
+  email varchar(180)
+  address text
+  kra_pin varchar(60)
+  id_passport_no varchar(80)
+  is_vat_registered boolean [not null, default: false]
+  status record_status [not null, default: 'active']
+  created_by bigint
+  updated_by bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table subcontractor_contracts [note: 'Legally binding subcontracts awarded for site scopes of work'] {
+  id bigint [pk, increment]
+  contract_number varchar(100) [unique, not null]
+  subcontractor_id bigint [not null]
+  site_id bigint [not null]
+  title varchar(200) [not null]
+  scope_description text
+  contract_value decimal(18,2) [not null, default: 0.00]
+  retention_percent decimal(5,2) [not null, default: 10.00]
+  withholding_percent decimal(5,2) [not null, default: 3.00]
+  advance_amount decimal(18,2) [not null, default: 0.00]
+  start_date date
+  end_date date
+  retention_release_date date
+  status subcontractor_contract_status [not null, default: 'draft']
+  remarks text
+  created_by bigint
+  updated_by bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table subcontractor_payment_certificates [note: 'Interim Payment Certificates (IPC) and bill verifications'] {
+  id bigint [pk, increment]
+  certificate_number varchar(100) [unique, not null]
+  contract_id bigint [not null]
+  subcontractor_id bigint [not null]
+  site_id bigint [not null]
+  period_from date
+  period_to date
+  work_done_percent decimal(5,2) [not null, default: 0.00]
+  previous_percent decimal(5,2) [not null, default: 0.00]
+  gross_work_value decimal(18,2) [not null, default: 0.00]
+  retention_percent decimal(5,2) [not null, default: 0.00]
+  retention_amount decimal(18,2) [not null, default: 0.00]
+  advance_recovery decimal(18,2) [not null, default: 0.00]
+  previous_payments decimal(18,2) [not null, default: 0.00]
+  amount_before_tax decimal(18,2) [not null, default: 0.00]
+  withholding_percent decimal(5,2) [not null, default: 0.00]
+  withholding_amount decimal(18,2) [not null, default: 0.00]
+  vat_percent decimal(5,2) [not null, default: 0.00]
+  vat_amount decimal(18,2) [not null, default: 0.00]
+  net_payable decimal(18,2) [not null, default: 0.00]
+  status payment_certificate_status [not null, default: 'draft']
+  remarks text
+  submitted_at timestamp
+  approved_at timestamp
+  paid_at timestamp
+  approved_by bigint
+  created_by bigint
+  updated_by bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table subcontractor_advances [note: 'Mobilization and cash advances issued against subcontracts'] {
+  id bigint [pk, increment]
+  contract_id bigint [not null]
+  amount decimal(18,2) [not null, default: 0.00]
+  advance_date date
+  remarks text
+  created_by bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table subcontractor_retention_ledger [note: 'Ledger tracking retention money held and released on contracts'] {
+  id bigint [pk, increment]
+  contract_id bigint [not null]
+  certificate_id bigint
+  amount decimal(18,2) [not null, default: 0.00]
+  type subcontractor_retention_status [not null, default: 'held']
+  status subcontractor_retention_status [not null, default: 'held']
+  release_due_date date
+  released_at timestamp
+  remarks text
+  created_by bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ----------------------------------------------------------------------------
+// Group: Progress_Reporting
+// ----------------------------------------------------------------------------
+
+Table progress_reports [note: 'Daily and weekly site construction progress report submissions'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  report_number varchar(80) [unique, not null]
+  report_family_uuid char(36) [not null]
+  revision_number int [not null, default: 1]
+  revision_of_id bigint
+  active_revision_key varchar(150) [unique]
+  period_type progress_report_period_type [not null, default: 'daily']
+  report_date date [not null]
+  period_start date
+  period_end date
+  supervisor_user_id bigint
+  supervisor_employee_id bigint
+  work_completed text
+  work_in_progress text
+  workforce_count int
+  remarks text
+  issues text
+  summary text
+  progress_percentage decimal(5,2)
+  key_achievements text
+  outstanding_issues text
+  next_week_plan text
+  completion_analysis text
+  resource_utilization text
+  milestones text
+  delays text
+  risks text
+  status progress_report_status [not null, default: 'draft']
+  submitted_by bigint
+  submitted_at timestamp
+  reviewed_by bigint
+  reviewed_at timestamp
+  approved_by bigint
+  approved_at timestamp
+  returned_by bigint
+  returned_at timestamp
+  created_by bigint [not null]
+  updated_by bigint
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table progress_report_work_items [note: 'Completed work packages, quantities achieved, and milestone progress'] {
+  id bigint [pk, increment]
+  progress_report_id bigint [not null]
+  activity_name varchar(255) [not null]
+  location_or_area varchar(255)
+  planned_quantity decimal(14,3)
+  completed_quantity decimal(14,3)
+  unit varchar(40)
+  completion_percentage decimal(5,2)
+  remarks text
+  sort_order int [not null, default: 0]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table progress_report_issue_items [note: 'Site bottlenecks, obstacles, safety hazards, and delay factors'] {
+  id bigint [pk, increment]
+  progress_report_id bigint [not null]
+  title varchar(255) [not null]
+  location_or_area varchar(255)
+  impact_summary text
+  resolution_plan text
+  is_resolved boolean [not null, default: false]
+  sort_order int [not null, default: 0]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table progress_report_status_histories [note: 'Review and sign-off progression of progress reports'] {
+  id bigint [pk, increment]
+  progress_report_id bigint [not null]
+  from_status progress_report_status
+  to_status progress_report_status [not null]
+  action varchar(60) [not null]
+  remarks text
+  metadata json
+  acted_by bigint
+  acted_at timestamp [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ----------------------------------------------------------------------------
+// Group: Approval_Engine
+// ----------------------------------------------------------------------------
+
+Table approval_workflows [note: 'Configured multi-step approval workflow blueprints for business documents'] {
+  id bigint [pk, increment]
+  name varchar(180) [not null]
+  code varchar(100) [unique, not null]
+  applies_to_type varchar(120) [not null]
+  description text
+  is_active boolean [not null, default: true]
+  allow_self_approval boolean [not null, default: false]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table approval_workflow_steps [note: 'Sequential stages and authorized roles/users for approval workflows'] {
+  id bigint [pk, increment]
+  workflow_id bigint [not null]
+  step_order int [not null]
+  step_name varchar(180) [not null]
+  approver_type approval_step_approver_type [not null, default: 'role']
+  role_id bigint
+  user_id bigint
+  required_permission_id bigint
+  is_mandatory boolean [not null, default: true]
+  can_reject boolean [not null, default: true]
+  can_return boolean [not null, default: false]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (workflow_id, step_order) [unique, name: 'approval_workflow_steps_workflow_id_step_order_unique']
+  }
+}
+
+Table approval_instances [note: 'Runtime approval request instances attached to documents'] {
+  id bigint [pk, increment]
+  workflow_id bigint [not null]
+  request_number varchar(100) [unique, not null]
+  approvable_type varchar(191)
+  approvable_id bigint
+  site_id bigint
+  title varchar(255) [not null]
+  summary text
+  payload json
+  current_step_order int
+  current_request_step_id bigint
+  status approval_request_status [not null, default: 'draft']
+  created_by bigint [not null]
+  submitted_by bigint
+  submitted_at timestamp
+  completed_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table approval_actions [note: 'Individual reviewer decisions (approved, returned, rejected) with comments'] {
+  id bigint [pk, increment]
+  approval_request_id bigint [not null]
+  request_step_id bigint
+  workflow_step_id bigint
+  action_by bigint [not null]
+  decision approval_action_decision [not null]
+  remarks text
+  metadata json
+  action_at timestamp [not null]
+  ip_address varchar(45)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table request_steps [note: 'Execution step tracking for runtime approval workflow instances'] {
+  id bigint [pk, increment]
+  approval_request_id bigint [not null]
+  workflow_step_id bigint [not null]
+  step_order int [not null]
+  step_name varchar(180) [not null]
+  approver_type approval_step_approver_type [not null, default: 'role']
+  role_id bigint
+  user_id bigint
+  required_permission_id bigint
+  can_reject boolean [not null, default: true]
+  can_return boolean [not null, default: false]
+  is_mandatory boolean [not null, default: true]
+  status approval_request_step_status [not null, default: 'pending']
+  acted_by bigint
+  started_at timestamp
+  acted_at timestamp
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (approval_request_id, step_order) [unique, name: 'request_steps_approval_request_id_step_order_unique']
+  }
+}
+
+// ============================================================================
+// 4. RELATIONSHIPS (FOREIGN KEYS)
+// ============================================================================
+
+// approval_actions relations
+Ref: approval_actions.approval_request_id > approval_instances.id [delete: cascade]
+Ref: approval_actions.request_step_id > request_steps.id [delete: set null]
+Ref: approval_actions.workflow_step_id > approval_workflow_steps.id [delete: set null]
+
+// approval_instances relations
+Ref: approval_instances.current_request_step_id > request_steps.id [delete: set null]
+Ref: approval_instances.site_id > sites.id [delete: set null]
+Ref: approval_instances.workflow_id > approval_workflows.id
+
+// approval_workflow_steps relations
+Ref: approval_workflow_steps.workflow_id > approval_workflows.id [delete: cascade]
+
+// progress_report_issue_items relations
+Ref: progress_report_issue_items.progress_report_id > progress_reports.id [delete: cascade]
+
+// progress_report_status_histories relations
+Ref: progress_report_status_histories.progress_report_id > progress_reports.id [delete: cascade]
+
+// progress_report_work_items relations
+Ref: progress_report_work_items.progress_report_id > progress_reports.id [delete: cascade]
+
+// progress_reports relations
+Ref: progress_reports.revision_of_id > progress_reports.id [delete: set null]
+Ref: progress_reports.site_id > sites.id [delete: cascade]
+
+// request_steps relations
+Ref: request_steps.approval_request_id > approval_instances.id [delete: cascade]
+Ref: request_steps.workflow_step_id > approval_workflow_steps.id [delete: cascade]
+
+// site_manager_assignments relations
+Ref: site_manager_assignments.site_id > sites.id [delete: cascade]
+
+// site_status_histories relations
+Ref: site_status_histories.site_id > sites.id [delete: cascade]
+
+// site_stores relations
+Ref: site_stores.site_id > sites.id [delete: cascade]
+
+// sites relations
+Ref: sites.project_id > projects.id
+
+// subcontractor_advances relations
+Ref: subcontractor_advances.contract_id > subcontractor_contracts.id [delete: cascade]
+
+// subcontractor_contracts relations
+Ref: subcontractor_contracts.site_id > sites.id
+Ref: subcontractor_contracts.subcontractor_id > subcontractors.id [delete: cascade]
+
+// subcontractor_payment_certificates relations
+Ref: subcontractor_payment_certificates.contract_id > subcontractor_contracts.id [delete: cascade]
+Ref: subcontractor_payment_certificates.site_id > sites.id
+Ref: subcontractor_payment_certificates.subcontractor_id > subcontractors.id
+
+// subcontractor_retention_ledger relations
+Ref: subcontractor_retention_ledger.certificate_id > subcontractor_payment_certificates.id [delete: set null]
+Ref: subcontractor_retention_ledger.contract_id > subcontractor_contracts.id [delete: cascade]

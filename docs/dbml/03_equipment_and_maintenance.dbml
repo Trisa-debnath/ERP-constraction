@@ -1,0 +1,538 @@
+// ============================================================================
+// CapitalIcon Construction ERP - Heavy Equipment, Movements & Maintenance Subsystem
+// Generated for: dbdiagram.io (DBML v2)
+// Database: MySQL 8.0 / Laravel 12
+// Total Tables: 16
+// Generated at: 2026-11-04 16:52:33 UTC
+// ============================================================================
+
+// ============================================================================
+// 1. ENUMS DEFINITIONS
+// ============================================================================
+
+enum record_status {
+  active
+  inactive
+  archived
+}
+
+enum project_status {
+  planning
+  active
+  on_hold
+  completed
+  cancelled
+}
+
+enum equipment_condition {
+  new_condition
+  good
+  fair
+  poor
+  damaged
+  unusable
+}
+
+enum equipment_maintenance_status {
+  scheduled
+  pending
+  in_progress
+  completed
+  cancelled
+}
+
+enum equipment_maintenance_trigger_type {
+  date
+  mileage
+  hour_meter
+  date_and_mileage
+  date_and_hour_meter
+  mileage_and_hour_meter
+  combined
+}
+
+enum equipment_meter_type {
+  none
+  mileage
+  hour_meter
+  both
+}
+
+enum equipment_movement_status {
+  draft
+  pending_approval
+  approved
+  rejected
+  dispatched
+  in_transit
+  received
+  completed
+  cancelled
+  returned
+}
+
+enum equipment_movement_type {
+  initial_arrival
+  dispatch
+  transfer
+  return
+  maintenance_move
+}
+
+enum equipment_ownership_type {
+  owned
+  rented
+  leased
+  borrowed
+  contractor_provided
+}
+
+enum equipment_status {
+  available
+  assigned_to_site
+  in_use
+  in_transit
+  under_maintenance
+  out_of_service
+  returned
+  dispatched
+}
+
+// ============================================================================
+// 2. TABLE GROUPS
+// ============================================================================
+
+TableGroup Projects_and_Sites {
+  projects
+  sites
+  site_stores
+  site_status_histories
+  site_manager_assignments
+}
+
+TableGroup Equipment_Management {
+  equipment_categories
+  equipment
+  equipment_assignments
+  equipment_movements
+  equipment_meter_readings
+  equipment_status_histories
+  equipment_maintenance_plans
+  equipment_maintenance_records
+  equipment_maintenance_cost_items
+  equipment_maintenance_histories
+  equipment_service_reminders
+}
+
+// ============================================================================
+// 3. TABLES DEFINITIONS
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Group: Projects_and_Sites
+// ----------------------------------------------------------------------------
+
+Table projects [note: 'Master construction projects containing multiple construction sites'] {
+  id bigint [pk, increment]
+  project_code varchar(80) [unique, not null]
+  project_name varchar(220) [not null]
+  project_description text
+  start_date date
+  expected_end_date date
+  actual_end_date date
+  estimated_budget decimal(18,2)
+  status project_status [not null, default: 'planning']
+  project_manager_user_id bigint
+  created_by bigint [not null]
+  updated_by bigint
+  archived_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table sites [note: 'Specific construction site locations under a project'] {
+  id bigint [pk, increment]
+  project_id bigint [not null]
+  site_code varchar(80) [unique, not null]
+  site_name varchar(220) [not null]
+  site_description text
+  site_address text [not null]
+  latitude decimal(10,7)
+  longitude decimal(10,7)
+  start_date date
+  expected_end_date date
+  actual_end_date date
+  estimated_budget decimal(18,2)
+  status project_status [not null, default: 'planning']
+  assigned_site_manager_user_id bigint
+  is_active boolean [not null, default: true]
+  created_by bigint [not null]
+  updated_by bigint
+  archived_at timestamp
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_stores [note: 'Material warehouses and storage facilities situated at construction sites'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  store_code varchar(80) [not null]
+  store_name varchar(180) [not null]
+  location_description varchar(500)
+  manager_user_id bigint
+  status record_status [not null, default: 'active']
+  deleted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (site_id, store_code) [unique, name: 'site_stores_site_id_store_code_unique']
+  }
+}
+
+Table site_status_histories [note: 'Audit trail of site lifecycle status changes'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  from_status project_status
+  to_status project_status [not null]
+  remarks text
+  changed_by bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table site_manager_assignments [note: 'Historical record of assigned site project managers'] {
+  id bigint [pk, increment]
+  site_id bigint [not null]
+  manager_user_id bigint [not null]
+  assigned_from date [not null]
+  assigned_to date
+  assigned_by bigint
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ----------------------------------------------------------------------------
+// Group: Equipment_Management
+// ----------------------------------------------------------------------------
+
+Table equipment_categories [note: 'Equipment classifications (earthmoving, concrete, lifting, power, etc.)'] {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  code varchar(60) [unique, not null]
+  description varchar(500)
+  status record_status [not null, default: 'active']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table equipment [note: 'Heavy machinery, vehicles, and capital tool assets inventory'] {
+  id bigint [pk, increment]
+  equipment_code varchar(80) [unique, not null]
+  equipment_name varchar(220) [not null]
+  equipment_type varchar(120)
+  category_id bigint
+  brand varchar(120)
+  model varchar(120)
+  serial_number varchar(150)
+  registration_number varchar(150)
+  assigned_site_id bigint
+  assigned_store_id bigint
+  current_location varchar(191)
+  ownership_type equipment_ownership_type [not null, default: 'owned']
+  owner_name varchar(220)
+  working_status equipment_status [not null, default: 'available']
+  condition_status equipment_condition [not null, default: 'good']
+  meter_type equipment_meter_type [not null, default: 'none']
+  current_mileage decimal(14,2) [not null, default: 0.00]
+  current_hour_meter decimal(14,2) [not null, default: 0.00]
+  service_interval_mileage decimal(14,2)
+  service_interval_hours decimal(14,2)
+  next_service_date date
+  purchase_date date
+  purchase_cost decimal(18,2)
+  remarks text
+  status record_status [not null, default: 'active']
+  created_by bigint
+  updated_by bigint
+  archived_at timestamp
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table equipment_assignments [note: 'Assignment records of equipment to sites and site operators'] {
+  id bigint [pk, increment]
+  equipment_id bigint [not null]
+  site_id bigint [not null]
+  store_id bigint
+  assigned_from timestamp [not null]
+  assigned_to timestamp
+  assigned_by bigint
+  received_by bigint
+  start_mileage decimal(14,2)
+  end_mileage decimal(14,2)
+  start_hour_meter decimal(14,2)
+  end_hour_meter decimal(14,2)
+  condition_on_assignment equipment_condition
+  condition_on_return equipment_condition
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (equipment_id, site_id, assigned_from) [unique, name: 'equipment_assignment_unique']
+  }
+}
+
+Table equipment_movements [note: 'Waybills and gate passes for equipment transit between sites/depots'] {
+  id bigint [pk, increment]
+  movement_number varchar(100) [unique, not null]
+  equipment_id bigint [not null]
+  movement_type equipment_movement_type [not null, default: 'dispatch']
+  site_id bigint
+  source_site_id bigint
+  source_store_id bigint
+  destination_site_id bigint
+  destination_store_id bigint
+  movement_date date [not null]
+  movement_time time [not null]
+  mileage_reading decimal(14,2)
+  hour_meter_reading decimal(14,2)
+  machine_condition equipment_condition [not null]
+  working_status equipment_status [not null]
+  received_by bigint
+  dispatched_by bigint
+  approved_by bigint
+  approved_at timestamp
+  remarks text
+  status equipment_movement_status [not null, default: 'draft']
+  created_by bigint [not null]
+  updated_by bigint
+  received_at timestamp
+  receipt_mileage_reading decimal(14,2)
+  receipt_hour_meter_reading decimal(14,2)
+  receipt_condition equipment_condition
+  receipt_working_status equipment_status
+  receipt_location varchar(191)
+  discrepancy_notes text
+  discrepancy_data json
+  metadata json
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table equipment_meter_readings [note: 'Odometer and engine hour log readings for preventive maintenance'] {
+  id bigint [pk, increment]
+  equipment_id bigint [not null]
+  site_id bigint
+  recorded_by bigint
+  reading_at timestamp [not null]
+  mileage_reading decimal(14,2)
+  hour_meter_reading decimal(14,2)
+  location_snapshot varchar(191)
+  remarks text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table equipment_status_histories [note: 'Historical log of equipment operational condition and status'] {
+  id bigint [pk, increment]
+  equipment_id bigint [not null]
+  site_id bigint
+  store_id bigint
+  equipment_assignment_id bigint
+  equipment_meter_reading_id bigint
+  action_type varchar(50) [not null]
+  from_status equipment_status
+  to_status equipment_status
+  from_condition equipment_condition
+  to_condition equipment_condition
+  location_snapshot varchar(191)
+  mileage_snapshot decimal(14,2)
+  hour_meter_snapshot decimal(14,2)
+  remarks text
+  metadata json
+  changed_by bigint
+  changed_at timestamp [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table equipment_maintenance_plans [note: 'Preventive maintenance schedules based on hours/km or calendar'] {
+  id bigint [pk, increment]
+  equipment_id bigint [not null]
+  site_id bigint
+  plan_name varchar(180) [not null]
+  maintenance_type varchar(150) [not null]
+  trigger_type equipment_maintenance_trigger_type [not null]
+  interval_days int
+  interval_mileage decimal(14,2)
+  interval_hours decimal(14,2)
+  lead_days int [not null, default: 7]
+  lead_mileage decimal(14,2) [not null, default: 100.00]
+  lead_hours decimal(14,2) [not null, default: 10.00]
+  last_service_date date
+  last_service_mileage decimal(14,2)
+  last_service_hour_meter decimal(14,2)
+  next_due_date date
+  next_due_mileage decimal(14,2)
+  next_due_hour_meter decimal(14,2)
+  description text
+  is_active boolean [not null, default: true]
+  created_by bigint
+  updated_by bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table equipment_maintenance_records [note: 'Maintenance work orders, servicing logs, and repairs performed'] {
+  id bigint [pk, increment]
+  maintenance_number varchar(100) [unique, not null]
+  maintenance_plan_id bigint
+  equipment_id bigint [not null]
+  site_id bigint
+  maintenance_type varchar(150) [not null]
+  service_date date
+  next_service_date date
+  current_mileage decimal(14,2)
+  current_hour_meter decimal(14,2)
+  service_interval_days int
+  service_interval_mileage decimal(14,2)
+  service_interval_hours decimal(14,2)
+  next_service_mileage decimal(14,2)
+  next_service_hour_meter decimal(14,2)
+  maintenance_description text [not null]
+  maintenance_cost decimal(18,2) [not null, default: 0.00]
+  technician_vendor_name varchar(220)
+  supplier_id bigint
+  approved_by bigint
+  approved_at timestamp
+  status equipment_maintenance_status [not null, default: 'scheduled']
+  repair_status varchar(120)
+  started_at timestamp
+  completed_at timestamp
+  remarks text
+  metadata json
+  created_by bigint [not null]
+  updated_by bigint
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table equipment_maintenance_cost_items [note: 'Spare parts, lubricants, and technician cost breakdowns'] {
+  id bigint [pk, increment]
+  maintenance_record_id bigint [not null]
+  cost_category varchar(120)
+  item_name varchar(180) [not null]
+  quantity decimal(14,2) [not null, default: 1.00]
+  unit_cost decimal(18,2) [not null, default: 0.00]
+  total_cost decimal(18,2) [not null, default: 0.00]
+  notes text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table equipment_maintenance_histories [note: 'Workflow progression status transitions for maintenance tasks'] {
+  id bigint [pk, increment]
+  maintenance_record_id bigint [not null]
+  equipment_id bigint [not null]
+  action_type varchar(60) [not null]
+  from_status equipment_maintenance_status
+  to_status equipment_maintenance_status
+  notes text
+  metadata json
+  actor_id bigint
+  happened_at timestamp [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table equipment_service_reminders [note: 'Automated service reminder alerts due to meter thresholds'] {
+  id bigint [pk, increment]
+  equipment_id bigint [not null]
+  maintenance_plan_id bigint
+  maintenance_record_id bigint
+  reminder_key varchar(190) [unique, not null]
+  reminder_type equipment_meter_type [not null]
+  due_date date
+  due_mileage decimal(14,2)
+  due_hour_meter decimal(14,2)
+  is_triggered boolean [not null, default: false]
+  triggered_at timestamp
+  is_resolved boolean [not null, default: false]
+  resolved_at timestamp
+  metadata json
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ============================================================================
+// 4. RELATIONSHIPS (FOREIGN KEYS)
+// ============================================================================
+
+// equipment relations
+Ref: equipment.assigned_site_id > sites.id [delete: set null]
+Ref: equipment.assigned_store_id > site_stores.id [delete: set null]
+Ref: equipment.category_id > equipment_categories.id [delete: set null]
+
+// equipment_assignments relations
+Ref: equipment_assignments.equipment_id > equipment.id [delete: cascade]
+Ref: equipment_assignments.site_id > sites.id [delete: cascade]
+Ref: equipment_assignments.store_id > site_stores.id [delete: set null]
+
+// equipment_maintenance_cost_items relations
+Ref: equipment_maintenance_cost_items.maintenance_record_id > equipment_maintenance_records.id [delete: cascade]
+
+// equipment_maintenance_histories relations
+Ref: equipment_maintenance_histories.equipment_id > equipment.id [delete: cascade]
+Ref: equipment_maintenance_histories.maintenance_record_id > equipment_maintenance_records.id [delete: cascade]
+
+// equipment_maintenance_plans relations
+Ref: equipment_maintenance_plans.equipment_id > equipment.id [delete: cascade]
+Ref: equipment_maintenance_plans.site_id > sites.id [delete: set null]
+
+// equipment_maintenance_records relations
+Ref: equipment_maintenance_records.equipment_id > equipment.id [delete: cascade]
+Ref: equipment_maintenance_records.maintenance_plan_id > equipment_maintenance_plans.id [delete: set null]
+Ref: equipment_maintenance_records.site_id > sites.id [delete: set null]
+
+// equipment_meter_readings relations
+Ref: equipment_meter_readings.equipment_id > equipment.id [delete: cascade]
+Ref: equipment_meter_readings.site_id > sites.id [delete: set null]
+
+// equipment_movements relations
+Ref: equipment_movements.destination_site_id > sites.id [delete: set null]
+Ref: equipment_movements.destination_store_id > site_stores.id [delete: set null]
+Ref: equipment_movements.equipment_id > equipment.id [delete: cascade]
+Ref: equipment_movements.site_id > sites.id [delete: set null]
+Ref: equipment_movements.source_site_id > sites.id [delete: set null]
+Ref: equipment_movements.source_store_id > site_stores.id [delete: set null]
+
+// equipment_service_reminders relations
+Ref: equipment_service_reminders.equipment_id > equipment.id [delete: cascade]
+Ref: equipment_service_reminders.maintenance_plan_id > equipment_maintenance_plans.id [delete: set null]
+Ref: equipment_service_reminders.maintenance_record_id > equipment_maintenance_records.id [delete: set null]
+
+// equipment_status_histories relations
+Ref: equipment_status_histories.equipment_assignment_id > equipment_assignments.id [delete: set null]
+Ref: equipment_status_histories.equipment_id > equipment.id [delete: cascade]
+Ref: equipment_status_histories.equipment_meter_reading_id > equipment_meter_readings.id [delete: set null]
+Ref: equipment_status_histories.site_id > sites.id [delete: set null]
+Ref: equipment_status_histories.store_id > site_stores.id [delete: set null]
+
+// site_manager_assignments relations
+Ref: site_manager_assignments.site_id > sites.id [delete: cascade]
+
+// site_status_histories relations
+Ref: site_status_histories.site_id > sites.id [delete: cascade]
+
+// site_stores relations
+Ref: site_stores.site_id > sites.id [delete: cascade]
+
+// sites relations
+Ref: sites.project_id > projects.id
