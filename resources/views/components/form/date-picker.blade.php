@@ -31,7 +31,7 @@
 <div class="{{ $col }} space-y-2 mb-3">
     @if ($label)
         <label for="{{ $id }}"
-            class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">
+            class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">
             {{ __($label) }}
             @if ($req)
                 <span class="text-[#EF4444] not-italic">*</span>
@@ -42,7 +42,7 @@
     <div class="relative">
         <input id="{{ $id }}" name="{{ $name }}" type="text" placeholder="{{ __($placeholder) }}"
             value="{{ $val }}"
-            class="yoola-date-picker w-full h-[42px] md:h-12 px-4 rounded-xl border bg-[#F1F3F5] text-[#4A5568] text-[15px] focus:outline-none focus:bg-white focus:border-[#FF6A00] transition-all {{ $errorClass }}"
+            class="yoola-date-picker w-full h-11 px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all {{ $errorClass }}"
             data-enable-time="{{ $enableTime ? 'true' : 'false' }}"
             data-no-calendar="{{ $noCalendar ? 'true' : 'false' }}" data-date-format="{{ $dateFormat }}"
             data-time-24hr="{{ $time24hr ? 'true' : 'false' }}" {{ $req ? 'required' : '' }} {{ $attributes }}>
@@ -63,11 +63,11 @@
         <style>
             /* Yoola Custom Flatpickr Theme */
             .flatpickr-day.selected {
-                background: #FF6A00;
+                background: #2563EB;
                 -webkit-box-shadow: none;
                 box-shadow: none;
                 color: #fff;
-                border-color: #FF6A00;
+                border-color: #2563EB;
             }
 
             .flatpickr-months {
@@ -86,7 +86,7 @@
             .flatpickr-months .flatpickr-prev-month svg,
             .flatpickr-months .flatpickr-next-month svg {
                 top: 12px;
-                fill: #FF6A00;
+                fill: #2563EB;
                 width: 16px;
                 height: 16px;
             }
@@ -106,8 +106,8 @@
 
             .numInputWrapper,
             .flatpickr-current-month .flatpickr-monthDropdown-months {
-                background: #FF6A00;
-                border: 1px solid #FF6A00;
+                background: #2563EB;
+                border: 1px solid #E2E8F0;
                 color: #fff;
                 border-radius: 8px;
                 overflow: hidden;
@@ -124,7 +124,7 @@
                 height: 38px;
                 border-radius: 8px;
                 border: 1px solid transparent !important;
-                background: #FF6A00;
+                background: #2563EB;
                 font-size: 15px;
                 text-align: center;
                 transition: 0.2s;
@@ -157,9 +157,9 @@
 
             .flatpickr-day.today:hover,
             .flatpickr-day.today:focus {
-                border-color: #FF6A00;
-                background: #FFFBEB;
-                color: #FF6A00;
+                border-color: #2563EB;
+                background: #EFF6FF;
+                color: #2563EB;
             }
 
             .flatpickr-day.inRange,
@@ -177,8 +177,8 @@
                 cursor: pointer;
                 outline: 0;
                 border-color: #fbbe2400;
-                background: #FFFBEB;
-                color: #FF6A00;
+                background: #EFF6FF;
+                color: #2563EB;
             }
 
             .flatpickr-day.selected,
@@ -199,23 +199,23 @@
             .flatpickr-day.selected.nextMonthDay,
             .flatpickr-day.startRange.nextMonthDay,
             .flatpickr-day.endRange.nextMonthDay {
-                background: #FF6A00;
+                background: #2563EB;
                 -webkit-box-shadow: none;
                 box-shadow: none;
                 color: #fff;
-                border-color: #FF6A00;
+                border-color: #2563EB;
             }
 
             .flatpickr-day.today {
-                border-color: #FF6A00;
+                border-color: #2563EB;
             }
 
             .flatpickr-calendar.arrowTop:before {
-                border-bottom-color: #FF6A00;
+                border-bottom-color: #2563EB;
             }
 
             .flatpickr-calendar {
-                border: 1px solid #FF6A00;
+                border: 1px solid #E2E8F0;
                 border-radius: 12px;
                 box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
                 padding: 10px;
@@ -227,7 +227,7 @@
             }
 
             .flatpickr-calendar {
-                border: 1px solid #FF6A00;
+                border: 1px solid #E2E8F0;
                 border-radius: 12px;
                 box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
                 padding: 10px;

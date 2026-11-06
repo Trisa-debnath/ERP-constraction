@@ -36,10 +36,10 @@
 
 <div class="{{ $col }} space-y-2">
     @if ($title)
-        <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">
+        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">
             {{ __($title) }}
             @if ($req)
-                <span class="text-[#EF4444] not-italic">*</span>
+                <span class="text-rose-500 not-italic">*</span>
             @endif
         </label>
     @endif
@@ -55,7 +55,7 @@
 
             {{-- Tailwind Switch UI --}}
             <div
-                class="w-11 h-6 bg-[#E2E6EA] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-[#C5CDD5] after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#FF6A00]">
+                class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600">
             </div>
         </label>
 

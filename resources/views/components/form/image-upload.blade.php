@@ -16,14 +16,14 @@
     $dotName = str_replace(['[', ']'], ['.', ''], $name);
 
     // Determine colors based on active state
-    $bgClass = $active ? 'bg-[#FFFBEB]' : 'bg-[#F1F3F5]';
-    $borderClass = $active ? 'border-[#FF6A00]' : 'border-[#C5CDD5]';
+    $bgClass = $active ? 'bg-[#EFF6FF]' : 'bg-[#F8FAFC]';
+    $borderClass = $active ? 'border-[#2563EB]' : 'border-[#CBD5E1]';
     $icon = $active ? $iconActive : $iconInactive;
 @endphp
 
 <div class="{{ $col }} space-y-2">
     {{-- Wrapper is now a div so we can put a <button> inside it (valid HTML) --}}
-    <div class="yoola-img-upload-wrapper relative w-full h-[130px] md:h-[150px] {{ $bgClass }} border-2 border-dashed {{ $borderClass }} rounded-xl transition-all overflow-hidden group hover:border-[#FF6A00] hover:bg-[#FFFBEB] {{ $errors->has($dotName) ? '!border-red-500' : '' }}">
+    <div class="yoola-img-upload-wrapper relative w-full h-[130px] md:h-[150px] {{ $bgClass }} border-2 border-dashed {{ $borderClass }} rounded-xl transition-all overflow-hidden group hover:border-[#2563EB] hover:bg-[#EFF6FF] {{ $errors->has($dotName) ? '!border-red-500' : '' }}">
 
         {{-- The Label acts as the clickable dropzone --}}
         <label for="{{ $id }}" class="absolute inset-0 z-10 flex flex-col items-center justify-center w-full h-full cursor-pointer">

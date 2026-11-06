@@ -15,7 +15,7 @@
 
 <div class="{{ $col }} space-y-2">
     @if ($label)
-        <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">
+        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">
             {{ __($label) }}
             @if ($req)
                 <span class="text-[#EF4444] not-italic">*</span>
@@ -77,7 +77,7 @@
                 width: 8px;
                 height: 8px;
                 border-radius: 50%;
-                background: #FF6A00;
+                background: #2563EB;
                 transform: scale(0);
                 opacity: 0;
                 transition: 0.3s;
@@ -85,14 +85,14 @@
 
             /* checked state */
             .payment-item input:checked+.radio-card {
-                border-color: #FF6A00;
-                background: #FFFBEB;
-                color: #FF6A00;
+                border-color: #2563EB;
+                background: #EFF6FF;
+                color: #2563EB;
             }
 
             /* checked circle */
             .payment-item input:checked+.radio-card .radio-circle {
-                border-color: #FF6A00;
+                border-color: #2563EB;
             }
 
             /* show dot */

@@ -22,7 +22,7 @@
 
 <div class="{{ $col }} space-y-2 mb-6">
     @if ($label)
-        <label for="{{ $id }}_display" class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">
+        <label for="{{ $id }}_display" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">
             {{ __($label) }}
             @if ($req)
                 <span class="text-[#EF4444] not-italic">*</span>
@@ -61,8 +61,8 @@
             .iti__country-container { background: #fff; z-index: 9; padding-right: 0; padding: 0 8px; border: 1px solid #E2E6EA; border-right: none; border-radius: 14px 0 0 14px; }
             .iti { width: 100%; display: block; }
             .iti input { width: 100%; height: 48px; border-radius: 14px !important; padding-left: 110px !important; padding-right: 16px; background-color: #F1F3F5; border: 1px solid #E2E6EA; font-size: 15px; color: #0D1828; transition: all 0.25s ease; }
-            .iti:focus-within input { border-color: #FF6A00; background-color: #fff; }
-            .iti:focus-within .iti__selected-flag, .iti:focus-within .iti__country-container { border-color: #FF6A00; background-color: #fff; }
+            .iti:focus-within input { border-color: #2563EB; background-color: #fff; }
+            .iti:focus-within .iti__selected-flag, .iti:focus-within .iti__country-container { border-color: #2563EB; background-color: #fff; }
             .iti input, .iti__country-container, .iti__selected-flag { transition: all 0.25s ease; }
             .iti__selected-flag { padding: 0 12px; border-radius: 14px 0 0 14px; }
             .iti__selected-flag:hover { background-color: #f9fafb; }

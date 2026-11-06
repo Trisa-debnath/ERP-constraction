@@ -32,10 +32,10 @@
 
 <div class="{{ $col }} space-y-2 mb-6">
     @if ($label)
-        <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">
+        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">
             {{ __($label) }}
             @if ($req)
-                <span class="text-[#EF4444] not-italic">*</span>
+                <span class="text-rose-500 not-italic">*</span>
             @endif
         </label>
     @endif
@@ -46,9 +46,8 @@
                 <input type="checkbox" name="{{ $name }}" value="{{ $val }}" class="hidden peer"
                     {{ in_array($val, $currentValue) ? 'checked' : '' }}>
 
-                {{-- Changed w- to min-w- and added px-2 so it neatly expands if translated to longer words --}}
                 <div
-                    class="min-w-[50px] lg:min-w-[68px] px-4 h-9 lg:h-12 flex items-center justify-start rounded-full border border-[#E2E6EA] text-[#8D9BAD] font-medium transition-all peer-checked:bg-[#FFFBEB] peer-checked:border-[#FF6A00] peer-checked:text-[#FF6A00] text-[14px] lg:text-base">
+                    class="min-w-[50px] lg:min-w-[68px] px-4 h-9 lg:h-11 flex items-center justify-start rounded-full border border-slate-200 text-slate-600 font-medium transition-all peer-checked:bg-blue-50 peer-checked:border-blue-600 peer-checked:text-blue-600 text-xs sm:text-sm">
                     {{ __($text) }}
                 </div>
             </label>

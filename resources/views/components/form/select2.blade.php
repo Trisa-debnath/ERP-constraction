@@ -29,13 +29,13 @@
     }
 @endphp
 
-<div class="{{ $col }} space-y-2">
+<div class="{{ $col }} space-y-1.5">
     @if ($label)
         <label for="{{ $id }}"
-            class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">
+            class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">
             {{ __($label) }}
             @if ($req)
-                <span class="text-[#EF4444]">*</span>
+                <span class="text-rose-500">*</span>
             @endif
         </label>
     @endif
@@ -67,73 +67,77 @@
                 width: 100% !important;
             }
 
-            /* =========================================
-                       YOUR ORIGINAL SINGLE SELECTION STYLES
-                       ========================================= */
+            /* Single Selection Styles */
             .select2-container--default .select2-selection--single {
-                background-color: #F1F3F5;
-                border: 1px solid #E2E6EA;
+                background-color: #ffffff;
+                border: 1px solid #cbd5e1;
                 border-radius: 12px;
-                height: 48px;
+                height: 44px;
                 display: flex;
                 align-items: center;
-                transition: all 0.25s ease;
+                transition: all 0.15s ease;
                 outline: none;
                 width: 100%;
             }
 
             .select2-container--default.select2-container--open .select2-selection--single,
             .select2-container--default.select2-container--focus .select2-selection--single {
-                border-color: #FF6A00;
-                background-color: #fff;
+                border-color: #2563eb;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
             }
 
             .select2-container--default .select2-selection--single .select2-selection__rendered {
-                color: #0D1828;
-                font-size: 18px;
-                /* Matches your text-lg */
-                font-weight: 400;
-                padding-left: 16px;
+                color: #0f172a;
+                font-size: 14px;
+                font-weight: 500;
+                padding-left: 14px;
                 padding-right: 32px;
                 line-height: normal;
             }
 
             .select2-container--default .select2-selection--single .select2-selection__placeholder {
-                color: #8D9BAD;
+                color: #94a3b8;
+                font-size: 14px;
+                font-weight: 400;
             }
 
             .select2-container--default .select2-selection--single .select2-selection__arrow {
-                height: 46px;
+                height: 100%;
                 right: 12px;
+                display: flex;
+                align-items: center;
             }
 
             .select2-container--default .select2-selection--single .select2-selection__arrow b {
-                border-color: #8D9BAD transparent transparent transparent;
+                border-color: #64748b transparent transparent transparent;
+                border-width: 5px 4px 0 4px;
             }
 
             .select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
-                border-color: transparent transparent #8D9BAD transparent;
+                border-color: transparent transparent #2563eb transparent;
+                border-width: 0 4px 5px 4px;
             }
 
-            .select2-selection__clear span {
-                font-size: 30px;
-                position: absolute;
-                left: 10px;
-                top: 50%;
-                font-weight: 300;
-                transform: translateY(-53%);
-                color: red;
+            /* Clear Button */
+            .select2-container--default .select2-selection--single .select2-selection__clear {
+                color: #94a3b8;
+                font-size: 16px;
+                margin-right: 20px;
+                transition: color 0.15s;
             }
 
-            /* =========================================
-                       PREMIUM MULTIPLE SELECTION STYLES
-                       ========================================= */
+            .select2-container--default .select2-selection--single .select2-selection__clear:hover {
+                color: #ef4444;
+            }
+
+            /* Multiple Selection Styles */
             .select2-container--default .select2-selection--multiple {
-                background-color: #F1F3F5;
-                border: 1px solid #E2E6EA;
+                background-color: #ffffff;
+                border: 1px solid #cbd5e1;
                 border-radius: 12px;
-                min-height: 48px;
-                transition: all 0.25s ease;
+                min-height: 44px;
+                transition: all 0.15s ease;
                 outline: none;
                 display: flex;
                 align-items: center;
@@ -142,69 +146,64 @@
 
             .select2-container--default.select2-container--open .select2-selection--multiple,
             .select2-container--default.select2-container--focus .select2-selection--multiple {
-                border-color: #FF6A00;
-                background-color: #fff;
+                border-color: #2563eb;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
             }
 
-            /* Wrapper for the tags and search input */
             .select2-container--default .select2-selection--multiple .select2-selection__rendered {
                 display: flex;
                 flex-wrap: wrap;
                 gap: 6px;
-                padding: 6px 12px;
+                padding: 4px 10px;
                 margin: 0;
                 list-style: none;
                 width: 100%;
                 align-items: center;
             }
 
-            /* The tag/pill design */
             .select2-container--default .select2-selection--multiple .select2-selection__choice {
-                background-color: #ffffff;
-                border: 1px solid #E2E6EA;
-                border-radius: 20px;
-                color: #0D1828;
-                padding: 4px 12px;
+                background-color: #eff6ff;
+                border: 1px solid #bfdbfe;
+                border-radius: 8px;
+                color: #1d4ed8;
+                padding: 3px 10px;
                 margin: 0 !important;
-                font-size: 14px;
+                font-size: 13px;
                 font-weight: 500;
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
                 display: flex;
                 align-items: center;
                 flex-direction: row-reverse;
-                gap: 8px;
-                transition: all 0.2s ease;
+                gap: 6px;
+                transition: all 0.15s ease;
             }
 
             .select2-container--default .select2-selection--multiple .select2-selection__choice:hover {
-                border-color: #FF6A00;
-                box-shadow: 0 2px 6px rgba(251, 191, 36, 0.15);
+                background-color: #dbeafe;
+                border-color: #93c5fd;
             }
 
-            /* The little 'x' on the tag */
             .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
-                color: #8D9BAD;
+                color: #3b82f6;
                 border: none;
                 background: transparent;
-                font-size: 18px;
+                font-size: 15px;
                 line-height: 1;
                 padding: 0;
                 margin: 0;
-                font-weight: 400;
-                transition: color 0.2s;
+                font-weight: 600;
+                transition: color 0.15s;
             }
 
             .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
-                color: #EF4444;
+                color: #ef4444;
                 background: transparent;
             }
 
-            /* Hide the big red clear button in multiple mode to prevent layout breaks */
             .select2-container--default .select2-selection--multiple .select2-selection__clear {
                 display: none;
             }
 
-            /* The typing cursor / search box area */
             .select2-search--inline {
                 display: flex;
                 align-items: center;
@@ -213,56 +212,62 @@
 
             .select2-search--inline .select2-search__field {
                 margin: 0 !important;
-                font-size: 15px;
-                color: #0D1828;
+                font-size: 14px;
+                color: #0f172a;
                 font-family: inherit;
-                height: 28px;
+                height: 26px;
             }
 
-            /* =========================================
-                       SHARED DROPDOWN & ERROR STYLES
-                       ========================================= */
+            /* Dropdown Menu Styles */
             .has-error .select2-selection--single,
             .has-error .select2-selection--multiple {
-                border-color: #EF4444 !important;
+                border-color: #ef4444 !important;
             }
 
             .select2-dropdown {
-                border-color: #E2E6EA;
-                border-radius: 12px;
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+                background-color: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 14px;
+                box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
                 overflow: hidden;
                 z-index: 9999;
                 margin-top: 4px;
             }
 
+            .select2-search--dropdown {
+                padding: 8px;
+            }
+
             .select2-search--dropdown .select2-search__field {
-                border: 1px solid #E2E6EA;
+                border: 1px solid #cbd5e1;
                 border-radius: 8px;
-                padding: 8px 12px;
+                padding: 7px 12px;
                 outline: none;
+                font-size: 13.5px;
+                width: 100%;
             }
 
             .select2-search--dropdown .select2-search__field:focus {
-                border-color: #FF6A00;
+                border-color: #2563eb;
+                box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
             }
 
             .select2-results__option {
-                padding: 10px 16px;
-                font-size: 15px;
-                color: #0D1828;
-                transition: 0.2s;
+                padding: 8px 14px;
+                font-size: 13.5px;
+                color: #1e293b;
+                transition: background-color 0.15s;
             }
 
             .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
-                background-color: #FEF3C7;
-                color: #D9AE00;
+                background-color: #eff6ff;
+                color: #1d4ed8;
             }
 
             .select2-container--default .select2-results__option--selected {
-                background-color: #FFFBEB;
-                color: #0D1828;
-                font-weight: 500;
+                background-color: #dbeafe;
+                color: #1e40af;
+                font-weight: 600;
             }
         </style>
     @endpush

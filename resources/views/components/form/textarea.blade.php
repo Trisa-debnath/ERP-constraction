@@ -27,10 +27,10 @@
 <div class="{{ $colClasses }} space-y-2 mb-3">
     @if ($label)
         <label for="{{ $name }}"
-            class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">
+            class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">
             {!! __($label) !!}
             @if ($req)
-                <span class="text-[#EF4444] not-italic">*</span>
+                <span class="text-rose-500 not-italic">*</span>
             @endif
         </label>
     @endif
@@ -42,11 +42,11 @@
             <textarea name="{{ $name }}" id="{{ $finalTextareaId }}" style="display: none;" {{ $req ? 'required' : '' }}>{!! old($dotName, $value) !!}</textarea>
         </div>
     @else
-        <!-- Regular Textarea (Yoola Styled) -->
+        <!-- Regular Textarea -->
         <textarea name="{{ $name }}" id="{{ $finalTextareaId }}" placeholder="{{ __($placeholder) }}"
             rows="{{ $rows }}" cols="{{ $cols }}" {{ $req ? 'required' : '' }}
             {{ $attributes->merge([
-                'class' => "w-full px-4 py-3 bg-[#F1F3F5] text-[#0D1828] text-[15px] border rounded-[14px] focus:outline-none focus:bg-white focus:border-[#FF6A00] transition-all {$errorClass}",
+                'class' => "w-full px-4 py-3 bg-white text-slate-900 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all placeholder:text-slate-400 {$errorClass}",
             ]) }}>{{ old($dotName, $value) }}</textarea>
     @endif
 
