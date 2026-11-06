@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex">
     <title>CapitalIcon Construction ERP — Client Feedback & Delivery</title>
     <style>
-        :root { --ink:#0F172A; --muted:#64748B; --line:#E2E6EA; --brand:#FF6A00; --bg:#F6F8FB; --card:#fff; --ok:#059669; --warn:#D97706; }
+        :root { --ink:#0F172A; --muted:#64748B; --line:#E2E6EA; --brand:#2563EB; --bg:#F6F8FB; --card:#fff; --ok:#059669; --warn:#D97706; }
         * { box-sizing: border-box; }
         body { margin:0; background:var(--bg); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.55; }
         .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }

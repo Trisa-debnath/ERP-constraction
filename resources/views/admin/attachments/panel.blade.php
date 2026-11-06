@@ -66,7 +66,7 @@
                 {{ __('Keep private drawings, approvals, forms, and working documents in one secure place.') }}</p>
         </div>
         <div
-            class="px-3 py-2 rounded-full bg-[#FFF7E8] text-[#B45309] text-xs font-semibold tracking-[0.08em] uppercase">
+            class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold tracking-wider uppercase">
             {{ __('Private Storage') }}
         </div>
     </div>
@@ -74,7 +74,7 @@
     @isset($uploadRoute)
         @can($uploadPermission)
             <form action="{{ $uploadRoute }}" method="POST" enctype="multipart/form-data"
-                class="rounded-2xl border border-dashed border-[#FF6A00] bg-[#FFFDF7] p-5">
+                class="rounded-2xl border border-dashed border-blue-300 bg-blue-50/20 p-5">
                 @csrf
 
                 {{-- site_id: hidden when the parent context provides it; selector when it does not --}}
@@ -94,7 +94,7 @@
                         </label>
                         <input id="attachment_file" type="file" name="{{ $multiple ? 'files[]' : 'file' }}" required {{ $multiple ? 'multiple' : '' }}
                             accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx"
-                            class="@error('file') border-red-500 @else border-[#E2E6EA] @enderror @error('files') border-red-500 @enderror @error('files.*') border-red-500 @enderror w-full rounded-[14px] border bg-white px-4 py-3 text-[15px] text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-[#FF6A00] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#0F1B2D] focus:border-[#FF6A00] focus:outline-none">
+                            class="@error('file') border-red-500 @else border-[#E2E6EA] @enderror @error('files') border-red-500 @enderror @error('files.*') border-red-500 @enderror w-full rounded-[12px] border bg-white px-4 py-2.5 text-sm text-[#0D1828] file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:hover:bg-blue-700 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white focus:border-blue-500 focus:outline-none transition">
                         <x-input-error :messages="$errors->get('file')" class="mt-1" />
                         <x-input-error :messages="$errors->get('files')" class="mt-1" />
                         <x-input-error :messages="$errors->get('files.*')" class="mt-1" />
@@ -120,7 +120,7 @@
                     <p class="text-xs text-[#8D9BAD]">{{ __('Downloads are access-controlled and every download is logged.') }}
                     </p>
                     <button type="submit"
-                        class="inline-flex items-center justify-center rounded-full bg-[#FF6A00] px-5 py-2.5 text-sm font-semibold text-[#0F1B2D] shadow-sm transition hover:bg-[#F59E0B]">
+                        class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
                         {{ __('Upload Attachment') }}
                     </button>
                 </div>
@@ -144,11 +144,11 @@
                     $ext === 'pdf'                                        => ['bg' => 'bg-[#FEF2F2]', 'text' => 'text-[#B91C1C]'],
                     in_array($ext, ['doc', 'docx'])                       => ['bg' => 'bg-[#EFF6FF]', 'text' => 'text-[#1E40AF]'],
                     in_array($ext, ['xls', 'xlsx'])                       => ['bg' => 'bg-[#F0FDF4]', 'text' => 'text-[#15803D]'],
-                    default                                                => ['bg' => 'bg-[#FFF7E8]', 'text' => 'text-[#B45309]'],
+                    default                                                => ['bg' => 'bg-slate-100', 'text' => 'text-slate-700'],
                 };
             @endphp
 
-            <div class="rounded-[16px] border border-[#E2E6EA] bg-white p-4 flex flex-col gap-3 hover:border-[#FF6A00] transition">
+            <div class="rounded-[16px] border border-[#E2E6EA] bg-white p-4 flex flex-col gap-3 hover:border-blue-500 transition">
                 {{-- Header: icon + name --}}
                 <div class="flex items-start gap-3">
                     <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $extColors['bg'] }} {{ $extColors['text'] }} font-bold text-xs uppercase">

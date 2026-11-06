@@ -44,7 +44,7 @@
                 <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Site Assignment Timeline') }}</h3>
                 <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Manage current and historical HR site assignments. Primary assignments must not overlap.') }}</p>
             </div>
-            <button type="button" class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#FF6A00]" data-add-assignment-row>
+            <button type="button" class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 hover:border-blue-300 font-medium text-xs inline-flex items-center gap-1.5" data-add-assignment-row>
                 {{ __('Add Assignment') }}
             </button>
         </div>
@@ -92,13 +92,13 @@
                         <div class="col-span-12 md:col-span-3">
                             <label class="inline-flex items-center gap-2 text-sm text-[#0F1B2D] font-medium mt-2">
                                 <input type="hidden" name="assignments[{{ $index }}][is_primary]" value="0">
-                                <input type="checkbox" value="1" class="accent-[#FF6A00]" name="assignments[{{ $index }}][is_primary]" {{ !empty($assignment['is_primary']) ? 'checked' : '' }}>
+                                <input type="checkbox" value="1" class="accent-blue-600" name="assignments[{{ $index }}][is_primary]" {{ !empty($assignment['is_primary']) ? 'checked' : '' }}>
                                 {{ __('Primary assignment') }}
                             </label>
                         </div>
                         <div class="col-span-12">
                             <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Remarks') }}</label>
-                            <textarea rows="3" class="w-full px-4 py-3 bg-[#F1F3F5] text-[#0D1828] text-[15px] border border-[#E2E6EA] rounded-[14px] focus:outline-none focus:bg-white focus:border-[#FF6A00] transition-all" name="assignments[{{ $index }}][remarks]">{{ $assignment['remarks'] ?? '' }}</textarea>
+                            <textarea rows="3" class="w-full px-4 py-3 bg-[#F1F3F5] text-[#0D1828] text-[15px] border border-[#E2E6EA] rounded-[14px] focus:outline-none focus:bg-white focus:border-blue-500 transition-all" name="assignments[{{ $index }}][remarks]">{{ $assignment['remarks'] ?? '' }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -110,7 +110,7 @@
         <a href="{{ route('admin.employees.show', $employee) }}" class="h-12 px-7 rounded-full border border-[#E2E6EA] text-[#8D9BAD] hover:bg-[#F1F3F5] transition-all inline-flex items-center">
             {{ __('Back to Profile') }}
         </a>
-        <button type="submit" class="h-12 px-7 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all inline-flex items-center">
+        <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm">
             {{ $submitText }}
         </button>
     </div>
@@ -188,13 +188,13 @@
                                 <div class="col-span-12 md:col-span-3">
                                     <label class="inline-flex items-center gap-2 text-sm text-[#0F1B2D] font-medium mt-2">
                                         <input type="hidden" name="assignments[${index}][is_primary]" value="0">
-                                        <input type="checkbox" value="1" class="accent-[#FF6A00]" name="assignments[${index}][is_primary]">
+                                        <input type="checkbox" value="1" class="accent-blue-600" name="assignments[${index}][is_primary]">
                                         {{ __('Primary assignment') }}
                                     </label>
                                 </div>
                                 <div class="col-span-12">
                                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Remarks') }}</label>
-                                    <textarea rows="3" class="w-full px-4 py-3 bg-[#F1F3F5] text-[#0D1828] text-[15px] border border-[#E2E6EA] rounded-[14px] focus:outline-none focus:bg-white focus:border-[#FF6A00] transition-all" name="assignments[${index}][remarks]"></textarea>
+                                    <textarea rows="3" class="w-full px-4 py-3 bg-[#F1F3F5] text-[#0D1828] text-[15px] border border-[#E2E6EA] rounded-[14px] focus:outline-none focus:bg-white focus:border-blue-500 transition-all" name="assignments[${index}][remarks]"></textarea>
                                 </div>
                             </div>
                         `;

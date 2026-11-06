@@ -15,7 +15,7 @@
             </div>
             @can('admin.progress-reports.store')
                 <a href="{{ route('admin.progress-reports.create') }}"
-                    class="inline-flex items-center justify-center rounded-full bg-[#FF6A00] px-5 py-3 text-sm font-semibold text-[#0F1B2D]">
+                    class="inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs">
                     {{ __('Create Progress Report') }}
                 </a>
             @endcan
@@ -34,19 +34,20 @@
                 <a href="{{ route('admin.progress-reports.index') }}" class="h-11 px-5 rounded-full border border-[#E2E6EA] inline-flex items-center text-[#64748B]">
                     {{ __('Reset') }}
                 </a>
-                <button type="submit" class="h-11 px-5 rounded-full bg-[#FF6A00] text-[#0F1B2D] font-semibold">
+                <button type="submit" class="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs">
                     {{ __('Apply Filters') }}
                 </button>
             </div>
         </form>
 
-        <div class="dashboard-table-shell dashbord-table bg-white rounded-2xl border border-[#E2E6EA] overflow-hidden">
-            <div class="px-6 py-4 border-b border-[#E2E6EA]">
-                <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Report Register') }}</h3>
+        <div class="dashboard-table-shell dashbord-table bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
+            <div class="px-5 py-3 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-800">{{ __('Report Register') }}</h3>
+                <span class="text-xs text-slate-500 font-medium">{{ __('Auto-synced with site records') }}</span>
             </div>
 
             <div class="overflow-x-auto">
-                {{ $dataTable->table(['class' => 'w-full min-w-[1500px]', 'id' => 'ProgressReportTable']) }}
+                {{ $dataTable->table(['class' => 'w-full min-w-[1100px]', 'id' => 'ProgressReportTable']) }}
             </div>
         </div>
     </div>

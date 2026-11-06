@@ -34,7 +34,7 @@
             </div>
 
             {{-- @can('admin.digital-signatures.store')
-                <form action="{{ route('admin.digital-signatures.store') }}" method="POST" enctype="multipart/form-data" x-data="{ mode: '{{ old('signature_mode', DigitalSignatureMode::TypedAcknowledgement->value) }}' }" class="rounded-2xl border border-dashed border-[#FF6A00] bg-[#FFFDF7] p-5">
+                <form action="{{ route('admin.digital-signatures.store') }}" method="POST" enctype="multipart/form-data" x-data="{ mode: '{{ old('signature_mode', DigitalSignatureMode::TypedAcknowledgement->value) }}' }" class="rounded-2xl border border-dashed border-blue-300 bg-blue-50/20 p-5">
                     @csrf
                     <input type="hidden" name="source_type" value="{{ $sourceType }}">
                     <input type="hidden" name="source_id" value="{{ $source->id }}">

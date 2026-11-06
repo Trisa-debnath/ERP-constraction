@@ -54,7 +54,7 @@
 
                 <div class="bg-[#F1F3F5] rounded-2xl p-6">
                     <button type="submit"
-                        class="w-full bg-[#FF6A00] hover:bg-[#F59E0B] text-[#0D1828] font-bold h-14 rounded-[12px] transition-all flex items-center justify-center gap-2">
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold h-11 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 text-sm">
                         <i class="fa-solid fa-floppy-disk"></i>
                         {{ __('Save Company Profile') }}
                     </button>

@@ -72,7 +72,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-[#475467] uppercase mb-1.5">{{ __('Project') }}</label>
-                    <select name="project_id" class="w-full h-11 rounded-xl border border-[#CBD5E1] px-3.5 text-sm text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-[#FF6A00]">
+                    <select name="project_id" class="w-full h-11 rounded-xl border border-[#CBD5E1] px-3.5 text-sm text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">{{ __('All Projects') }}</option>
                         @foreach ($filterOptions['projects'] as $p)
                             <option value="{{ $p->id }}" {{ ($filters['project_id'] ?? null) == $p->id ? 'selected' : '' }}>
@@ -83,7 +83,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-[#475467] uppercase mb-1.5">{{ __('Site') }}</label>
-                    <select name="site_id" class="w-full h-11 rounded-xl border border-[#CBD5E1] px-3.5 text-sm text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-[#FF6A00]">
+                    <select name="site_id" class="w-full h-11 rounded-xl border border-[#CBD5E1] px-3.5 text-sm text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">{{ __('All Sites') }}</option>
                         @foreach ($filterOptions['sites'] as $s)
                             <option value="{{ $s->id }}" {{ ($filters['site_id'] ?? null) == $s->id ? 'selected' : '' }}>
@@ -94,7 +94,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-[#475467] uppercase mb-1.5">{{ __('Risk Classification') }}</label>
-                    <select name="risk_level" class="w-full h-11 rounded-xl border border-[#CBD5E1] px-3.5 text-sm text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-[#FF6A00]">
+                    <select name="risk_level" class="w-full h-11 rounded-xl border border-[#CBD5E1] px-3.5 text-sm text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         @foreach ($filterOptions['riskLevels'] as $val => $label)
                             <option value="{{ $val }}" {{ ($filters['risk_level'] ?? 'all') === $val ? 'selected' : '' }}>
                                 {{ __($label) }}
@@ -104,7 +104,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-[#475467] uppercase mb-1.5">{{ __('Site Status') }}</label>
-                    <select name="status" class="w-full h-11 rounded-xl border border-[#CBD5E1] px-3.5 text-sm text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-[#FF6A00]">
+                    <select name="status" class="w-full h-11 rounded-xl border border-[#CBD5E1] px-3.5 text-sm text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">{{ __('All Statuses') }}</option>
                         @foreach ($filterOptions['statuses'] as $val => $label)
                             <option value="{{ $val }}" {{ ($filters['status'] ?? null) === $val ? 'selected' : '' }}>
@@ -318,7 +318,7 @@
                                     <td class="{{ $tdClasses }}">
                                         <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#334155] leading-relaxed">
                                             <div class="flex items-center gap-1.5 font-bold text-[#0F172A] mb-1">
-                                                <svg class="w-3.5 h-3.5 text-[#FF6A00]" fill="currentColor" viewBox="0 0 20 20">
+                                                <svg class="w-3.5 h-3.5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
                                                     <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm.75 11.25a.75.75 0 01-1.5 0v-4.5a.75.75 0 011.5 0v4.5zm0-6.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
                                                 </svg>
                                                 {{ __('EVM Diagnostic') }}

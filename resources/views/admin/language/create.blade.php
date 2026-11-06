@@ -15,7 +15,7 @@
             </div>
 
             <a href="{{ route('admin.language.index') }}"
-                class="bg-[#FF6A00] hover:bg-transparent hover:text-[#FF6A00] text-white font-medium h-12 px-7 rounded-full border border-[#FF6A00] transition-all duration-300 ease-in-out flex items-center gap-2">
+                class="bg-blue-600 hover:bg-blue-700 text-white font-medium h-11 px-6 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2">
                 <i class="fa-solid fa-arrow-left"></i>
                 {{ __('Back to List') }}
             </a>
@@ -35,7 +35,7 @@
                         </label>
                         <input type="text" name="title" id="title" value="{{ old('title') }}"
                             placeholder="{{ __('e.g., English') }}"
-                            class="w-full px-4 py-3 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#0f172a] font-normal text-base outline-none focus:border-[#FF6A00] focus:bg-white transition-all"
+                            class="w-full px-4 py-3 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#0f172a] font-normal text-base outline-none focus:border-blue-500 focus:bg-white transition-all"
                             required>
                         <x-input-error :messages="$errors->get('title')" class="mt-2" />
                     </div>
@@ -47,7 +47,7 @@
                         </label>
                         <input type="text" name="name" id="name" value="{{ old('name') }}"
                             placeholder="{{ __('e.g., en') }}"
-                            class="w-full px-4 py-3 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#0f172a] font-normal text-base outline-none focus:border-[#FF6A00] focus:bg-white transition-all"
+                            class="w-full px-4 py-3 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#0f172a] font-normal text-base outline-none focus:border-blue-500 focus:bg-white transition-all"
                             required>
                         <p class="text-[#8D9BAD] text-sm mt-2">{{ __('Use ISO 639-1 language code (e.g., en, ar, fr)') }}
                         </p>
@@ -60,7 +60,7 @@
                             {{ __('Direction') }}
                         </label>
                         <select name="direction" id="direction"
-                            class="w-full px-4 py-3 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#0f172a] font-normal text-base outline-none focus:border-[#FF6A00] focus:bg-white transition-all">
+                            class="w-full px-4 py-3 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#0f172a] font-normal text-base outline-none focus:border-blue-500 focus:bg-white transition-all">
                             <option value="ltr" {{ old('direction') == 'ltr' ? 'selected' : '' }}>
                                 {{ __('Left to Right (LTR)') }}
                             </option>
@@ -75,11 +75,11 @@
                     <!-- Submit Button -->
                     <div class="flex items-center justify-end gap-4">
                         <a href="{{ route('admin.language.index') }}"
-                            class="bg-[#FF6A00] hover:bg-transparent hover:text-[#FF6A00] text-white font-medium h-12 px-7 rounded-full border border-[#FF6A00] transition-all duration-300 ease-in-out flex items-center gap-2">
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-medium h-11 px-6 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2">
                             {{ __('Cancel') }}
                         </a>
                         <button type="submit"
-                            class="bg-[#FF6A00] hover:bg-transparent hover:text-[#FF6A00] text-white font-medium h-12 px-7 rounded-full border border-[#FF6A00] transition-all duration-300 ease-in-out flex items-center gap-2">
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-medium h-11 px-6 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-plus"></i>
                             {{ __('Create Language') }}
                         </button>

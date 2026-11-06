@@ -50,7 +50,7 @@
             @foreach(['', 'POST', 'PUT', 'PATCH', 'DELETE'] as $m)
             <button data-method="{{ $m }}"
                 class="method-tab px-3 h-8 rounded-full text-[12px] font-semibold border transition
-                       {{ $m === '' ? 'bg-[#FF6A00] text-white border-[#FF6A00]' : 'bg-white text-[#8D9BAD] border-[#E2E6EA] hover:border-[#FF6A00] hover:text-[#FF6A00]' }}">
+                       {{ $m === '' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-[#8D9BAD] border-[#E2E6EA] hover:border-blue-500 hover:text-blue-600' }}">
                 {{ $m ?: 'All' }}
             </button>
             @endforeach
@@ -60,7 +60,7 @@
         <div class="table-filter-group table-filter-grid-mobile">
             <div class="table-filter-item">
                 <select id="userTypeFilter"
-                    class="w-full h-8 px-3 rounded-full border border-[#E2E6EA] text-[12px] font-semibold text-[#8D9BAD] bg-white outline-none focus:border-[#FF6A00]">
+                    class="w-full h-8 px-3 rounded-full border border-[#E2E6EA] text-[12px] font-semibold text-[#8D9BAD] bg-white outline-none focus:border-blue-500">
                     <option value="">{{ __('All User Types') }}</option>
                     <option value="admin">{{ __('Admin') }}</option>
                     <option value="customer">{{ __('Customer') }}</option>
@@ -71,7 +71,7 @@
 
             <div class="table-filter-item">
                 <select id="statusFilter"
-                    class="w-full h-8 px-3 rounded-full border border-[#E2E6EA] text-[12px] font-semibold text-[#8D9BAD] bg-white outline-none focus:border-[#FF6A00]">
+                    class="w-full h-8 px-3 rounded-full border border-[#E2E6EA] text-[12px] font-semibold text-[#8D9BAD] bg-white outline-none focus:border-blue-500">
                     <option value="">{{ __('All Statuses') }}</option>
                     <option value="200">{{ __('200 OK') }}</option>
                     <option value="201">{{ __('201 Created') }}</option>
@@ -108,10 +108,10 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.method-tab').forEach(function (btn) {
         btn.addEventListener('click', function () {
             document.querySelectorAll('.method-tab').forEach(b => {
-                b.classList.remove('bg-[#FF6A00]', 'text-white', 'border-[#FF6A00]');
+                b.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
                 b.classList.add('bg-white', 'text-[#8D9BAD]', 'border-[#E2E6EA]');
             });
-            this.classList.add('bg-[#FF6A00]', 'text-white', 'border-[#FF6A00]');
+            this.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
             this.classList.remove('bg-white', 'text-[#8D9BAD]', 'border-[#E2E6EA]');
             window.currentMethod = this.dataset.method;
             table.ajax.reload();

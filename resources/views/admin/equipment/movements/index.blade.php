@@ -47,7 +47,7 @@
             <x-form.select2 name="status" label="{{ __('Status') }}" :options="collect(['' => __('All Statuses')])->merge($movementStatuses)->toArray()" :selected="request('status')" col="col-span-12 md:col-span-6 lg:col-span-2" mb="mb-0" />
             <div class="col-span-12 flex items-center justify-end gap-3 mt-2">
                 <a href="{{ route('admin.equipment.movements.index', $recordView === 'all' ? [] : ['record_view' => $recordView]) }}" class="h-11 px-5 rounded-full border border-[#E2E6EA] inline-flex items-center text-[#8D9BAD]">{{ __('Reset') }}</a>
-                <button type="submit" class="h-11 px-5 rounded-full bg-[#FF6A00] text-white inline-flex items-center">{{ __('Filter') }}</button>
+                <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs inline-flex items-center text-sm">{{ __('Filter') }}</button>
             </div>
         </form>
 

@@ -41,7 +41,7 @@
                     <div class="col-span-12 lg:col-span-8 space-y-6">
                         <div class="bg-white rounded-[16px] border border-[#E2E6EA] p-4 lg:p-6">
                             <h3 class="text-lg font-bold text-[#0D1828] mb-6 flex items-center gap-2">
-                                <span class="w-2 h-6 bg-[#FF6A00] rounded-full"></span>
+                                <span class="w-1.5 h-5 bg-blue-600 rounded-full"></span>
                                 {{ __('Company Identity') }}
                             </h3>
 
@@ -73,7 +73,7 @@
 
                         <div class="bg-white rounded-[16px] border border-[#E2E6EA] p-4 lg:p-6">
                             <h3 class="text-lg font-bold text-[#0D1828] mb-6 flex items-center gap-2">
-                                <span class="w-2 h-6 bg-[#FF6A00] rounded-full"></span>
+                                <span class="w-1.5 h-5 bg-blue-600 rounded-full"></span>
                                 {{ __('Brand Assets') }}
                             </h3>
 
@@ -170,7 +170,7 @@
                             </p>
                              @can('admin.general-setting.update')
                             <button type="submit"
-                                class="w-full bg-[#FF6A00] hover:bg-[#F59E0B] text-[#0D1828] font-bold h-14 rounded-[12px] transition-all flex items-center justify-center gap-2">
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold h-11 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 text-sm">
                                 <i class="fa-solid fa-floppy-disk"></i>
                                 {{ $generalSetting->has_configured_data || filled($companyProfile->company_name) ? __('Update Settings') : __('Save Settings') }}
                             </button>

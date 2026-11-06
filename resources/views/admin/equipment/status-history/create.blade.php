@@ -32,7 +32,7 @@
                         <input type="hidden" name="close_active_assignment" value="0">
                         <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Assignment') }}</label>
                         <label class="h-11 px-4 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] inline-flex items-center gap-3 text-[#0F1B2D]">
-                            <input type="checkbox" name="close_active_assignment" value="1" class="accent-[#FF6A00]" {{ old('close_active_assignment') ? 'checked' : '' }}>
+                            <input type="checkbox" name="close_active_assignment" value="1" class="accent-blue-600" {{ old('close_active_assignment') ? 'checked' : '' }}>
                             {{ __('Close active assignment') }}
                         </label>
                     </div>
@@ -45,7 +45,7 @@
 
             <div class="flex items-center justify-end gap-3">
                 <a href="{{ route('admin.equipment.status-history.index') }}" class="h-11 px-6 rounded-full border border-[#E2E6EA] text-[#8D9BAD] inline-flex items-center">{{ __('Cancel') }}</a>
-                <button type="submit" class="h-11 px-6 rounded-full bg-[#FF6A00] text-white inline-flex items-center">{{ __('Update Status') }}</button>
+                <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs inline-flex items-center text-sm">{{ __('Update Status') }}</button>
             </div>
         </form>
     </div>

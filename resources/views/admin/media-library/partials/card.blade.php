@@ -11,13 +11,13 @@
         $ext === 'pdf'                                        => ['bg' => 'bg-[#FEF2F2]', 'text' => 'text-[#B91C1C]'],
         in_array($ext, ['doc', 'docx'])                       => ['bg' => 'bg-[#EFF6FF]', 'text' => 'text-[#1E40AF]'],
         in_array($ext, ['xls', 'xlsx'])                       => ['bg' => 'bg-[#F0FDF4]', 'text' => 'text-[#15803D]'],
-        default                                                => ['bg' => 'bg-[#FFF7E8]', 'text' => 'text-[#B45309]'],
+        default                                                => ['bg' => 'bg-slate-100', 'text' => 'text-slate-700'],
     };
 
     $catLabel = $attachment->mediaCategory?->name ?? '—';
 @endphp
 
-<div class="rounded-[16px] border border-[#E2E6EA] bg-white p-4 flex flex-col gap-3 hover:border-[#FF6A00] transition">
+<div class="rounded-[16px] border border-[#E2E6EA] bg-white p-4 flex flex-col gap-3 hover:border-blue-500 transition">
     <div class="flex items-start gap-3">
         <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $extColors['bg'] }} {{ $extColors['text'] }} font-bold text-xs uppercase">
             {{ strtoupper(substr($ext, 0, 4)) }}

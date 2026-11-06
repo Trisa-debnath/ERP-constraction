@@ -17,16 +17,16 @@
             {{-- Categories --}}
             <div class="rounded-[20px] border border-[#E2E6EA] bg-white overflow-hidden">
                 <div class="flex items-center justify-between px-5 py-4 border-b border-[#F1F5F9]">
-                    <h3 class="text-sm font-bold text-[#0F1B2D]"><i class="fa-solid fa-tags mr-2 text-[#FF6A00]"></i>{{ __('Categories') }}</h3>
+                    <h3 class="text-sm font-bold text-[#0F1B2D]"><i class="fa-solid fa-tags mr-2 text-blue-600"></i>{{ __('Categories') }}</h3>
                 </div>
                 <div class="p-3 space-y-1">
                     @foreach ($categories as $cat)
                         <div
-                            class="flex items-center justify-between rounded-[10px] px-3 py-2 group {{ (string) $filters['category'] === (string) $cat->id ? 'bg-[#FFF7E8]' : 'hover:bg-[#F8FAFC]' }}">
+                            class="flex items-center justify-between rounded-[10px] px-3 py-2 group {{ (string) $filters['category'] === (string) $cat->id ? 'bg-blue-50' : 'hover:bg-[#F8FAFC]' }}">
                             <a
-                                class="flex items-center gap-2 min-w-0 flex-1 text-sm font-medium {{ (string) $filters['category'] === (string) $cat->id ? 'text-[#B45309]' : 'text-[#475467]' }}">
+                                class="flex items-center gap-2 min-w-0 flex-1 text-sm font-medium {{ (string) $filters['category'] === (string) $cat->id ? 'text-blue-700' : 'text-[#475467]' }}">
                                 <span
-                                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full {{ $cat->system ? 'bg-[#FFF3D6] text-[#F59E0B]' : ((string) $filters['category'] === (string) $cat->id ? 'bg-[#FFEAD0] text-[#B45309]' : 'bg-[#F1F5F9] text-[#94A3B8]') }}">
+                                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full {{ $cat->system ? 'bg-amber-100 text-amber-700' : ((string) $filters['category'] === (string) $cat->id ? 'bg-blue-100 text-blue-700' : 'bg-[#F1F5F9] text-[#94A3B8]') }}">
                                     <i class="fa-solid fa-tag text-[10px]"></i>
                                 </span>
                                 <span class="truncate">{{ $cat->name }}
@@ -40,7 +40,7 @@
                                     @can('admin.media-library.categories.update')
                                         <button type="button"
                                             onclick="editCategory({{ $cat->id }}, @js($cat->name), @js($cat->code), @js($cat->description))"
-                                            class="text-[#475467] hover:text-[#FF6A00] text-xs"><i class="fa-regular fa-pen-to-square"></i></button>
+                                            class="text-[#475467] hover:text-blue-600 text-xs"><i class="fa-regular fa-pen-to-square"></i></button>
                                     @endcan
                                     @can('admin.media-library.categories.destroy')
                                         <form id="delete-category-form-{{ $cat->id }}" action="{{ route('admin.media-library.categories.destroy', $cat) }}" method="POST" class="inline">
@@ -63,7 +63,7 @@
             @canany(['admin.media-library.categories.store', 'admin.media-library.categories.update'])
             <div class="rounded-[20px] border border-[#E2E6EA] bg-white overflow-hidden">
                 <div class="flex items-center justify-between px-5 py-4 border-b border-[#F1F5F9]">
-                    <h3 id="category-form-title" class="text-sm font-bold text-[#0F1B2D]"><i class="fa-solid fa-tag mr-2 text-[#FF6A00]"></i>{{ __('Create Category') }}</h3>
+                    <h3 id="category-form-title" class="text-sm font-bold text-[#0F1B2D]"><i class="fa-solid fa-tag mr-2 text-blue-600"></i>{{ __('Create Category') }}</h3>
                     <button type="button" id="category-cancel-edit" onclick="resetCategoryForm()"
                         class="hidden items-center gap-1.5 rounded-full border border-[#E2E6EA] px-3 py-1.5 text-xs font-semibold text-[#475467] hover:border-red-200 hover:bg-red-50 hover:text-red-600 transition">
                         <i class="fa-solid fa-xmark text-[10px]"></i>{{ __('Cancel edit') }}</button>
@@ -74,21 +74,21 @@
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Category Name') }} <span class="text-red-500">*</span></label>
                         <input type="text" name="name" id="category-name-field" required maxlength="150" placeholder="{{ __('e.g. Safety Documents') }}"
-                            class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none">
+                            class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Code') }} <span class="text-red-500">*</span></label>
                         <input type="text" name="code" id="category-code-field" required maxlength="80" placeholder="{{ __('e.g. safety-documents') }}"
-                            class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none">
+                            class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                         <p class="text-xs text-[#8D9BAD] mt-1">{{ __('Lowercase, hyphen-separated. Used as internal key.') }}</p>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Description') }}</label>
                         <textarea name="description" id="category-description-field" rows="3" maxlength="500"
-                            class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none"></textarea>
+                            class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none"></textarea>
                     </div>
                     <div class="flex items-center justify-end gap-3 pt-2">
-                        <button type="submit" id="category-submit-btn" class="rounded-full bg-[#FF6A00] px-5 py-2 text-sm font-semibold text-[#0F1B2D] hover:bg-[#F59E0B]">
+                        <button type="submit" id="category-submit-btn" class="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 shadow-xs">
                             {{ __('Create Category') }}
                         </button>
                     </div>
@@ -119,7 +119,7 @@
         categoryNameField.value = name || '';
         categoryCodeField.value = code || '';
         categoryDescriptionField.value = description || '';
-        categoryFormTitle.innerHTML = '<i class="fa-solid fa-pen-to-square mr-2 text-[#FF6A00]"></i>{{ __('Edit Category') }}';
+        categoryFormTitle.innerHTML = '<i class="fa-solid fa-pen-to-square mr-2 text-blue-600"></i>{{ __('Edit Category') }}';
         categorySubmitBtn.textContent = @json(__('Update Category'));
         categoryCancelEdit.classList.remove('hidden');
         categoryCancelEdit.classList.add('flex');
@@ -130,7 +130,7 @@
         categoryForm.action = categoryCreateAction;
         categoryForm.reset();
         categoryMethodField.value = '';
-        categoryFormTitle.innerHTML = '<i class="fa-solid fa-tag mr-2 text-[#FF6A00]"></i>{{ __('Create Category') }}';
+        categoryFormTitle.innerHTML = '<i class="fa-solid fa-tag mr-2 text-blue-600"></i>{{ __('Create Category') }}';
         categorySubmitBtn.textContent = @json(__('Create Category'));
         categoryCancelEdit.classList.add('hidden');
         categoryCancelEdit.classList.remove('flex');

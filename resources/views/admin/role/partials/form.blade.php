@@ -18,7 +18,7 @@
                 </label>
                 <input type="text" name="name" value="{{ old('name', $role->name ?? '') }}"
                     {{ $isSystemLocked ? 'readonly' : '' }}
-                    class="w-full h-12 px-4 rounded-xl border {{ $errors->has('name') ? 'border-red-500' : 'border-[#E2E6EA]' }} bg-[#F1F3F5] focus:outline-none focus:border-[#FF6A00]" />
+                    class="w-full h-12 px-4 rounded-xl border {{ $errors->has('name') ? 'border-red-500' : 'border-[#E2E6EA]' }} bg-[#F1F3F5] focus:outline-none focus:border-blue-500" />
                 @error('name')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                 @enderror
@@ -41,7 +41,7 @@
         <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
             <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Permissions by Module') }}</h3>
             <button type="button" id="toggleAllPermissions"
-                class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all">
+                class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-600 hover:text-white font-medium text-xs inline-flex items-center gap-1.5 transition-all">
                 {{ __('Toggle All') }}
             </button>
         </div>
@@ -72,7 +72,7 @@
                             @if ($pid)
                                 <label class="flex items-center gap-2 text-sm text-[#4A5568]">
                                     <input type="checkbox" name="permissions[]" value="{{ $pid }}"
-                                        class="js-permission-checkbox group-{{ $loop->parent->index }} accent-[#FF6A00]"
+                                        class="js-permission-checkbox group-{{ $loop->parent->index }} accent-blue-600"
                                         {{ in_array($pid, old('permissions', $selectedPermissionIds), true) ? 'checked' : '' }}
                                         {{ $isSystemLocked ? 'disabled' : '' }}>
                                     {{ ucwords(__($pname)) }}
@@ -99,7 +99,7 @@
         </a>
 
         <button type="submit" {{ $isSystemLocked ? 'disabled' : '' }}
-            class="h-12 px-7 rounded-full border border-[#FF6A00] bg-[#fffbeb] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all inline-flex items-center {{ $isSystemLocked ? 'opacity-50 cursor-not-allowed' : '' }}">
+            class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm {{ $isSystemLocked ? 'opacity-50 cursor-not-allowed' : '' }}">
             {{ $submitText }}
         </button>
     </div>

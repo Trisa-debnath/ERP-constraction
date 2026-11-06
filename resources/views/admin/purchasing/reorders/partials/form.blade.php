@@ -19,7 +19,7 @@
             <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Current stock and reorder levels will be snapshotted automatically when the draft is saved.') }}</p>
         </div>
         <button type="button" data-add-reorder-row
-            class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#F59E0B]">
+            class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 font-medium text-xs inline-flex items-center gap-1.5">
             {{ __('Add Row') }}
         </button>
     </div>
@@ -29,7 +29,7 @@
             <div class="grid grid-cols-12 gap-4 rounded-2xl border border-[#E2E6EA] p-4" data-reorder-item>
                 <div class="col-span-12 md:col-span-4">
                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Material') }}</label>
-                    <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                    <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                         name="items[{{ $index }}][material_id]">
                         <option value="">{{ __('Select Material') }}</option>
                         @foreach ($materials as $materialId => $materialLabel)
@@ -39,17 +39,17 @@
                 </div>
                 <div class="col-span-12 md:col-span-2">
                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Qty Needed') }}</label>
-                    <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                    <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                         name="items[{{ $index }}][requested_quantity]" value="{{ $item['requested_quantity'] ?? '' }}">
                 </div>
                 <div class="col-span-12 md:col-span-2">
                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Est. Unit Cost') }}</label>
-                    <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                    <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                         name="items[{{ $index }}][estimated_unit_cost]" value="{{ $item['estimated_unit_cost'] ?? '' }}">
                 </div>
                 <div class="col-span-12 md:col-span-3">
                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Preferred Supplier') }}</label>
-                    <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                    <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                         name="items[{{ $index }}][supplier_id]">
                         <option value="">{{ __('Select Supplier') }}</option>
                         @foreach ($suppliers as $supplierId => $supplierLabel)
@@ -64,7 +64,7 @@
                 </div>
                 <div class="col-span-12">
                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Item Notes') }}</label>
-                    <textarea rows="2" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                    <textarea rows="2" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                         name="items[{{ $index }}][remarks]">{{ $item['remarks'] ?? '' }}</textarea>
                 </div>
             </div>
@@ -75,7 +75,7 @@
         <div class="grid grid-cols-12 gap-4 rounded-2xl border border-[#E2E6EA] p-4" data-reorder-item>
             <div class="col-span-12 md:col-span-4">
                 <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Material') }}</label>
-                <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                     data-name="material_id">
                     <option value="">{{ __('Select Material') }}</option>
                     @foreach ($materials as $materialId => $materialLabel)
@@ -85,17 +85,17 @@
             </div>
             <div class="col-span-12 md:col-span-2">
                 <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Qty Needed') }}</label>
-                <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                     data-name="requested_quantity">
             </div>
             <div class="col-span-12 md:col-span-2">
                 <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Est. Unit Cost') }}</label>
-                <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                     data-name="estimated_unit_cost">
             </div>
             <div class="col-span-12 md:col-span-3">
                 <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Preferred Supplier') }}</label>
-                <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                     data-name="supplier_id">
                     <option value="">{{ __('Select Supplier') }}</option>
                     @foreach ($suppliers as $supplierId => $supplierLabel)
@@ -110,7 +110,7 @@
             </div>
             <div class="col-span-12">
                 <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Item Notes') }}</label>
-                <textarea rows="2" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none"
+                <textarea rows="2" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none"
                     data-name="remarks"></textarea>
             </div>
         </div>

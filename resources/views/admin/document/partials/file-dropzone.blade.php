@@ -58,7 +58,7 @@
                 </div>
             </div>
 
-            <div class="inline-flex items-center rounded-full bg-[#FF6A00] px-4 py-2 text-sm font-semibold text-[#0F172A] transition group-hover:bg-[#F59E0B]">
+            <div class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 shadow-xs">
                 {{ __('Choose File') }}
             </div>
         </div>

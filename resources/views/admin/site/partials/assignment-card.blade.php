@@ -93,7 +93,7 @@
                             {{ __('Cancel') }}
                         </button>
                         <button type="submit"
-                            class="rounded-full border border-[#FF6A00] bg-[#FFFBEB] px-5 py-2.5 text-sm font-medium text-[#B45309] transition hover:bg-[#FF6A00] hover:text-white">
+                            class="rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition">
                             {{ __('End Assignment') }}
                         </button>
                     </div>

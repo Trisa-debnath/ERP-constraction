@@ -269,7 +269,7 @@
                                     <x-form.textarea name="change_notes" :label="__('Change Notes')" :value="old('change_notes')" :placeholder="__('Describe what changed in this version, what triggered the update, and any approval or issue reference.')" col="col-span-12" :rows="4" />
 
                                     <div class="flex justify-end">
-                                        <button type="submit" class="inline-flex items-center rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-semibold text-[#0F1B2D] shadow-[0_16px_35px_rgba(251,191,36,0.28)] hover:bg-[#F59E0B]">
+                                        <button type="submit" class="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 shadow-xs">
                                             {{ __('Upload New Version') }}
                                         </button>
                                     </div>

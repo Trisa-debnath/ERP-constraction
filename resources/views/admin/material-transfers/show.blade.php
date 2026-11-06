@@ -28,7 +28,7 @@
                         <form action="{{ route('admin.material-transfers.submit', $transfer) }}" method="POST">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="h-11 px-5 rounded-full bg-[#FF6A00] text-white inline-flex items-center">
+                            <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs inline-flex items-center text-sm">
                                 {{ __('Submit for Approval') }}
                             </button>
                         </form>

@@ -29,7 +29,7 @@
                 @if ($return->status?->value === 'draft')
                     @can('admin.purchasing.returns.store')
                         <button type="button" data-action="submit-return"
-                            class="h-11 px-5 rounded-full bg-[#FF6A00] text-white inline-flex items-center">
+                            class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs inline-flex items-center text-sm">
                             {{ __('Submit for Approval') }}
                         </button>
                         <form id="submit-return-form" action="{{ route('admin.purchasing.returns.submit', $return) }}" method="POST" class="hidden">
@@ -161,7 +161,7 @@
                             text: '{{ __("This return will be sent for approval.") }}',
                             icon: 'question',
                             showCancelButton: true,
-                            confirmButtonColor: '#FF6A00',
+                            confirmButtonColor: '#2563EB',
                             cancelButtonColor: '#6B7280',
                             confirmButtonText: '{{ __("Yes, Submit") }}',
                             cancelButtonText: '{{ __("Cancel") }}',

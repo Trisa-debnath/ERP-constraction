@@ -26,7 +26,7 @@
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="started_at" value="{{ now()->format('Y-m-d H:i:s') }}">
-                            <button type="submit" class="h-11 px-5 rounded-full bg-[#FF6A00] text-[#0F1B2D]">{{ __('Start Work') }}</button>
+                            <button type="submit" class="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-xs">{{ __('Start Work') }}</button>
                         </form>
                     @endif
                     @if ($canCancel)
@@ -88,7 +88,7 @@
                             {{ __('Completion Images') }}
                         </label>
                         <input id="completion_images" type="file" name="completion_images[]" multiple accept=".jpg,.jpeg,.png"
-                            class="@error('completion_images') border-red-500 @else border-[#E2E6EA] @enderror @error('completion_images.*') border-red-500 @enderror w-full rounded-[14px] border bg-white px-4 py-3 text-[15px] text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-[#FF6A00] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#0F1B2D] focus:border-[#FF6A00] focus:outline-none"
+                            class="@error('completion_images') border-red-500 @else border-[#E2E6EA] @enderror @error('completion_images.*') border-red-500 @enderror w-full rounded-[14px] border bg-white px-4 py-3 text-[15px] text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-blue-600 file:hover:bg-blue-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white focus:border-blue-500 focus:outline-none"
                             required>
                         <p class="mt-2 text-sm text-[#8D9BAD]">{{ __('Upload one or more maintenance completion images.') }}</p>
                         <x-input-error :messages="$errors->get('completion_images')" class="mt-1" />

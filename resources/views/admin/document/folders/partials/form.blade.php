@@ -51,7 +51,7 @@
             <a href="{{ route('admin.documents.folders.index') }}" class="inline-flex items-center rounded-full border border-[#E2E8F0] px-5 py-3 text-sm font-medium text-[#475467] hover:bg-[#F8FAFC]">
                 {{ __('Back') }}
             </a>
-            <button type="submit" class="inline-flex items-center rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-semibold text-[#0F1B2D] hover:bg-[#F59E0B]">
+            <button type="submit" class="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 shadow-xs">
                 {{ $submitLabel }}
             </button>
         </div>

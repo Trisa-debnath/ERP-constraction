@@ -32,7 +32,7 @@
                     <div class="col-span-12 lg:col-span-8">
                         <div class="bg-white rounded-[16px] border border-[#E2E6EA] p-4 lg:p-6">
                             <h3 class="text-lg font-bold text-[#0D1828] mb-6 flex items-center gap-2">
-                                <span class="w-2 h-6 bg-[#FF6A00] rounded-full"></span>
+                                <span class="w-1.5 h-5 bg-blue-600 rounded-full"></span>
                                 {{ __('Employee Information') }}
                             </h3>
 
@@ -91,7 +91,7 @@
                         {{-- Submit --}}
                         <div class="bg-white rounded-[16px] border border-[#E2E6EA] p-4 lg:p-6 flex flex-col gap-3">
                             <button type="submit"
-                                    class="w-full h-12 bg-[#FF6A00] hover:bg-yellow-400 text-white font-semibold rounded-[100px] transition-all">
+                                    class="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-xs transition-all text-sm">
                                 {{ __('Create Employee') }}
                             </button>
                             <a href="{{ route('admin.admin-employee.index') }}"

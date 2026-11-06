@@ -64,7 +64,7 @@
                 <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Configure the sequence of approvers using roles, named users, or site-specific roles.') }}</p>
             </div>
             <button type="button" data-add-workflow-step
-                class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#FF6A00] inline-flex items-center">
+                class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 hover:border-blue-300 font-medium text-xs inline-flex items-center gap-1.5 inline-flex items-center">
                 {{ __('Add Step') }}
             </button>
         </div>
@@ -87,7 +87,7 @@
                         <div class="col-span-12 md:col-span-4">
                             <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Step Name') }}</label>
                             <input type="text"
-                                class="w-full h-11 md:h-12 px-4 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#4A5568] outline-none focus:border-[#FF6A00] focus:bg-white transition-all duration-200"
+                                class="w-full h-11 md:h-12 px-4 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#4A5568] outline-none focus:border-blue-500 focus:bg-white transition-all duration-200"
                                 name="steps[{{ $index }}][step_name]"
                                 value="{{ $step['step_name'] }}">
                         </div>
@@ -173,7 +173,7 @@
                     <div class="col-span-12 md:col-span-4">
                         <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Step Name') }}</label>
                         <input type="text"
-                            class="w-full h-11 md:h-12 px-4 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#4A5568] outline-none focus:border-[#FF6A00] focus:bg-white transition-all duration-200"
+                            class="w-full h-11 md:h-12 px-4 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#4A5568] outline-none focus:border-blue-500 focus:bg-white transition-all duration-200"
                             name="steps[__INDEX__][step_name]"
                             value="">
                     </div>
@@ -250,7 +250,7 @@
             {{ __('Cancel') }}
         </a>
         <button type="submit"
-            class="h-12 px-7 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all inline-flex items-center">
+            class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm">
             {{ $submitText }}
         </button>
     </div>

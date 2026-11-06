@@ -49,7 +49,7 @@
                 <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Cost Items') }}</h3>
                 <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Capture labor, parts, outsourced work, and other maintenance costs as line items.') }}</p>
             </div>
-            <button type="button" class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#FF6A00]" data-add-cost-row>
+            <button type="button" class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 hover:border-blue-300 font-medium text-xs inline-flex items-center gap-1.5" data-add-cost-row>
                 {{ __('Add Cost Item') }}
             </button>
         </div>
@@ -102,7 +102,7 @@
                         {{ __('Attachment Files') }}
                     </label>
                     <input id="attachment_files" type="file" name="attachment_files[]" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx"
-                        class="@error('attachment_files') border-red-500 @elseif($errors->has('attachment_files.*')) border-red-500 @else border-[#E2E6EA] @enderror w-full rounded-[14px] border bg-white px-4 py-3 text-[15px] text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-[#FF6A00] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#0F1B2D] focus:border-[#FF6A00] focus:outline-none">
+                        class="@error('attachment_files') border-red-500 @elseif($errors->has('attachment_files.*')) border-red-500 @else border-[#E2E6EA] @enderror w-full rounded-[14px] border bg-white px-4 py-3 text-[15px] text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-blue-600 file:hover:bg-blue-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white focus:border-blue-500 focus:outline-none">
                     <x-input-error :messages="$errors->get('attachment_files')" class="mt-1" />
                     <x-input-error :messages="$errors->get('attachment_files.*')" class="mt-1" />
                 </div>
@@ -116,7 +116,7 @@
 
     <div class="flex items-center justify-end gap-3">
         <a href="{{ route('admin.equipment.maintenance.index') }}" class="h-11 px-6 rounded-full border border-[#E2E6EA] text-[#8D9BAD] inline-flex items-center">{{ __('Cancel') }}</a>
-        <button type="submit" class="h-11 px-6 rounded-full bg-[#FF6A00] text-[#0F1B2D] font-semibold inline-flex items-center">{{ $submitLabel }}</button>
+        <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-xs inline-flex items-center text-sm">{{ $submitLabel }}</button>
     </div>
 </form>
 

@@ -26,8 +26,8 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-end gap-3">
-                    <a href="{{ route('admin.labour.attendances.index') }}" class="h-12 px-7 rounded-full border border-[#E2E6EA] text-[#8D9BAD] inline-flex items-center">{{ __('Cancel') }}</a>
-                    <button type="submit" class="h-12 px-7 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white inline-flex items-center">{{ __('Save Attendance') }}</button>
+                    <a href="{{ route('admin.labour.attendances.index') }}" class="h-10 px-5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 inline-flex items-center text-sm font-medium transition">{{ __('Cancel') }}</a>
+                    <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm">{{ __('Save Attendance') }}</button>
                 </div>
             </form>
         @endcan

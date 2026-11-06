@@ -53,14 +53,14 @@
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
     @foreach ($navigationItems as $item)
         <a href="{{ $item['url'] }}"
-            class="rounded-2xl border p-5 transition {{ $item['active'] ? 'border-[#FF6A00] bg-[#FFF7ED] shadow-sm' : 'border-[#E2E6EA] bg-white hover:border-[#FDBA74]' }}">
+            class="rounded-2xl border p-5 transition {{ $item['active'] ? 'border-blue-500 bg-blue-50 shadow-xs' : 'border-slate-200 bg-white hover:border-blue-200' }}">
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <h2 class="text-base font-semibold text-[#0F172A]">{{ $item['title'] }}</h2>
                     <p class="text-sm text-[#8D9BAD] mt-2">{{ $item['description'] }}</p>
                 </div>
                 @if ($item['active'])
-                    <span class="inline-flex rounded-full bg-[#FF6A00] px-3 py-1 text-xs font-semibold text-white">{{ __('Open') }}</span>
+                    <span class="inline-flex rounded-md bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">{{ __('Open') }}</span>
                 @endif
             </div>
         </a>

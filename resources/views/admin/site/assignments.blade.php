@@ -16,7 +16,7 @@
             <div class="flex items-center gap-3 flex-wrap">
                 @can('admin.sites.assignments.store')
                     <button type="button" onclick="toggleModal('create-assignment-modal')"
-                        class="inline-flex items-center gap-2 rounded-full border border-[#FF6A00] bg-[#FFFBEB] px-5 py-2.5 text-sm font-medium text-[#B45309] transition hover:bg-[#FF6A00] hover:text-white">
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition">
                         <i class="fa-solid fa-plus"></i>
                         {{ __('Create Assignment') }}
                     </button>
@@ -59,7 +59,7 @@
                     {{ __('Reset') }}
                 </button>
                 <button type="button" id="site_assignment_apply"
-                    class="inline-flex items-center rounded-full border border-[#FF6A00] bg-[#FFFBEB] px-5 py-2.5 text-sm font-medium text-[#B45309] transition hover:bg-[#FF6A00] hover:text-white">
+                    class="inline-flex items-center rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition">
                     {{ __('Apply Filters') }}
                 </button>
             </div>
@@ -101,7 +101,7 @@
                             {{ __('Cancel') }}
                         </button>
                         <button type="submit"
-                            class="rounded-full border border-[#FF6A00] bg-[#FFFBEB] px-5 py-2.5 text-sm font-medium text-[#B45309] transition hover:bg-[#FF6A00] hover:text-white">
+                            class="rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition">
                             {{ __('Create Assignment') }}
                         </button>
                     </div>

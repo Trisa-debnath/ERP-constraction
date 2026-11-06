@@ -94,7 +94,7 @@
                             <div class="relative inline-flex items-center">
                                 <input type="hidden" name="is_locked" value="0">
                                 <input type="checkbox" name="is_locked" value="1" class="peer sr-only" {{ old('is_locked', $document?->is_locked) ? 'checked' : '' }}>
-                                <span class="h-7 w-12 rounded-full bg-[#CBD5E1] transition peer-checked:bg-[#FF6A00] after:absolute after:left-[2px] after:top-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow-sm after:transition-all peer-checked:after:translate-x-5"></span>
+                                <span class="h-7 w-12 rounded-full bg-[#CBD5E1] transition peer-checked:bg-blue-600 after:absolute after:left-[2px] after:top-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow-sm after:transition-all peer-checked:after:translate-x-5"></span>
                             </div>
                         </label>
                     </div>
@@ -104,7 +104,7 @@
                     <a href="{{ $document ? route('admin.documents.show', $document) : route('admin.documents.index') }}" class="inline-flex items-center rounded-full border border-[#E2E8F0] px-5 py-3 text-sm font-medium text-[#475467] hover:bg-[#F8FAFC]">
                         {{ __('Back') }}
                     </a>
-                    <button type="submit" class="inline-flex items-center rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-semibold text-[#0F1B2D] shadow-[0_16px_35px_rgba(251,191,36,0.28)] transition hover:bg-[#F59E0B]">
+                    <button type="submit" class="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 shadow-xs">
                         {{ $submitLabel }}
                     </button>
                 </div>

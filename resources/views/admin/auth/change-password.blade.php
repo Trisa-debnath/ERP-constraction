@@ -70,7 +70,7 @@
                                 <p class="text-[14px] text-[#8D9BAD] leading-6">{{ __('Use a combination of uppercase and lowercase letters, numbers, and symbols to make it strong.') }}</p>
                             </div>
                             <button type="submit"
-                                class="w-full mt-6 bg-[#FF6A00] hover:bg-[#F59E0B] text-[#0D1828] font-bold h-14 rounded-[12px] transition-all flex items-center justify-center gap-2">
+                                class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold h-11 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 text-sm">
                                 <i class="fa-solid fa-key"></i>
                                 {{ __('Update Password') }}
                             </button>

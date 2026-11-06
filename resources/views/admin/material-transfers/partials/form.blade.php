@@ -19,7 +19,7 @@
             <h2 class="text-lg font-semibold text-[#0f172a]">{{ __('Transfer Items') }}</h2>
             <p class="text-sm text-[#8D9BAD] mt-1">{{ __('List each material once. Requested quantities will be approved, dispatched, and received in later stages.') }}</p>
         </div>
-        <button type="button" data-add-transfer-row class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#F59E0B]">
+        <button type="button" data-add-transfer-row class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 font-medium text-xs inline-flex items-center gap-1.5">
             {{ __('Add Row') }}
         </button>
     </div>
@@ -29,7 +29,7 @@
             <div class="grid grid-cols-12 gap-4 rounded-2xl border border-[#E2E6EA] p-4" data-transfer-item>
                 <div class="col-span-12 md:col-span-5">
                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Material') }}</label>
-                    <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none" name="items[{{ $index }}][material_id]">
+                    <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none" name="items[{{ $index }}][material_id]">
                         <option value="">{{ __('Select Material') }}</option>
                         @foreach ($materials as $materialId => $materialLabel)
                             <option value="{{ $materialId }}" @selected(($item['material_id'] ?? null) == $materialId)>{{ $materialLabel }}</option>
@@ -38,11 +38,11 @@
                 </div>
                 <div class="col-span-12 md:col-span-3">
                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Requested Quantity') }}</label>
-                    <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none" name="items[{{ $index }}][quantity_requested]" value="{{ $item['quantity_requested'] ?? '' }}">
+                    <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none" name="items[{{ $index }}][quantity_requested]" value="{{ $item['quantity_requested'] ?? '' }}">
                 </div>
                 <div class="col-span-12 md:col-span-3">
                     <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Line Notes') }}</label>
-                    <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none" name="items[{{ $index }}][remarks]" value="{{ $item['remarks'] ?? '' }}">
+                    <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none" name="items[{{ $index }}][remarks]" value="{{ $item['remarks'] ?? '' }}">
                 </div>
                 <div class="col-span-12 md:col-span-1 flex items-end justify-end">
                     <button type="button" data-remove-transfer-row class="h-11 px-3 rounded-full border border-[#FECACA] text-[#B91C1C]">
@@ -57,7 +57,7 @@
         <div class="grid grid-cols-12 gap-4 rounded-2xl border border-[#E2E6EA] p-4" data-transfer-item>
             <div class="col-span-12 md:col-span-5">
                 <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Material') }}</label>
-                <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none" data-name="material_id">
+                <select class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none" data-name="material_id">
                     <option value="">{{ __('Select Material') }}</option>
                     @foreach ($materials as $materialId => $materialLabel)
                         <option value="{{ $materialId }}">{{ $materialLabel }}</option>
@@ -66,11 +66,11 @@
             </div>
             <div class="col-span-12 md:col-span-3">
                 <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Requested Quantity') }}</label>
-                <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none" data-name="quantity_requested">
+                <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none" data-name="quantity_requested">
             </div>
             <div class="col-span-12 md:col-span-3">
                 <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em] mb-2">{{ __('Line Notes') }}</label>
-                <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-[#FF6A00] focus:bg-white outline-none" data-name="remarks">
+                <input type="text" class="w-full rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] px-4 py-3 text-[#0F172A] focus:border-blue-500 focus:bg-white outline-none" data-name="remarks">
             </div>
             <div class="col-span-12 md:col-span-1 flex items-end justify-end">
                 <button type="button" data-remove-transfer-row class="h-11 px-3 rounded-full border border-[#FECACA] text-[#B91C1C]">
@@ -87,7 +87,7 @@
     <a href="{{ route('admin.material-transfers.index') }}" class="h-12 px-7 rounded-full border border-[#E2E6EA] text-[#8D9BAD] hover:bg-[#F1F3F5] transition-all inline-flex items-center">
         {{ __('Cancel') }}
     </a>
-    <button type="submit" class="h-12 px-7 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all inline-flex items-center">
+    <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm">
         {{ $transfer->exists ? __('Update Draft') : __('Save Draft') }}
     </button>
 </div>

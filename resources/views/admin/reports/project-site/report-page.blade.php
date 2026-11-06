@@ -70,7 +70,7 @@
             </div>
             <div class="flex items-center justify-end gap-3 mt-4">
                 <a href="{{ route('admin.reports.project-site.index', ['report' => $reportType->value]) }}" class="h-11 px-6 rounded-full border border-[#E2E6EA] text-[#8D9BAD] inline-flex items-center">{{ __('Reset') }}</a>
-                <button type="submit" class="h-11 px-6 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#B45309] inline-flex items-center">{{ __('Apply Filters') }}</button>
+                <button type="submit" class="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs inline-flex items-center justify-center text-xs">{{ __('Apply Filters') }}</button>
             </div>
         </form>
 

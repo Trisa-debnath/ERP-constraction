@@ -82,7 +82,7 @@
                     <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Historical site assignments are preserved in chronological order.') }}</p>
                 </div>
                 @can('admin.employees.update')
-                    <a href="{{ route('admin.employees.assignments.edit', $employee) }}" class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#FF6A00] inline-flex items-center">
+                    <a href="{{ route('admin.employees.assignments.edit', $employee) }}" class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 hover:border-blue-300 font-medium text-xs inline-flex items-center gap-1.5 inline-flex items-center">
                         {{ __('Manage Timeline') }}
                     </a>
                 @endcan

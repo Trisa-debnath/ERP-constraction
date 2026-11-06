@@ -117,7 +117,7 @@
                 <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Detailed Activities') }}</h3>
                 <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Normalize planned versus completed work for charting and reporting.') }}</p>
             </div>
-            <button type="button" class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#FF6A00]" data-add-work-item>
+            <button type="button" class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 hover:border-blue-300 font-medium text-xs inline-flex items-center gap-1.5" data-add-work-item>
                 {{ __('Add Activity') }}
             </button>
         </div>
@@ -162,7 +162,7 @@
                 <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Issue Register') }}</h3>
                 <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Track field issues, impact, and mitigation in normalized rows.') }}</p>
             </div>
-            <button type="button" class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#FF6A00]" data-add-issue-item>
+            <button type="button" class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 hover:border-blue-300 font-medium text-xs inline-flex items-center gap-1.5" data-add-issue-item>
                 {{ __('Add Issue') }}
             </button>
         </div>
@@ -225,7 +225,7 @@
                     name="attachment_files[]"
                     multiple required
                     accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx"
-                    class="@error('attachment_files') border-red-500 @else border-[#E2E6EA] @enderror @error('attachment_files.*') border-red-500 @enderror w-full rounded-[14px] border bg-white px-4 py-3 text-[15px] text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-[#FF6A00] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#0F1B2D] focus:border-[#FF6A00] focus:outline-none"
+                    class="@error('attachment_files') border-red-500 @else border-[#E2E6EA] @enderror @error('attachment_files.*') border-red-500 @enderror w-full rounded-[14px] border bg-white px-4 py-3 text-[15px] text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-blue-600 file:hover:bg-blue-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white focus:border-blue-500 focus:outline-none"
                 >
                 <x-input-error :messages="$errors->get('attachment_files')" class="mt-1" />
                 <x-input-error :messages="$errors->get('attachment_files.*')" class="mt-1" />
@@ -290,7 +290,7 @@
             {{ __('Cancel') }}
         </a>
         <button type="submit"
-            class="h-12 px-7 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all inline-flex items-center">
+            class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm">
             {{ $submitText }}
         </button>
     </div>
@@ -303,7 +303,7 @@
                 return `
                     <div class="col-span-12 md:col-span-4 space-y-2 mb-6">
                         <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">${label}</label>
-                        <input type="${type}" name="${name}" value="${value}" step="${type === 'number' ? '0.01' : ''}" class="w-full h-11 md:h-12 px-4 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#4A5568] focus:border-[#FF6A00] focus:bg-white">
+                        <input type="${type}" name="${name}" value="${value}" step="${type === 'number' ? '0.01' : ''}" class="w-full h-11 md:h-12 px-4 rounded-xl border border-[#E2E6EA] bg-[#F1F3F5] text-[#4A5568] focus:border-blue-500 focus:bg-white">
                     </div>
                 `;
             }
@@ -312,7 +312,7 @@
                 return `
                     <div class="col-span-12 space-y-2 mb-3">
                         <label class="block text-[14px] md:text-base font-medium text-[#8D9BAD] uppercase tracking-[-0.02em]">${label}</label>
-                        <textarea name="${name}" rows="3" class="w-full px-4 py-3 bg-[#F1F3F5] text-[#0D1828] text-[15px] border border-[#E2E6EA] rounded-[14px] focus:outline-none focus:bg-white focus:border-[#FF6A00]">${value}</textarea>
+                        <textarea name="${name}" rows="3" class="w-full px-4 py-3 bg-[#F1F3F5] text-[#0D1828] text-[15px] border border-[#E2E6EA] rounded-[14px] focus:outline-none focus:bg-white focus:border-blue-500">${value}</textarea>
                     </div>
                 `;
             }

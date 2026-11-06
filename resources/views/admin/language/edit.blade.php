@@ -38,7 +38,7 @@
             </div>
 
             <a href="{{ route('admin.language.index') }}"
-                class="bg-[#FF6A00] hover:bg-transparent hover:text-[#FF6A00] text-white font-medium h-10 lg:h-12 px-7 rounded-full border border-[#FF6A00] transition-all duration-300 ease-in-out flex items-center gap-2">
+                class="bg-blue-600 hover:bg-blue-700 text-white font-medium h-9 px-4 rounded-lg shadow-xs transition-all flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-arrow-left"></i>
                 {{ __('Back to List') }}
             </a>
@@ -57,7 +57,7 @@
                         <div class="flex items-center justify-between gap-3 mb-6">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="w-10 h-10 rounded-xl bg-linear-to-br from-[#FF6A00] to-[#F59E0B] flex items-center justify-center shadow-lg shadow-[#FF6A00]/20">
+                                    class="w-10 h-10 rounded-xl bg-linear-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-xs shadow-blue-500/20">
                                     <i class="fa-solid fa-gear text-white text-lg"></i>
                                 </div>
                                 <div>
@@ -74,7 +74,7 @@
                                     {{ __('Cancel') }}
                                 </a>
                                 <button type="submit"
-                                    class="bg-[#FF6A00] hover:bg-[#F59E0B] text-white font-semibold px-8 py-3 rounded-xl shadow-lg shadow-[#FF6A00]/30 hover:shadow-[#FF6A00]/50 transition-all duration-300 ease-in-out flex items-center gap-2 transform hover:scale-[1.02]"
+                                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg shadow-xs text-sm shadow-xs shadow-blue-500/30 hover:shadow-blue-500/50 transition-all duration-300 ease-in-out flex items-center gap-2 transform hover:scale-[1.02]"
                                     aria-label="Update Settings">
                                     <i class="fa-solid fa-save"></i>
                                     {{ __('Update Settings') }}
@@ -96,7 +96,7 @@
                                     <input type="text" name="title" id="title"
                                         value="{{ old('title', $language->title) }}"
                                         placeholder="{{ __('e.g., English') }}"
-                                        class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] text-[#0f172a] font-medium text-base outline-none focus:border-[#FF6A00] focus:bg-white focus:shadow-lg focus:shadow-[#FF6A00]/10 transition-all"
+                                        class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-[#E2E6EA] bg-[#F8FAFC] text-[#0f172a] font-medium text-base outline-none focus:border-blue-500 focus:bg-white focus:shadow-lg focus:shadow-blue-500/10 transition-all"
                                         required>
                                 </div>
                                 <x-input-error :messages="$errors->get('title')" class="mt-2" />
@@ -124,7 +124,7 @@
                                     <input type="radio" name="direction" value="ltr" class="peer sr-only"
                                         {{ old('direction', $language->direction ?? 'ltr') == 'ltr' ? 'checked' : '' }}>
                                     <div
-                                        class="px-6 py-3 rounded-xl border-2 border-[#E2E6EA] bg-white text-[#64748B] font-medium text-base transition-all duration-300 peer-checked:border-[#FF6A00] peer-checked:bg-[#FF6A00] peer-checked:text-white hover:border-[#FF6A00]/50 flex items-center gap-2">
+                                        class="px-6 py-3 rounded-xl border-2 border-[#E2E6EA] bg-white text-[#64748B] font-medium text-base transition-all duration-300 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white hover:border-blue-500/50 flex items-center gap-2">
                                         <i class="fa-solid fa-arrow-right-long"></i>
                                         {{ __('Left to Right (LTR)') }}
                                     </div>
@@ -133,7 +133,7 @@
                                     <input type="radio" name="direction" value="rtl" class="peer sr-only"
                                         {{ old('direction', $language->direction ?? 'ltr') == 'rtl' ? 'checked' : '' }}>
                                     <div
-                                        class="px-6 py-3 rounded-xl border-2 border-[#E2E6EA] bg-white text-[#64748B] font-medium text-base transition-all duration-300 peer-checked:border-[#FF6A00] peer-checked:bg-[#FF6A00] peer-checked:text-white hover:border-[#FF6A00]/50 flex items-center gap-2">
+                                        class="px-6 py-3 rounded-xl border-2 border-[#E2E6EA] bg-white text-[#64748B] font-medium text-base transition-all duration-300 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white hover:border-blue-500/50 flex items-center gap-2">
                                         <i class="fa-solid fa-arrow-left-long"></i>
                                         {{ __('Right to Left (RTL)') }}
                                     </div>
@@ -146,7 +146,7 @@
                         <!-- Default Status -->
                         {{-- <div class="mb-6">
                             <div
-                                class="bg-linear-to-r from-[#F8FAFC] to-white rounded-xl border border-[#E2E6EA] p-4 hover:border-[#FF6A00]/30 transition-all duration-300">
+                                class="bg-linear-to-r from-[#F8FAFC] to-white rounded-xl border border-[#E2E6EA] p-4 hover:border-blue-500/30 transition-all duration-300">
                                 <label class="flex items-center justify-between cursor-pointer">
                                     <div class="flex items-center gap-4">
                                         <div class="w-12 h-12 rounded-xl bg-[#10B981]/10 flex items-center justify-center">
@@ -311,14 +311,14 @@
                                     <div class="w-3 h-3 rounded-full bg-green-500"></div>
                                 </div>
                                 <div class="w-px h-5 bg-[#334155]"></div>
-                                <i class="fa-solid fa-file-code text-[#FF6A00]"></i>
+                                <i class="fa-solid fa-file-code text-blue-600"></i>
                                 <span class="text-white font-mono text-sm">{{ $language->name }}.json</span>
                             </div>
                             <div class="relative group">
                                 <input type="text" id="json-search" placeholder="{{ __('Search keys...') }}"
-                                    class="w-56 lg:w-64 px-4 py-2 pl-10 bg-[#1E293B] border border-[#334155] rounded-xl text-white text-sm placeholder-[#64748B] focus:border-[#FF6A00] focus:outline-none focus:ring-2 focus:ring-[#FF6A00]/20 transition-all">
+                                    class="w-56 lg:w-64 px-4 py-2 pl-10 bg-[#1E293B] border border-[#334155] rounded-xl text-white text-sm placeholder-[#64748B] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all">
                                 <i
-                                    class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B] text-sm group-hover:text-[#FF6A00] transition-colors"></i>
+                                    class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B] text-sm group-hover:text-blue-600 transition-colors"></i>
                             </div>
                         </div>
                         <!-- JSON Content -->
@@ -328,7 +328,7 @@
                                     <div class="json-key-value flex gap-3 py-2 px-3 hover:bg-[#334155]/40 rounded-lg transition-all duration-200 group cursor-pointer"
                                         data-key="{{ $key }}">
                                         <span
-                                            class="text-[#FF6A00] whitespace-nowrap min-w-30">"{{ $key }}":</span>
+                                            class="text-blue-600 whitespace-nowrap min-w-30">"{{ $key }}":</span>
                                         <span class="text-green-400 truncate group-hover:text-green-300 transition-colors"
                                             title="{{ is_string($value) ? $value : json_encode($value) }}">
                                             "{{ is_string($value) ? $value : json_encode($value) }}"
@@ -414,7 +414,7 @@
                 let visibleCount = 0;
 
                 items.forEach(item => {
-                    // Target the key span (the one with text-[#FF6A00])
+                    // Target the key span (the one with text-blue-600)
                     const keySpan = item.querySelector('span:first-child');
 
                     // Store original text to prevent losing quotes/formatting on repeat searches
@@ -433,7 +433,7 @@
                             // Highlight logic: wraps match in a span with amber glow to match your theme
                             const regex = new RegExp(`(${searchTerm})`, 'gi');
                             const highlighted = originalText.replace(regex,
-                                `<span class="bg-[#FF6A00]/30 text-white ring-1 ring-[#FF6A00]/50 rounded-sm">$1</span>`
+                                `<span class="bg-blue-500/30 text-white ring-1 ring-blue-500/50 rounded-sm">$1</span>`
                             );
                             keySpan.innerHTML = highlighted;
                         } else {

@@ -14,7 +14,7 @@
                 <p class="text-[#8D9BAD] mt-1">{{ $record->attendance_date?->format('d M Y') }} · {{ $record->site?->site_name }}</p>
             </div>
             @can('admin.attendance.records.update')
-                <a href="{{ route('admin.attendance.records.edit', $record) }}" class="h-12 px-7 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all inline-flex items-center">
+                <a href="{{ route('admin.attendance.records.edit', $record) }}" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm">
                     {{ __('Correct Record') }}
                 </a>
             @endcan

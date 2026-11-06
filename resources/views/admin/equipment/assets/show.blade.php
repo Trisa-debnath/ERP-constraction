@@ -165,7 +165,7 @@
 
                             <div class="mt-5 flex flex-wrap gap-3">
                                 @can('admin.equipment.assets.update')
-                                    <a href="{{ route('admin.equipment.assets.edit', $equipment) }}" class="inline-flex min-h-[44px] items-center rounded-full bg-[#FF6A00] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#EA580C]">
+                                    <a href="{{ route('admin.equipment.assets.edit', $equipment) }}" class="inline-flex min-h-[40px] items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 shadow-xs">
                                         {{ __('Edit Register') }}
                                     </a>
                                 @endcan
@@ -279,7 +279,7 @@
                     </div>
                     <div class="flex items-center gap-3 flex-wrap">
                         @can('admin.equipment.meter-readings.store')
-                            <a href="{{ route('admin.equipment.meter-readings.create', ['equipment_id' => $equipment->id]) }}" class="inline-flex rounded-full bg-[#FF6A00] px-4 py-2 text-sm font-semibold text-white">{{ __('Create') }}</a>
+                            <a href="{{ route('admin.equipment.meter-readings.create', ['equipment_id' => $equipment->id]) }}" class="inline-flex rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs">{{ __('Create') }}</a>
                         @endcan
                         @can('admin.equipment.meter-readings.index')
                             <a href="{{ route('admin.equipment.meter-readings.index', ['filter_equipment' => $equipment->id]) }}" class="inline-flex rounded-full border border-[#CBD5E1] px-4 py-2 text-sm font-semibold text-[#334155]">{{ __('List') }}</a>
@@ -348,7 +348,7 @@
 
                 <div class="mt-6 flex flex-wrap gap-3">
                     @can('admin.equipment.maintenance-plans.store')
-                        <a href="{{ route('admin.equipment.maintenance-plans.create', ['equipment_id' => $equipment->id]) }}" class="inline-flex rounded-full bg-[#FF6A00] px-5 py-3 text-sm font-semibold text-white">{{ __('Create Maintenance Plan') }}</a>
+                        <a href="{{ route('admin.equipment.maintenance-plans.create', ['equipment_id' => $equipment->id]) }}" class="inline-flex rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs">{{ __('Create Maintenance Plan') }}</a>
                     @endcan
                     @can('admin.equipment.maintenance-plans.index')
                         <a href="{{ route('admin.equipment.maintenance-plans.index', ['filter_equipment' => $equipment->id]) }}" class="inline-flex rounded-full border border-[#CBD5E1] px-5 py-3 text-sm font-semibold text-[#475467]">{{ __('Open Plans List') }}</a>

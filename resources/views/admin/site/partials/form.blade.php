@@ -58,7 +58,7 @@
                         <input type="hidden" name="is_active" value="0">
                         <input type="checkbox" name="is_active" value="1" class="peer sr-only"
                             {{ old('is_active', $site->is_active ?? true) ? 'checked' : '' }}>
-                        <span class="h-7 w-12 rounded-full bg-[#CBD5E1] transition peer-checked:bg-[#FF6A00] after:absolute after:left-[2px] after:top-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow-sm after:transition-all peer-checked:after:translate-x-5"></span>
+                        <span class="h-7 w-12 rounded-full bg-[#CBD5E1] transition peer-checked:bg-blue-600 after:absolute after:left-[2px] after:top-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow-sm after:transition-all peer-checked:after:translate-x-5"></span>
                     </div>
                 </label>
                 <x-input-error :messages="$errors->get('is_active')" class="mt-1" />
@@ -137,7 +137,7 @@
     <div class="bg-white rounded-2xl border border-[#E2E6EA] p-6">
         <div class="flex items-center justify-between gap-3 mb-4">
             <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Site Stores') }}</h3>
-            <button type="button" class="h-10 px-4 rounded-full border border-[#FF6A00] text-[#FF6A00]" data-add-store-row>
+            <button type="button" class="h-8.5 px-3.5 rounded-lg border border-blue-200 bg-blue-50/50 text-blue-600 hover:bg-blue-50 hover:border-blue-300 font-medium text-xs inline-flex items-center gap-1.5" data-add-store-row>
                 {{ __('Add Store') }}
             </button>
         </div>
@@ -198,7 +198,7 @@
             {{ __('Cancel') }}
         </a>
         <button type="submit"
-            class="h-12 px-7 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all inline-flex items-center">
+            class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm">
             {{ $submitText }}
         </button>
     </div>

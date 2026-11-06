@@ -22,7 +22,7 @@
                     <a href="{{ route('admin.purchasing.reorders.index') }}" class="h-12 px-7 rounded-full border border-[#E2E6EA] text-[#8D9BAD] inline-flex items-center">
                         {{ __('Cancel') }}
                     </a>
-                    <button type="submit" class="h-12 px-7 rounded-full bg-[#FF6A00] text-white inline-flex items-center">
+                    <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs inline-flex items-center text-sm">
                         {{ __('Save Draft') }}
                     </button>
                 </div>

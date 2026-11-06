@@ -16,7 +16,7 @@
         <form method="GET" class="grid grid-cols-12 gap-4 bg-white rounded-2xl border border-[#E2E6EA] p-5">
             <x-form.select2 name="purchase_request_id" :label="__('Approved Reorder Request')" :options="['' => __('Select request')] + $approvedRequests" :selected="request('purchase_request_id')" col="col-span-12 md:col-span-8" />
             <div class="col-span-12 md:col-span-4 flex items-end justify-end">
-                <button type="submit" class="h-11 px-5 rounded-full bg-[#FF6A00] text-white inline-flex items-center">{{ __('Load Request') }}</button>
+                <button type="submit" class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs inline-flex items-center text-sm">{{ __('Load Request') }}</button>
             </div>
         </form>
 

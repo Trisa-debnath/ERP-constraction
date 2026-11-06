@@ -20,7 +20,7 @@
                     placeholder="{{ __('Enter your email') }}" col="col-span-12" />
 
                 <button
-                    class="bg-[#FF6A00] hover:bg-transparent hover:text-[#FF6A00] text-white font-medium h-12 px-7 rounded-full border border-[#FF6A00] transition-all duration-300 ease-in-out w-full flex items-center justify-center gap-2">
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-medium h-11 px-6 rounded-xl shadow-xs transition-all w-full flex items-center justify-center gap-2">
                     {{ __('Send Reset Link') }}
                 </button>
             </form>

@@ -7,7 +7,7 @@
     </div>
 
     @can('admin.reports.exports.store')
-        <form method="POST" action="{{ route('admin.reports.exports.store') }}" class="rounded-2xl border border-dashed border-[#FF6A00] bg-[#FFFDF7] p-5">
+        <form method="POST" action="{{ route('admin.reports.exports.store') }}" class="rounded-2xl border border-dashed border-blue-300 bg-blue-50/20 p-5">
             @csrf
             <input type="hidden" name="report_type" value="{{ $reportType }}">
             @foreach ($filters as $key => $value)
@@ -19,7 +19,7 @@
                 <p class="text-sm text-[#8D9BAD]">{{ __('Exports expire after 7 days and downloads are access-controlled.') }}</p>
                 <div class="flex items-center gap-3 flex-wrap">
                     @foreach (\App\Enums\ReportExportFormat::options() as $value => $label)
-                        <button type="submit" name="format" value="{{ $value }}" class="h-11 px-5 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#B45309] inline-flex items-center">
+                        <button type="submit" name="format" value="{{ $value }}" class="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs inline-flex items-center justify-center text-xs">
                             {{ __('Export :label', ['label' => $label]) }}
                         </button>
                     @endforeach

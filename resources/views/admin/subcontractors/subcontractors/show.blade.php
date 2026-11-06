@@ -15,7 +15,7 @@
             </div>
             @can('admin.subcontractors.subcontractors.update')
                 <a href="{{ route('admin.subcontractors.subcontractors.edit', $subcontractor) }}"
-                    class="h-11 px-6 rounded-full border border-[#FF6A00] bg-[#FFFBEB] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white transition-all inline-flex items-center">
+                    class="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs transition-all inline-flex items-center justify-center gap-2 text-sm">
                     {{ __('Edit') }}
                 </a>
             @endcan
@@ -39,7 +39,7 @@
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-bold text-[#0f172a]">{{ __('Contracts') }}</h2>
                 @can('admin.subcontractors.contracts.store')
-                    <a href="{{ route('admin.subcontractors.contracts.create') }}" class="text-[#FF6A00] font-medium">{{ __('+ Add Contract') }}</a>
+                    <a href="{{ route('admin.subcontractors.contracts.create') }}" class="text-blue-600 font-medium">{{ __('+ Add Contract') }}</a>
                 @endcan
             </div>
             <div class="overflow-x-auto">

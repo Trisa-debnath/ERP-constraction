@@ -57,9 +57,9 @@
             </div>
         </div>
 
-        <div class="dashboard-table-shell dashbord-table bg-white rounded-2xl border border-[#E2E6EA] overflow-hidden">
+        <div class="dashboard-table-shell dashbord-table bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="overflow-x-auto">
-                {{ $dataTable->table(['class' => 'w-full min-w-[1220px]', 'id' => 'InventoryStocksTable']) }}
+                {{ $dataTable->table(['class' => 'w-full min-w-[960px]', 'id' => 'InventoryStocksTable']) }}
             </div>
         </div>
     </div>

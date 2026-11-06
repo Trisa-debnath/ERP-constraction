@@ -92,7 +92,7 @@
                                 <span>{{ number_format($progressValue, 2) }}%</span>
                             </div>
                             <div class="h-3 overflow-hidden rounded-full bg-white/15">
-                                <div class="h-full rounded-full bg-gradient-to-r from-[#FFB36C] via-[#FF8A1F] to-[#FF6A00]" style="width: {{ $progressValue }}%"></div>
+                                <div class="h-full rounded-full bg-gradient-to-r from-blue-400 to-blue-600" style="width: {{ $progressValue }}%"></div>
                             </div>
                         </div>
 
@@ -122,7 +122,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="flex flex-wrap gap-3">
                         @if ($actionPermissions['edit'] && auth()->user()->can('admin.progress-reports.update'))
-                            <a href="{{ route('admin.progress-reports.edit', $report) }}" class="inline-flex items-center rounded-full border border-[#D5DEE8] bg-white px-4 py-2.5 text-sm font-semibold text-[#243B53] transition hover:border-[#FF6A00] hover:text-[#FF6A00]">
+                            <a href="{{ route('admin.progress-reports.edit', $report) }}" class="inline-flex items-center rounded-full border border-[#D5DEE8] bg-white px-4 py-2.5 text-sm font-semibold text-[#243B53] transition hover:border-blue-500 hover:text-blue-600">
                                 {{ $report->status->value === 'returned' ? __('Edit Returned Report') : __('Edit Draft') }}
                             </a>
                         @endif
@@ -145,7 +145,7 @@
                                 <input type="hidden" name="report_date" value="{{ $report->report_date?->format('Y-m-d') }}">
                                 <input type="hidden" name="period_start" value="{{ $report->period_start?->format('Y-m-d') }}">
                                 <input type="hidden" name="period_end" value="{{ $report->period_end?->format('Y-m-d') }}">
-                                <button type="submit" class="inline-flex items-center rounded-full border border-[#FFD8BF] bg-[#FFF4EC] px-4 py-2.5 text-sm font-semibold text-[#C05621] transition hover:border-[#FF6A00] hover:text-[#FF6A00]">
+                                <button type="submit" class="inline-flex items-center rounded-full border border-[#FFD8BF] bg-[#FFF4EC] px-4 py-2.5 text-sm font-semibold text-[#C05621] transition hover:border-blue-500 hover:text-blue-600">
                                     {{ __('Create Revision') }}
                                 </button>
                             </form>
@@ -154,19 +154,19 @@
 
                     <div class="flex flex-wrap gap-3">
                         @if ($actionPermissions['print'])
-                            <a href="{{ route('admin.progress-reports.show', [$report, 'format' => 'print']) }}" target="_blank" class="inline-flex items-center rounded-full border border-[#D5DEE8] px-4 py-2.5 text-sm font-semibold text-[#243B53] transition hover:border-[#FF6A00] hover:text-[#FF6A00]">
+                            <a href="{{ route('admin.progress-reports.show', [$report, 'format' => 'print']) }}" target="_blank" class="inline-flex items-center rounded-full border border-[#D5DEE8] px-4 py-2.5 text-sm font-semibold text-[#243B53] transition hover:border-blue-500 hover:text-blue-600">
                                 {{ __('Print') }}
                             </a>
                         @endif
 
                         @if ($actionPermissions['download_pdf'])
-                            <a href="{{ route('admin.progress-reports.show', [$report, 'format' => 'pdf']) }}" class="inline-flex items-center rounded-full border border-[#D5DEE8] px-4 py-2.5 text-sm font-semibold text-[#243B53] transition hover:border-[#FF6A00] hover:text-[#FF6A00]">
+                            <a href="{{ route('admin.progress-reports.show', [$report, 'format' => 'pdf']) }}" class="inline-flex items-center rounded-full border border-[#D5DEE8] px-4 py-2.5 text-sm font-semibold text-[#243B53] transition hover:border-blue-500 hover:text-blue-600">
                                 {{ __('Download PDF') }}
                             </a>
                         @endif
 
                         @if ($actionPermissions['view_history'])
-                            <a href="#workflow-history" class="inline-flex items-center rounded-full border border-[#D5DEE8] px-4 py-2.5 text-sm font-semibold text-[#243B53] transition hover:border-[#FF6A00] hover:text-[#FF6A00]">
+                            <a href="#workflow-history" class="inline-flex items-center rounded-full border border-[#D5DEE8] px-4 py-2.5 text-sm font-semibold text-[#243B53] transition hover:border-blue-500 hover:text-blue-600">
                                 {{ __('View History') }}
                             </a>
                         @endif
@@ -245,7 +245,7 @@
                                         </div>
                                         <div class="rounded-2xl bg-[#FFF4EC] px-3 py-2 text-right">
                                             <p class="text-[11px] uppercase tracking-[0.14em] text-[#C05621]">{{ __('Progress') }}</p>
-                                            <p class="mt-1 text-base font-bold text-[#FF6A00]">{{ number_format((float) ($item->completion_percentage ?? 0), 2) }}%</p>
+                                            <p class="mt-1 text-base font-bold text-blue-600">{{ number_format((float) ($item->completion_percentage ?? 0), 2) }}%</p>
                                         </div>
                                     </div>
 
@@ -369,7 +369,7 @@
                                 <form method="POST" action="{{ route('admin.progress-reports.submit', $report) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="w-full rounded-full bg-[#FF6A00] px-4 py-3 text-sm font-semibold text-[#0F1B2D] shadow-[0_10px_24px_rgba(255,106,0,0.22)]">
+                                    <button type="submit" class="w-full rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs">
                                         {{ $report->status->value === 'returned' ? __('Resubmit Report') : __('Submit Report') }}
                                     </button>
                                 </form>
@@ -425,7 +425,7 @@
                     <div class="mt-5 space-y-4" id="workflow-history">
                         @forelse ($report->statusHistories as $history)
                             <div class="relative rounded-[22px] border border-[#E8EEF5] bg-[#FBFCFE] p-4 pl-5">
-                                <div class="absolute left-0 top-5 h-10 w-1 rounded-full bg-gradient-to-b from-[#FF6A00] to-[#FFD2B0]"></div>
+                                <div class="absolute left-0 top-5 h-10 w-1 rounded-full bg-gradient-to-b from-blue-600 to-blue-200"></div>
                                 <p class="text-sm font-semibold text-[#0F1B2D]">{{ str($history->action)->replace('-', ' ')->title() }}</p>
                                 <p class="mt-1 text-xs text-[#8D9BAD]">{{ $history->acted_at?->format('d M Y, h:i A') }} · {{ $history->actor?->name ?? __('System') }}</p>
                                 <p class="mt-2 text-sm text-[#4A5D73]">

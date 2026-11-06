@@ -37,7 +37,7 @@
                                 {{ __('Password') }} <span class="text-red-500">*</span>
                             </label>
                             <a href="{{ route('admin.auth.forget.password.request') }}"
-                                class="text-base font-normal text-[#FF6A00] transition duration-200 hover:underline">
+                                class="text-base font-normal text-blue-600 transition duration-200 hover:underline">
                                 {{ __('Forgot password?') }}
                             </a>
                         </div>
@@ -55,7 +55,7 @@
 
                     <div class="login-btn">
                         <button
-                            class="bg-[#FF6A00] hover:bg-transparent hover:text-[#FF6A00] text-white font-medium h-10 lg:h-12 px-7 rounded-full border border-[#FF6A00] transition-all duration-300 ease-in-out w-full flex items-center gap-2 items-center justify-center">
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-medium h-11 px-6 rounded-xl shadow-xs transition-all w-full flex items-center justify-center gap-2">
                             {{ __('Log In') }}
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>

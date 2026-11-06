@@ -24,7 +24,7 @@
                         <form action="{{ route('admin.approvals.requests.submit', $approvalRequest) }}" method="POST">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="h-11 px-5 rounded-full bg-[#FF6A00] text-white">{{ __('Submit') }}</button>
+                            <button type="submit" class="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-xs">{{ __('Submit') }}</button>
                         </form>
                     @endif
                 @endif

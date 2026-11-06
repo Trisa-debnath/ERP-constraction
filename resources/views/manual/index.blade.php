@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex">
     <title>CapitalIcon Construction ERP — ব্যবহার নির্দেশিকা (বাংলা)</title>
     <style>
-        :root { --ink:#0F172A; --muted:#64748B; --line:#E2E6EA; --brand:#FF6A00; --bg:#F6F8FB; --card:#fff; --ok:#059669; --blue:#0EA5E9; }
+        :root { --ink:#0F172A; --muted:#64748B; --line:#E2E6EA; --brand:#2563EB; --bg:#F6F8FB; --card:#fff; --ok:#059669; --blue:#0EA5E9; }
         * { box-sizing:border-box; }
         body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans Bengali","Hind Siliguri",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.75; }
         .layout { max-width:1180px; margin:0 auto; display:flex; gap:28px; padding:24px 20px 80px; align-items:flex-start; }

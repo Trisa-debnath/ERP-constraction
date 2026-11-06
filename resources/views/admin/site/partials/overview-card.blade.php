@@ -61,7 +61,7 @@
                 {{ __('View Details') }}
             </a>
             <a href="{{ route('admin.sites.assignments', ['user' => '', 'project' => $site->project_id, 'search' => $site->site_code, 'archived' => $site->archived_at ? 'yes' : 'no']) }}"
-                class="inline-flex items-center rounded-full border border-[#FF6A00] bg-[#FFFBEB] px-4 py-2 text-sm font-medium text-[#B45309] transition hover:bg-[#FF6A00] hover:text-white">
+                class="inline-flex items-center rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition">
                 {{ __('Open Assignments') }}
             </a>
         </div>

@@ -13,7 +13,7 @@
     <div class="rounded-[28px] border border-[#E2E6EA] bg-white p-6 lg:p-8">
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-[#FFF7E8] px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#B45309]">
+                <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700">
                     <i class="fa-solid fa-photo-film"></i>
                     <span>{{ __('Centralized File Store') }}</span>
                 </div>
@@ -28,7 +28,7 @@
                 @can('admin.media-library.store')
                 <button
                     onclick="document.getElementById('upload-panel').classList.toggle('hidden')"
-                    class="inline-flex items-center gap-2 rounded-full bg-[#FF6A00] px-5 py-2.5 text-sm font-semibold text-[#0F1B2D] shadow-sm hover:bg-[#F59E0B] transition">
+                    class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 transition">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     {{ __('Upload File') }}
                 </button>
@@ -39,7 +39,7 @@
 
     {{-- Upload Panel (collapsible) --}}
     @can('admin.media-library.store')
-    <div id="upload-panel" class="hidden rounded-[20px] border border-dashed border-[#FF6A00] bg-[#FFFDF7] p-6">
+    <div id="upload-panel" class="hidden rounded-[20px] border border-dashed border-blue-300 bg-blue-50/20 p-6">
         <h2 class="text-base font-bold text-[#0F1B2D] mb-4">{{ __('Upload New File') }}</h2>
         <form action="{{ route('admin.media-library.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
@@ -47,7 +47,7 @@
                 <div class="col-span-12 md:col-span-6">
                     <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Files') }} <span class="text-red-500">*</span></label>
                     <input type="file" name="files[]" multiple required accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx"
-                        class="w-full rounded-[14px] border border-[#E2E6EA] bg-white px-4 py-3 text-sm text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-[#FF6A00] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#0F1B2D] focus:border-[#FF6A00] focus:outline-none @error('files') border-red-500 @enderror @error('files.*') border-red-500 @enderror">
+                        class="w-full rounded-[14px] border border-[#E2E6EA] bg-white px-4 py-3 text-sm text-[#0D1828] file:mr-4 file:rounded-full file:border-0 file:bg-blue-600 file:hover:bg-blue-700 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white rounded-lg focus:border-blue-500 focus:outline-none @error('files') border-red-500 @enderror @error('files.*') border-red-500 @enderror">
                     <x-input-error :messages="$errors->get('files')" class="mt-1"/>
                     <x-input-error :messages="$errors->get('files.*')" class="mt-1"/>
                     <p class="text-xs text-[#8D9BAD] mt-1">{{ __('JPG, PNG, PDF, DOC, XLS — max 10 MB each') }}</p>
@@ -55,7 +55,7 @@
 
                 <div class="col-span-12 md:col-span-6">
                     <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Site') }} <span class="text-red-500">*</span></label>
-                    <select name="site_id" required class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-[#FF6A00] focus:outline-none @error('site_id') border-red-500 @enderror">
+                    <select name="site_id" required class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-blue-500 focus:outline-none @error('site_id') border-red-500 @enderror">
                         <option value="">{{ __('Select site') }}</option>
                         @foreach ($sites as $site)
                             <option value="{{ $site->id }}" {{ old('site_id') == $site->id ? 'selected' : '' }}>{{ $site->site_name }}</option>
@@ -66,7 +66,7 @@
 
                 <div class="col-span-12 md:col-span-4">
                     <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Folder') }}</label>
-                    <select name="folder_id" class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-[#FF6A00] focus:outline-none">
+                    <select name="folder_id" class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-blue-500 focus:outline-none">
                         <option value="">{{ __('No folder') }}</option>
                         @foreach ($folders as $folder)
                             <optgroup label="{{ $folder->name }}">
@@ -86,7 +86,7 @@
 
                 <div class="col-span-12 md:col-span-4">
                     <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Category') }} <span class="text-red-500">*</span></label>
-                    <select name="category_id" required class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-[#FF6A00] focus:outline-none @error('category_id') border-red-500 @enderror">
+                    <select name="category_id" required class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-blue-500 focus:outline-none @error('category_id') border-red-500 @enderror">
                         <option value="">{{ __('Select category') }}</option>
                         @foreach ($categories as $cat)
                             <option value="{{ $cat->id }}" {{ (string) old('category_id') === (string) $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
@@ -99,7 +99,7 @@
                     <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Purpose') }} <span class="text-red-500">*</span></label>
                     <input type="text" name="purpose" value="{{ old('purpose') }}" required maxlength="120"
                         placeholder="{{ __('e.g. Site handover, invoice scan') }}"
-                        class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-[#FF6A00] focus:outline-none @error('purpose') border-red-500 @enderror">
+                        class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-blue-500 focus:outline-none @error('purpose') border-red-500 @enderror">
                     <x-input-error :messages="$errors->get('purpose')" class="mt-1"/>
                 </div>
 
@@ -107,7 +107,7 @@
                     <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Notes') }}</label>
                     <input type="text" name="notes" value="{{ old('notes') }}" maxlength="500"
                         placeholder="{{ __('Optional internal notes') }}"
-                        class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-[#FF6A00] focus:outline-none">
+                        class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-blue-500 focus:outline-none">
                 </div>
             </div>
             <div class="mt-4 flex items-center justify-end gap-3">
@@ -116,7 +116,7 @@
                     {{ __('Cancel') }}
                 </button>
                 <button type="submit"
-                    class="inline-flex items-center gap-2 rounded-full bg-[#FF6A00] px-5 py-2.5 text-sm font-semibold text-[#0F1B2D] shadow-sm hover:bg-[#F59E0B] transition">
+                    class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 transition">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     {{ __('Upload') }}
                 </button>
@@ -133,15 +133,15 @@
             {{-- Folder Tree --}}
             <div class="rounded-[20px] border border-[#E2E6EA] bg-white overflow-hidden">
                 <div class="flex items-center justify-between px-5 py-4 border-b border-[#F1F5F9]">
-                    <h3 class="text-sm font-bold text-[#0F1B2D]"><i class="fa-solid fa-folder-tree mr-2 text-[#FF6A00]"></i>{{ __('Folders') }}</h3>
+                    <h3 class="text-sm font-bold text-[#0F1B2D]"><i class="fa-solid fa-folder-tree mr-2 text-blue-600"></i>{{ __('Folders') }}</h3>
                     @can('admin.media-library.folders.store')
                 <button onclick="document.getElementById('add-folder-modal').classList.remove('hidden')"
-                        class="text-xs text-[#FF6A00] hover:underline font-semibold">+ {{ __('New') }}</button>
+                        class="text-xs text-blue-600 hover:underline font-semibold">+ {{ __('New') }}</button>
                 @endcan
                 </div>
                 <div class="p-3 space-y-1">
                     <a href="{{ route('admin.media-library.index', array_filter(['site' => $filters['site'], 'category' => $filters['category'], 'search' => $filters['search']])) }}"
-                        class="flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm font-medium transition {{ !$filters['folder'] ? 'bg-[#FFF7E8] text-[#B45309]' : 'text-[#475467] hover:bg-[#F8FAFC]' }}">
+                        class="flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm font-medium transition {{ !$filters['folder'] ? 'bg-blue-50 text-blue-700' : 'text-[#475467] hover:bg-[#F8FAFC]' }}">
                         <i class="fa-solid fa-layer-group text-xs"></i> {{ __('All Files') }}
                     </a>
                     @foreach ($folders as $folder)
@@ -151,7 +151,7 @@
                             $childActive = $hasChildren && $children->contains(fn ($c) => (string) $filters['folder'] === (string) $c->id);
                         @endphp
                         <div>
-                            <div class="flex items-center justify-between rounded-[10px] px-1 py-0.5 text-sm font-medium transition {{ (string)$filters['folder'] === (string)$folder->id ? 'bg-[#FFF7E8] text-[#B45309]' : 'text-[#475467] hover:bg-[#F8FAFC]' }}">
+                            <div class="flex items-center justify-between rounded-[10px] px-1 py-0.5 text-sm font-medium transition {{ (string)$filters['folder'] === (string)$folder->id ? 'bg-blue-50 text-blue-700' : 'text-[#475467] hover:bg-[#F8FAFC]' }}">
                                 @if ($hasChildren)
                                     <button type="button"
                                         onclick="document.getElementById('folder-children-{{ $folder->id }}').classList.toggle('hidden'); this.querySelector('i').classList.toggle('rotate-90')"
@@ -181,7 +181,7 @@
                                 <div id="folder-children-{{ $folder->id }}" class="{{ $childActive ? '' : 'hidden' }}">
                                     @foreach ($children as $child)
                                         <a href="{{ route('admin.media-library.index', array_filter(['folder' => $child->id, 'site' => $filters['site'], 'category' => $filters['category'], 'search' => $filters['search']])) }}"
-                                            class="flex items-center justify-between rounded-[10px] pl-9 pr-3 py-1.5 text-xs font-medium transition {{ (string)$filters['folder'] === (string)$child->id ? 'bg-[#FFF7E8] text-[#B45309]' : 'text-[#8D9BAD] hover:bg-[#F8FAFC]' }}">
+                                            class="flex items-center justify-between rounded-[10px] pl-9 pr-3 py-1.5 text-xs font-medium transition {{ (string)$filters['folder'] === (string)$child->id ? 'bg-blue-50 text-blue-700' : 'text-[#8D9BAD] hover:bg-[#F8FAFC]' }}">
                                             <span class="flex items-center gap-2 min-w-0">
                                                 <i class="fa-regular fa-folder text-[10px] {{ $child->system ? 'text-[#F59E0B]' : 'text-[#94A3B8]' }}"></i>
                                                 <span class="truncate">{{ $child->name }}</span>
@@ -206,17 +206,17 @@
             {{-- Categories --}}
             <div class="rounded-[20px] border border-[#E2E6EA] bg-white overflow-hidden">
                 <div class="flex items-center justify-between px-5 py-4 border-b border-[#F1F5F9]">
-                    <h3 class="text-sm font-bold text-[#0F1B2D]"><i class="fa-solid fa-tags mr-2 text-[#FF6A00]"></i>{{ __('Categories') }}</h3>
+                    <h3 class="text-sm font-bold text-[#0F1B2D]"><i class="fa-solid fa-tags mr-2 text-blue-600"></i>{{ __('Categories') }}</h3>
                     @can('admin.media-library.categories.store')
                     <button onclick="document.getElementById('add-category-modal').classList.remove('hidden')"
-                        class="text-xs text-[#FF6A00] hover:underline font-semibold">+ {{ __('New') }}</button>
+                        class="text-xs text-blue-600 hover:underline font-semibold">+ {{ __('New') }}</button>
                     @endcan
                 </div>
                 <div class="p-3 space-y-1">
                     @foreach ($categories as $cat)
                         <div class="flex items-center justify-between rounded-[10px] px-3 py-2 group hover:bg-[#F8FAFC]">
                             <a href="{{ route('admin.media-library.index', array_filter(['category' => $cat->id, 'site' => $filters['site'], 'folder' => $filters['folder'], 'search' => $filters['search']])) }}"
-                                class="text-sm font-medium {{ (string) $filters['category'] === (string) $cat->id ? 'text-[#B45309]' : 'text-[#475467]' }} flex-1 min-w-0 truncate">
+                                class="text-sm font-medium {{ (string) $filters['category'] === (string) $cat->id ? 'text-blue-700' : 'text-[#475467]' }} flex-1 min-w-0 truncate">
                                 {{ $cat->name }}
                                 @if ($cat->system)
                                     <span class="ml-1 text-[10px] text-[#94A3B8]">{{ __('system') }}</span>
@@ -247,7 +247,7 @@
                 <div class="grid grid-cols-12 gap-4">
                     <div class="col-span-12 md:col-span-4">
                         <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Site') }}</label>
-                        <select name="site" class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-[#FF6A00] focus:outline-none">
+                        <select name="site" class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-blue-500 focus:outline-none">
                             <option value="">{{ __('All Sites') }}</option>
                             @foreach ($sites as $site)
                                 <option value="{{ $site->id }}" {{ (string) $filters['site'] === (string) $site->id ? 'selected' : '' }}>
@@ -259,7 +259,7 @@
 
                     <div class="col-span-12 md:col-span-3">
                         <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Category') }}</label>
-                        <select name="category" class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-[#FF6A00] focus:outline-none">
+                        <select name="category" class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-blue-500 focus:outline-none">
                             <option value="">{{ __('All Categories') }}</option>
                             @foreach ($categories as $cat)
                                 <option value="{{ $cat->id }}" {{ (string) $filters['category'] === (string) $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
@@ -271,11 +271,11 @@
                         <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Search') }}</label>
                         <input type="text" name="search" value="{{ $filters['search'] }}"
                             placeholder="{{ __('File name or purpose…') }}"
-                            class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-[#FF6A00] focus:outline-none">
+                            class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm text-[#0D1828] focus:border-blue-500 focus:outline-none">
                     </div>
 
                     <div class="col-span-12 md:col-span-1 flex items-end">
-                        <button type="submit" class="w-full inline-flex items-center justify-center rounded-[12px] bg-[#FF6A00] px-4 py-2.5 text-sm font-semibold text-[#0F1B2D] hover:bg-[#F59E0B] transition">
+                        <button type="submit" class="w-full inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 shadow-xs transition">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
                     </div>
@@ -283,7 +283,7 @@
 
                 @if ($filters['site'] || $filters['category'] || $filters['search'])
                     <div class="mt-3">
-                        <a href="{{ route('admin.media-library.index', $filters['folder'] ? ['folder' => $filters['folder']] : []) }}" class="text-xs text-[#8D9BAD] hover:text-[#FF6A00] underline">
+                        <a href="{{ route('admin.media-library.index', $filters['folder'] ? ['folder' => $filters['folder']] : []) }}" class="text-xs text-[#8D9BAD] hover:text-blue-600 underline">
                             {{ __('Clear filters') }}
                         </a>
                     </div>
@@ -313,11 +313,11 @@
             <div>
                 <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Folder Name') }} <span class="text-red-500">*</span></label>
                 <input type="text" name="name" required maxlength="220" placeholder="{{ __('e.g. Contracts') }}"
-                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none">
+                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
             </div>
             <div>
                 <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Parent Folder') }}</label>
-                <select name="parent_id" class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none">
+                <select name="parent_id" class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                     <option value="">{{ __('No parent (top level)') }}</option>
                     @foreach ($folders as $folder)
                         <option value="{{ $folder->id }}">{{ $folder->name }}</option>
@@ -327,14 +327,14 @@
             <div>
                 <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Description') }}</label>
                 <textarea name="description" rows="2" maxlength="500"
-                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none"></textarea>
+                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none"></textarea>
             </div>
             <div class="flex items-center justify-end gap-3 pt-2">
                 <button type="button" onclick="document.getElementById('add-folder-modal').classList.add('hidden')"
                     class="rounded-full border border-[#E2E6EA] px-5 py-2 text-sm font-semibold text-[#475467] hover:bg-[#F8FAFC]">
                     {{ __('Cancel') }}
                 </button>
-                <button type="submit" class="rounded-full bg-[#FF6A00] px-5 py-2 text-sm font-semibold text-[#0F1B2D] hover:bg-[#F59E0B]">
+                <button type="submit" class="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 shadow-xs">
                     {{ __('Create Folder') }}
                 </button>
             </div>
@@ -356,25 +356,25 @@
             <div>
                 <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Category Name') }} <span class="text-red-500">*</span></label>
                 <input type="text" name="name" required maxlength="150" placeholder="{{ __('e.g. Safety Documents') }}"
-                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none">
+                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
             </div>
             <div>
                 <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Code') }} <span class="text-red-500">*</span></label>
                 <input type="text" name="code" required maxlength="80" placeholder="{{ __('e.g. safety-documents') }}"
-                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none">
+                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                 <p class="text-xs text-[#8D9BAD] mt-1">{{ __('Lowercase, hyphen-separated. Used as internal key.') }}</p>
             </div>
             <div>
                 <label class="block text-xs font-semibold uppercase tracking-wide text-[#8D9BAD] mb-2">{{ __('Description') }}</label>
                 <textarea name="description" rows="2" maxlength="500"
-                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-[#FF6A00] focus:outline-none"></textarea>
+                    class="w-full rounded-[12px] border border-[#E2E6EA] bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none"></textarea>
             </div>
             <div class="flex items-center justify-end gap-3 pt-2">
                 <button type="button" onclick="document.getElementById('add-category-modal').classList.add('hidden')"
                     class="rounded-full border border-[#E2E6EA] px-5 py-2 text-sm font-semibold text-[#475467] hover:bg-[#F8FAFC]">
                     {{ __('Cancel') }}
                 </button>
-                <button type="submit" class="rounded-full bg-[#FF6A00] px-5 py-2 text-sm font-semibold text-[#0F1B2D] hover:bg-[#F59E0B]">
+                <button type="submit" class="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 shadow-xs">
                     {{ __('Create Category') }}
                 </button>
             </div>
@@ -437,8 +437,8 @@
             cursor: pointer;
         }
         #AttachmentTable_wrapper .dt-pagination .paginate_button.current {
-            background: #FF6A00;
-            border-color: #FF6A00;
+            background: #2563EB;
+            border-color: #2563EB;
             color: #fff;
         }
         #AttachmentTable_wrapper .dt-pagination .paginate_button.disabled {

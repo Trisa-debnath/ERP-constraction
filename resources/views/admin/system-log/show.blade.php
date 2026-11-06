@@ -14,7 +14,7 @@
             <p class="text-[#8D9BAD] font-normal text-base mt-1">{{ $log->created_at?->format('d M Y, H:i:s') }}</p>
         </div>
         <a href="{{ route('admin.system-log.index') }}"
-            class="inline-flex items-center bg-[#FF6A00] text-white font-medium h-10 lg:h-12 px-6 rounded-full border border-[#FF6A00] hover:bg-transparent hover:text-[#FF6A00] transition-colors duration-300 whitespace-nowrap">
+            class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium h-9 px-4 rounded-lg shadow-xs transition-colors whitespace-nowrap text-xs">
             <i class="fa fa-arrow-left mr-2"></i> {{ __('Back') }}
         </a>
     </div>
