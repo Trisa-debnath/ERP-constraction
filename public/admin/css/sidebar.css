@@ -1,69 +1,173 @@
-.sidebar-list li {
-    margin-bottom: 10px;
+/* ==========================================================================
+   Construction ERP - Modern Sidebar System
+   Design System: Clean, high-density ERP layout inspired by top SaaS standards
+   ========================================================================== */
+
+/* Sleek custom ERP scrollbar */
+.rs-sidebar-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
 }
 
-.sidebar-list li a {
-    font-weight: 400;
-    font-size: 16px;
-    color: var(--gray-300);
+.rs-sidebar-wrapper::-webkit-scrollbar {
+    width: 5px;
+}
+
+.rs-sidebar-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.rs-sidebar-wrapper::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 9999px;
+    transition: background-color 0.2s ease;
+}
+
+.rs-sidebar-wrapper:hover::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
+}
+
+.rs-sidebar-wrapper::-webkit-scrollbar-thumb:hover {
+    background-color: #94A3B8;
+}
+
+/* Sidebar List Container */
+.sidebar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Sidebar List Item: Tight 2px vertical spacing */
+.sidebar-list > li {
+    margin-bottom: 2px;
+    position: relative;
+    list-style: none;
+}
+
+.sidebar-list li::before,
+.sidebar-list li::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Primary Sidebar Links: 36px height, 13.5px font, clean SaaS ergonomics */
+.sidebar-list > li > a {
+    font-weight: 450;
+    font-size: 13.5px;
+    color: #334155; /* Slate-700 for crisp, clear readability */
     display: flex;
     align-items: center;
-    gap: 12px;
-    height: 48px;
-    background: white;
-    border-radius: 8px;
-    padding: 10px;
+    gap: 10px;
+    height: 36px;
+    min-height: 36px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 0 10px;
     position: relative;
-    transition: .1s linear;
-    padding-left: 15px;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     overflow: hidden;
+    text-decoration: none;
+    line-height: 1.25;
+    user-select: none;
 }
 
-.sidebar-list li a span {
+.sidebar-list > li > a span {
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* .sidebar-list li a img {
-    filter: brightness(0) saturate(100%) invert(52%) sepia(96%) saturate(2790%) hue-rotate(5deg) brightness(102%) contrast(105%);
-} */
-
-.sidebar-list li a:hover {
-    background: var(--yellow-50);
+/* Icons: Strictly 18px x 18px for balanced, cohesive presentation */
+.sidebar-list li a img,
+.sidebar-list li a .menu-icon,
+.sidebar-list li a i {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    max-width: 18px;
+    max-height: 18px;
+    object-fit: contain;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: #64748B;
+    transition: color 0.15s ease, filter 0.15s ease;
 }
 
-.sidebar-list li a.active {
-    color: var(--yellow-400);
-    background: var(--yellow-50);
+/* Hover state: subtle neutral slate */
+.sidebar-list > li > a:hover {
+    background: #F8FAFC;
+    color: #0F172A;
 }
 
-.sidebar-list li a.active img {
-    filter: brightness(0) saturate(100%) invert(52%) sepia(96%) saturate(2790%) hue-rotate(5deg) brightness(102%) contrast(105%);
+.sidebar-list > li > a:hover img {
+    filter: brightness(0.2);
 }
 
-.sidebar-list li a.active::after {
+.sidebar-list > li > a:hover i {
+    color: #0F172A;
+}
+
+.sidebar-list > li > a:hover .dropdown-chevron {
+    color: #334155;
+}
+
+/* Active state: Brand warm orange tint with high-contrast text and sleek pill */
+.sidebar-list > li > a.active {
+    color: #EA580C;
+    background: #FFF5EB;
+    border-color: rgba(255, 106, 0, 0.18);
+    font-weight: 500;
+}
+
+.sidebar-list > li > a.active img {
+    filter: brightness(0) saturate(100%) invert(44%) sepia(87%) saturate(2250%) hue-rotate(6deg) brightness(99%) contrast(102%);
+}
+
+.sidebar-list > li > a.active i {
+    color: #FF6A00;
+}
+
+/* Subtle active pill indicator on the right edge */
+.sidebar-list > li > a.active::after {
+    display: block !important;
     position: absolute;
-    content: "";
-    border-radius: 25px;
-    width: 2.5px;
+    content: "" !important;
+    border-radius: 9999px;
+    width: 3px;
     height: 16px;
-    background: var(--yellow-400);
-    right: 10px;
+    background: #FF6A00;
+    right: 8px;
     top: 50%;
     transform: translateY(-50%);
-    transition: .4s linear;
+    transition: all 0.2s ease;
 }
 
+/* Dropdown Chevron Indicator */
+.dropdown-chevron {
+    transition: transform 0.2s ease, color 0.15s ease;
+    flex-shrink: 0;
+    font-size: 10px;
+    color: #94A3B8;
+}
 
-/* sidebar collapsed */
+.dropdown-open > a .dropdown-chevron,
+.dropdown-chevron.rotate-180 {
+    transform: rotate(180deg);
+    color: #EA580C;
+}
 
-
-/* sidebar default */
+/* Sidebar default dimensions */
 .rs-sidebar-wrapper {
     width: 307px;
     transition: width 0.35s ease;
 }
 
-/* main content default */
+/* Main content default */
 .page__body-wrapper {
     width: calc(100% - 307px);
     transition: all 0.35s ease;
@@ -72,10 +176,10 @@
 .side-bar-logo {
     position: relative;
     width: 100px;
-    height: 40px;
+    height: 38px;
 }
 
-/* both logos base state */
+/* Both logos base state */
 .side-bar-logo .big-logo,
 .side-bar-logo .small-logo {
     position: absolute;
@@ -83,7 +187,7 @@
     transition: all 0.35s ease;
 }
 
-/* default visible */
+/* Default visible */
 .side-bar-logo .big-logo {
     left: 0;
     opacity: 1;
@@ -100,12 +204,12 @@
     display: block;
 }
 
-/* Icon-only collapsed sidebar is a desktop-only affordance. Below 992px the
-   sidebar becomes an off-canvas drawer (see responsive.css) and must always
-   render at full width with labels, so these rules are scoped to desktop. */
+/* ==========================================================================
+   Desktop Collapsed State (min-width: 992px)
+   ========================================================================== */
 @media (min-width: 992px) {
     body.sidebar-collapsed .rs-sidebar-wrapper {
-        width: 90px;
+        width: 80px;
     }
 
     body.sidebar-collapsed .page__body-wrapper {
@@ -116,16 +220,34 @@
         color: transparent;
     }
 
-    /* center icons */
-    body.sidebar-collapsed .sidebar-list li a {
-        gap: 0;
-        width: 48px;
+    body.sidebar-collapsed .main-content > .item > h4 {
+        opacity: 0;
+        height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
     }
 
-    body.sidebar-collapsed .sidebar-list li a.active::after {
-        height: 100%;
+    /* Center icons in collapsed mode */
+    body.sidebar-collapsed .sidebar-list > li > a {
+        gap: 0;
+        width: 40px;
+        height: 36px;
+        margin: 0 auto;
+        justify-content: center;
+        padding: 0;
+    }
+
+    body.sidebar-collapsed .sidebar-list > li > a.active::after {
+        height: 16px;
         right: auto;
         left: 0;
+        border-radius: 0 4px 4px 0;
+        width: 3px;
+    }
+
+    body.sidebar-collapsed .sidebar-list > li > a .dropdown-chevron {
+        display: none !important;
     }
 
     body.sidebar-collapsed .side-bar-logo .big-logo {

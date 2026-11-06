@@ -1,130 +1,110 @@
-/* //////////////// submenu /////////////////// */
-.sidebar-list li a {
-    position: relative;
+/* ==========================================================================
+   Construction ERP - Submenu Design
+   High-density, sleek hierarchical tree layout inspired by top ERPs
+   ========================================================================== */
+
+/* Submenu container: clean display toggle with smooth fade-in */
+.sidebar-list .submenu {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.sidebar-list li {
-    position: relative;
+.sidebar-list .submenu.open {
+    display: block;
+    animation: submenuFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-
-.sidebar-list .submenu li a:hover {
-    background: var(--yellow-50);
+@keyframes submenuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.submenu li a {
+/* Submenu inner wrapper with subtle vertical guideline */
+.sidebar-list .submenu-inner {
+    margin-left: 18px;
+    padding-left: 10px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-left: 1.5px solid #E2E8F0;
+}
+
+/* Submenu items: 2px gap, 32px height, 13px font */
+.sidebar-list .submenu li {
+    margin-bottom: 2px !important;
     position: relative;
+    list-style: none;
 }
 
 .sidebar-list .submenu li a {
-    background: #F1F3F5;
-    overflow: visible !important;
-    white-space: nowrap;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 8px !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: #64748B !important;
+    background: transparent !important;
+    border-radius: 5px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    transition: all 0.15s ease !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    line-height: 1.2 !important;
 }
 
-.submenu li a::before {
-    content: "";
-    position: absolute;
-    left: -16px;
-    top: -45px;
-    width: 16px;
-    height: 70px;
-    border-radius: 0px 0px 0px 10px;
-    border-bottom: 2px solid #e8e8eb;
-    border-left: 2px solid #e8e8eb;
-    z-index: -1;
+/* Submenu hover */
+.sidebar-list .submenu li a:hover {
+    color: #0F172A !important;
+    background: #F8FAFC !important;
 }
 
-.submenu li a.active {
-    background: var(--yellow-50);
+/* Submenu active */
+.sidebar-list .submenu li a.active {
+    color: #EA580C !important;
+    background: #FFF4EB !important;
+    font-weight: 500 !important;
 }
 
-.sidebar-list .submenu li a.active::after {
-    display: none;
+/* Reset legacy pseudo-elements completely */
+.sidebar-list .submenu li a::before,
+.sidebar-list .submenu li a::after,
+.sidebar-list .submenu li::before,
+.sidebar-list .submenu li::after {
+    display: none !important;
+    content: none !important;
 }
 
-.submenu li a.active::before {
-    border-bottom: 2px solid var(--yellow-500);
-    border-left: 2px solid var(--yellow-500);
+/* Subtle dot indicator */
+.sidebar-list .submenu li a .submenu-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #CBD5E1;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+    display: inline-block;
 }
 
-.submenu li a.active::before {
-    border-bottom: 2px solid var(--yellow-500);
-    border-left: 2px solid var(--yellow-500);
+.sidebar-list .submenu li a:hover .submenu-dot {
+    background: #94A3B8;
 }
 
-/* auto index */
-.submenu li:nth-child(1) {
-    --i: 1;
+.sidebar-list .submenu li a.active .submenu-dot {
+    background: #FF6A00;
+    transform: scale(1.2);
 }
 
-.submenu li:nth-child(2) {
-    --i: 2;
-}
-
-.submenu li:nth-child(3) {
-    --i: 3;
-}
-
-.submenu li:nth-child(4) {
-    --i: 4;
-}
-
-.submenu li:nth-child(5) {
-    --i: 5;
-}
-
-.submenu li:nth-child(6) {
-    --i: 6;
-}
-
-.submenu li:nth-child(7) {
-    --i: 7;
-}
-
-.submenu li:nth-child(8) {
-    --i: 8;
-}
-
-.submenu li:nth-child(9) {
-    --i: 9;
-}
-
-.submenu li:nth-child(10) {
-    --i: 10;
-}
-
-.submenu li a::before {
-    z-index: calc(-1 * var(--i));
-}
-
-.submenu li a::before {
-    z-index: calc(-1 * var(--i));
-}
-
-
-.submenu {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s ease;
-}
-
-.submenu-inner {
-    overflow: hidden;
-}
-
-/* open */
-.submenu.open {
-    grid-template-rows: 1fr;
-}
-
-.submenu li a.border_left_active::before {
-    border-left: 2px solid var(--yellow-500);
-    border-radius: 0px 0px 0px 6px;
-}
-
+/* Collapsed sidebar submenu behavior */
 .sidebar-collapsed .submenu {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s ease;
+    display: none !important;
 }

@@ -14,12 +14,12 @@
 <li>
     <a href="{{ $href }}" class="{{ $active ? 'active' : '' }} {{ $class }}">
         @if ($iconSrc)
-            <img src="{{ $iconSrc }}" alt="">
+            <img src="{{ $iconSrc }}" alt="" class="menu-icon flex-shrink-0">
         @elseif ($icon)
-            <i class="{{ $icon }}" aria-hidden="true"></i>
+            <i class="{{ $icon }} menu-icon flex-shrink-0" aria-hidden="true"></i>
         @endif
 
-        <span>{{ $title }}</span>
+        <span class="truncate">{{ $title }}</span>
         {{ $slot }}
     </a>
 </li>

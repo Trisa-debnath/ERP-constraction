@@ -1,10 +1,10 @@
 <!-- sidebar -->
 <section
-    class="rs-sidebar-wrapper sidebar-area w-[307px] bg-white col-span-2 border-r border-[#E2E6EA] fixed left-0 top-0 z-[99] h-full overflow-y-scroll scrollbar-none">
+    class="rs-sidebar-wrapper sidebar-area w-[307px] bg-white col-span-2 border-r border-[#E2E6EA] fixed left-0 top-0 z-[99] h-full overflow-y-auto">
 
     <!-- sidebar-header -->
     <div
-        class="header md:h-[84px] p-4 border-b border-[#E2E6EA] flex flex-col justify-center sticky top-0 z-10 bg-white relative">
+        class="header md:h-[68px] px-4 py-2 border-b border-[#E2E6EA] flex flex-col justify-center sticky top-0 z-10 bg-white relative">
         <div class="logo">
             @php
                 $sidebarLogo =
@@ -15,9 +15,9 @@
                     $companyProfile?->company_name ?: $generalSetting?->website_name ?: __('CapitalIcon Construction');
             @endphp
             <a href="#" class="side-bar-logo flex items-center relative">
-                <img class="absolute left-0 big-logo max-w-[180px] max-h-[80px]" src="{{ $sidebarLogo }}"
+                <img class="absolute left-0 big-logo max-w-[170px] max-h-[46px] object-contain" src="{{ $sidebarLogo }}"
                     alt="{{ $brandName }}">
-                <img class="absolute right-[-70px] small-logo" src="{{ $sidebarFavicon }}" alt="{{ $brandName }}">
+                <img class="absolute right-[-70px] small-logo max-h-[36px] object-contain" src="{{ $sidebarFavicon }}" alt="{{ $brandName }}">
             </a>
             <div
                 class="sidebar_close_icon absolute right-2 top-2 w-7 h-7 rounded-[4px] border border-[#FF6A00] text-[#FF6A00] flex items-center justify-center hidden">
@@ -27,7 +27,7 @@
     </div>
 
     <!-- sidebar-main-content -->
-    <div class="main-content p-4 flex flex-col min-h-[calc(100vh-84px)]">
+    <div class="main-content px-3 py-2.5 flex flex-col min-h-[calc(100vh-68px)]">
         @php
             $sidebarUser = auth()->user();
             $isSuperAdministrator = $sidebarUser?->isSuperAdministrator() ?? false;
@@ -709,23 +709,23 @@
         @endif
 
         <!-- Sign Out -->
-        <div class="sidebar-author flex items-center gap-4 py-7 pb-0 border-t border-[#E2E6EA] mt-auto">
-            <div class="author-left-content flex gap-4 items-center">
-                <a href="#">
-                    <img class="sidebar-author-img w-11 h-11 rounded-full object-cover"
+        <div class="sidebar-author flex items-center gap-3 py-3 px-1 border-t border-[#E2E6EA] mt-auto">
+            <div class="author-left-content flex gap-3 items-center min-w-0">
+                <a href="#" class="flex-shrink-0">
+                    <img class="sidebar-author-img w-9 h-9 rounded-full object-cover border border-[#E2E6EA]"
                         src="{{ asset('admin/assets/img/author/author-01.png') }}" alt="">
                 </a>
-                <div class="sidebar-info">
-                    <h5 class="text-lg font-semibold">{{ auth()->user()?->name }}</h5>
-                    <span class="text-base font-normal text-[#8D9BAD]">{{ auth()->user()?->email }}</span>
+                <div class="sidebar-info min-w-0">
+                    <h5 class="text-sm font-semibold text-[#0F172A] truncate leading-tight">{{ auth()->user()?->name }}</h5>
+                    <span class="text-xs font-normal text-[#8D9BAD] truncate block leading-tight">{{ auth()->user()?->email }}</span>
                     @if (auth()->user()?->roleName())
-                        <span class="block text-xs font-medium text-[#FF6A00]">{{ auth()->user()->roleName() }}</span>
+                        <span class="block text-[11px] font-medium text-[#FF6A00] leading-tight mt-0.5">{{ auth()->user()->roleName() }}</span>
                     @endif
                 </div>
             </div>
-            <div class="icon ml-auto">
-                <a href="javascript:void(0)" onclick="document.getElementById('logout-form').submit();">
-                    <img src="{{ asset('admin/assets/img/icons/exit.svg') }}" alt="{{ __('Logout') }}">
+            <div class="icon ml-auto flex-shrink-0">
+                <a href="javascript:void(0)" onclick="document.getElementById('logout-form').submit();" class="w-8 h-8 rounded-md flex items-center justify-center text-[#8D9BAD] hover:text-[#DC2626] hover:bg-[#FEE2E2] transition-colors" title="{{ __('Logout') }}">
+                    <img src="{{ asset('admin/assets/img/icons/exit.svg') }}" alt="{{ __('Logout') }}" class="w-4 h-4">
                 </a>
             </div>
         </div>
@@ -741,25 +741,41 @@
     @media (min-width: 992px) {
 
         body.sidebar-collapsed .rs-sidebar-wrapper:hover {
-            width: 310px;
+            width: 307px;
         }
 
-        body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-list li a {
-            gap: 12px;
+        body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-list > li > a {
+            gap: 10px;
             width: 100%;
+            justify-content: flex-start;
+            padding: 0 10px;
         }
 
         body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-list li a span {
-            color: #8d9bad;
+            color: #334155;
+            display: block;
         }
 
         body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-list li a.active span {
-            color: #FF6A00;
+            color: #EA580C;
+        }
 
+        body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-list li a .dropdown-chevron {
+            display: block !important;
+        }
+
+        body.sidebar-collapsed .rs-sidebar-wrapper:hover .main-content > .item > h4 {
+            opacity: 1;
+            height: auto;
+            display: block;
         }
 
         body.sidebar-collapsed .rs-sidebar-wrapper:hover .submenu.open {
             grid-template-rows: 1fr;
+        }
+
+        body.sidebar-collapsed .rs-sidebar-wrapper:hover .sidebar-author .author-left-content {
+            display: flex;
         }
     }
 </style>
