@@ -44,6 +44,13 @@ class StoreSiteRequest extends BaseFormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'site_address' => __('Location'),
+        ];
+    }
+
     public function messages(): array
     {
         return [

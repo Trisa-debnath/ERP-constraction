@@ -561,7 +561,7 @@ return [
         'reports.inventory.material-movement.export' => 'Export material movement report',
         'reports.exports.store' => 'Request report exports',
         'reports.exports.download' => 'Download completed report exports',
-        'reports.cost-forecast.index' => 'View AI cost overrun prediction & forecasting',
+        'reports.cost-forecast.index' => 'View cost overrun prediction & forecasting',
         'reports.cost-forecast.print' => 'Print cost overrun prediction report',
         'notifications.index' => 'View notifications',
         'notifications.mark-read' => 'Mark notifications as read',

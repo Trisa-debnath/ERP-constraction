@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 
-@section('title', __('AI Cost Overrun Prediction & Material Waste'))
+@section('title', __('Cost Overrun Prediction & Material Waste'))
 
 @push('breadcrumb')
     <x-breadcrumb current="{{ __('Cost Overrun Prediction') }}" />
@@ -26,7 +26,7 @@
                     </span>
                     <span class="text-xs text-[#94A3B8]">• ANSI/PMI 19-006 EVM Standard</span>
                 </div>
-                <h1 class="text-2xl font-bold text-[#0F172A] mt-2">{{ __('AI Cost Overrun Prediction & Material Waste') }}</h1>
+                <h1 class="text-2xl font-bold text-[#0F172A] mt-2">{{ __('Cost Overrun Prediction & Material Waste') }}</h1>
                 <p class="text-[#64748B] text-sm mt-1">
                     {{ __('Real-time Earned Value Management (EVM), budget excess forecasting, and material variance detection across sites.') }}
                 </p>

@@ -33,7 +33,7 @@
         </div>
 
         <div class="mt-5">
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#94A3B8]">{{ __('Address') }}</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#94A3B8]">{{ __('Location') }}</p>
             <p class="mt-2 text-sm text-[#334155]">{{ $site->site_address }}</p>
         </div>
 

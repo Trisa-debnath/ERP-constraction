@@ -27,7 +27,7 @@
         <div class="mb-6 flex items-start justify-between gap-4 flex-wrap">
             <div>
                 <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Site Information') }}</h3>
-                <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Set the site identity, timeline, budget, and live GPS location for field teams.') }}</p>
+                <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Set the site identity, timeline, budget, and site location for field teams.') }}</p>
             </div>
             <div class="inline-flex items-center rounded-full bg-[#FFF7E8] px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#B45309]">
                 {{ __('Phase 3 · Sites') }}
@@ -71,54 +71,49 @@
                 col="col-span-12 md:col-span-4" />
             <x-form.input name="estimated_budget" type="number" step="0.01" label="{{ __('Estimated Budget') }}" :value="$site->estimated_budget ?? null"
                 col="col-span-12 md:col-span-4" />
-            <x-form.textarea name="site_address" textAreaId="site-address-field" label="{{ __('Address') }}" :value="$site->site_address ?? null" req="true"
-                rows="4" col="col-span-12 md:col-span-6" />
             <x-form.textarea name="site_description" label="{{ __('Description') }}" :value="$site->site_description ?? null"
-                rows="4" col="col-span-12 md:col-span-6" />
+                rows="3" col="col-span-12 md:col-span-8" />
             <x-form.textarea name="status_remarks" label="{{ __('Status Change Remarks') }}" :value="null"
                 rows="3" col="col-span-12" />
         </div>
 
-        <div class="mt-2 rounded-2xl border border-[#E2E6EA] bg-[#FAFBFC] p-5">
+        @php
+            $hasPinnedCoords = filled(old('latitude', $site->latitude ?? null)) && filled(old('longitude', $site->longitude ?? null));
+        @endphp
+        <div class="mt-4 rounded-2xl border border-[#E2E6EA] bg-[#FAFBFC] p-5">
             <div class="flex items-start justify-between gap-4 flex-wrap">
                 <div>
-                    <h4 class="text-base font-bold text-[#0F1B2D]">{{ __('GPS Location') }}</h4>
-                    <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Pinpoint the exact site location by map click, marker drag, address search, or current device GPS.') }}</p>
+                    <h4 class="text-base font-bold text-[#0F1B2D]">{{ __('Location') }}</h4>
+                    <p class="text-sm text-[#8D9BAD] mt-1">{{ __('Type a normal site location or search and click on the map below to set it without any API key.') }}</p>
                 </div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-medium text-[#475467] border border-[#E2E8F0]">
-                    <i class="fa-solid fa-location-crosshairs text-[#F59E0B]"></i>
-                    {{ __('Live Map Enabled') }}
-                </div>
+                <span id="site-location-pin-badge"
+                    class="{{ $hasPinnedCoords ? 'inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 border border-emerald-200' : 'inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#475467] border border-[#E2E8F0]' }}">
+                    {{ $hasPinnedCoords ? __('Pinned on map') : __('Optional map pin') }}
+                </span>
             </div>
 
-            <div class="mt-5 grid grid-cols-12 gap-6">
-                <x-form.input
-                    name="latitude"
-                    inputId="site-latitude-field"
-                    type="number"
-                    step="0.0000001"
-                    label="{{ __('Latitude') }}"
-                    :value="$site->latitude ?? null"
-                    col="col-span-12 md:col-span-6"
-                    small="{{ __('Valid range: -90 to 90') }}"
-                />
-                <x-form.input
-                    name="longitude"
-                    inputId="site-longitude-field"
-                    type="number"
-                    step="0.0000001"
-                    label="{{ __('Longitude') }}"
-                    :value="$site->longitude ?? null"
-                    col="col-span-12 md:col-span-6"
-                    small="{{ __('Valid range: -180 to 180') }}"
+            <input type="hidden" name="latitude" id="site-latitude-field" value="{{ old('latitude', $site->latitude ?? '') }}">
+            <input type="hidden" name="longitude" id="site-longitude-field" value="{{ old('longitude', $site->longitude ?? '') }}">
+
+            <div class="mt-4 grid grid-cols-12 gap-5">
+                <x-form.textarea
+                    name="site_address"
+                    textAreaId="site-address-field"
+                    label="{{ __('Location') }}"
+                    :value="$site->site_address ?? null"
+                    placeholder="{{ __('e.g., Sector 11, Uttara, Dhaka — type manually or pick from map') }}"
+                    req="true"
+                    rows="2"
+                    col="col-span-12"
                 />
 
                 <div class="col-span-12">
                     <x-google.map-picker
-                        map-id="site-gps-map"
+                        map-id="site-location-map"
                         lat-field-id="site-latitude-field"
                         lng-field-id="site-longitude-field"
                         addr-field-id="site-address-field"
+                        status-badge-id="site-location-pin-badge"
                         :default-lat="$site->latitude ?? 23.8103"
                         :default-lng="$site->longitude ?? 90.4125"
                         height="360px"

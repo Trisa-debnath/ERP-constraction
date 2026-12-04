@@ -62,7 +62,17 @@ class GeneralSetting extends Model
 
     public function favicon(): Attribute
     {
-        return $this->mediaUrlAttribute('faviconMedia');
+        return Attribute::make(
+            get: function () {
+                $media = $this->faviconMedia;
+
+                if ($media?->src && Storage::disk('public')->exists($media->src)) {
+                    return asset('storage/' . ltrim((string) $media->src, '/'));
+                }
+
+                return asset('favicon.png');
+            }
+        );
     }
 
     public function footerLogo(): Attribute

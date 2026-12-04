@@ -137,7 +137,7 @@
         <!-- Subtle construction blueprint grid pattern -->
         <div class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f01a_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f01a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
 
-        <div class="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6">
+        <div class="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-start justify-between gap-6">
             
             <!-- Left: Greeting & Metadata Pills -->
             <div class="flex-1 space-y-3">

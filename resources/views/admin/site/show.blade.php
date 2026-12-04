@@ -54,7 +54,7 @@
             </div>
 
             <div class="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#FFFDF7] p-5">
-                <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[#8D9BAD]">{{ __('Address') }}</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[#8D9BAD]">{{ __('Location') }}</p>
                 <p class="mt-2 text-base font-medium leading-7 text-[#0F1B2D]">{{ $site->site_address }}</p>
                 @if ($site->site_description)
                     <p class="mt-3 text-sm leading-6 text-[#475467]">{{ $site->site_description }}</p>
@@ -67,33 +67,42 @@
                 <div class="rounded-2xl border border-[#E2E6EA] bg-white p-6">
                     <div class="flex flex-wrap items-start justify-between gap-4">
                         <div>
-                            <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('GPS Location') }}</h3>
-                            <p class="mt-1 text-sm text-[#8D9BAD]">{{ __('Visual site pin with the saved coordinates for navigation and field verification.') }}</p>
+                            <h3 class="text-lg font-bold text-[#0F1B2D]">{{ __('Site Location & Map') }}</h3>
+                            <p class="mt-1 text-sm text-[#8D9BAD]">{{ __('Saved location details and interactive map pin for field navigation.') }}</p>
                         </div>
                         <div class="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#475467]">
-                            {{ $site->latitude && $site->longitude ? __('GPS configured') : __('GPS not configured') }}
+                            {{ $site->latitude && $site->longitude ? __('Pinned on map') : __('Location saved') }}
                         </div>
                     </div>
 
                     @if ($site->latitude && $site->longitude)
                         <div class="mt-5">
-                            <x-google.map-view :lat="$site->latitude" :lng="$site->longitude" zoom="15" height="320px" />
+                            <x-google.map-view
+                                :lat="$site->latitude"
+                                :lng="$site->longitude"
+                                :title="$site->site_name"
+                                :address="$site->site_address"
+                                zoom="15"
+                                height="320px"
+                            />
                         </div>
 
-                        <div class="mt-4 grid grid-cols-12 gap-4">
-                            <div class="col-span-12 rounded-2xl border border-[#E2E8F0] bg-[#FAFBFC] p-4 md:col-span-6">
-                                <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[#8D9BAD]">{{ __('Latitude') }}</p>
-                                <p class="mt-2 text-base font-semibold text-[#0F1B2D]">{{ $site->latitude }}</p>
+                        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-[#FAFBFC] p-4">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[#8D9BAD]">{{ __('Pinned Location') }}</p>
+                                <p class="mt-1 text-sm font-semibold text-[#0F1B2D]">{{ $site->site_address }}</p>
                             </div>
-                            <div class="col-span-12 rounded-2xl border border-[#E2E8F0] bg-[#FAFBFC] p-4 md:col-span-6">
-                                <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[#8D9BAD]">{{ __('Longitude') }}</p>
-                                <p class="mt-2 text-base font-semibold text-[#0F1B2D]">{{ $site->longitude }}</p>
-                            </div>
+                            <a href="https://www.openstreetmap.org/?mlat={{ $site->latitude }}&mlon={{ $site->longitude }}#map=16/{{ $site->latitude }}/{{ $site->longitude }}"
+                                target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#334155] hover:bg-[#F8FAFC] transition">
+                                <i class="fa-solid fa-up-right-from-square text-blue-600"></i>
+                                {{ __('Open Map') }}
+                            </a>
                         </div>
                     @else
                         <div class="mt-5 rounded-2xl border border-dashed border-[#D6DEE6] bg-[#FAFBFC] px-6 py-10 text-center">
-                            <p class="font-semibold text-[#0F1B2D]">{{ __('No GPS location saved yet.') }}</p>
-                            <p class="mt-2 text-sm text-[#8D9BAD]">{{ __('Edit this site and use the map picker to save the exact project location.') }}</p>
+                            <p class="font-semibold text-[#0F1B2D]">{{ $site->site_address ?: __('No map pin saved yet.') }}</p>
+                            <p class="mt-2 text-sm text-[#8D9BAD]">{{ __('Edit this site to pin the location directly from the map.') }}</p>
                         </div>
                     @endif
                 </div>

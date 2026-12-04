@@ -27,9 +27,14 @@
     <link rel="stylesheet" href="{{ asset('admin/css/custom_sweetalert.css') }}">
 
     <!-- fav icon -->
-    <link rel="shortcut icon"
-        href="{{ $generalSetting?->favicon ?: asset('admin/assets/img/fav-icon/yoola-fav-icon.png') }}"
-        type="image/x-icon">
+    @php
+        $favVer = file_exists(public_path('favicon.png')) ? filemtime(public_path('favicon.png')) : time();
+        $favUrl = ($generalSetting && $generalSetting->favicon_id && $generalSetting->faviconMedia)
+            ? $generalSetting->favicon
+            : asset('favicon.png');
+    @endphp
+    <link rel="icon" type="image/png" href="{{ $favUrl }}?v={{ $favVer }}">
+    <link rel="shortcut icon" type="image/png" href="{{ $favUrl }}?v={{ $favVer }}">
 
     {{-- PWA: manifest, icons, theme-color, service-worker registration --}}
     @include('admin.layouts.includes.pwa')
